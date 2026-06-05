@@ -3,188 +3,262 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anandi Traders</title>
+    <title>Anandi Admin V47</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        body{font-family:'Segoe UI',sans-serif;background:#f8fafc}
-        .hero-bg{background:linear-gradient(135deg,#2563eb 0%,#1e40af 100%)}
-        .hide-scroll::-webkit-scrollbar{display:none}
-        /* Dropdown Fix */
-        .dropdown:hover .dropdown-menu { display: block; }
-        .dropdown-menu { display: none; }
-    </style>
+    <style>body{font-family:'Inter',sans-serif;background:#f3f4f6}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;color:#64748b;font-weight:500;margin-bottom:4px;transition:0.2s}.nav-btn:hover{background:#e2e8f0;color:#1e293b}.nav-active{background:#4f46e5!important;color:white!important}</style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body class="bg-gray-100 h-screen overflow-hidden">
 
-    <!-- NAVBAR -->
-    <nav class="bg-white shadow px-4 py-3 sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <!-- LOGO / NAME -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="location.reload()">
-                <img id="nav-logo" class="h-10 w-auto hidden object-contain">
-                <span id="nav-text" class="font-bold text-xl text-blue-800 italic">Anandi</span>
-            </div>
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="fixed inset-0 bg-gray-900 z-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm text-center">
+            <h2 class="text-2xl font-bold mb-2 text-indigo-700">Anandi Admin</h2>
+            <p class="text-gray-500 text-sm mb-6">Version 47.0 (Final Sync)</p>
+            <form onsubmit="handleLogin(event)">
+                <input type="password" id="login-pass" class="w-full border-2 p-3 rounded-lg mb-4 text-center text-xl font-bold" placeholder="••••••" required>
+                <button class="w-full bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700">Login</button>
+            </form>
+        </div>
+    </div>
 
-            <!-- DESKTOP MENU -->
-            <div class="hidden md:flex items-center gap-8 font-semibold text-gray-600">
-                <button onclick="location.reload()" class="hover:text-blue-600">Home</button>
+    <!-- MAIN DASHBOARD UI -->
+    <div id="dashboard-ui" class="flex h-screen hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 bg-white border-r flex flex-col z-20 hidden md:flex">
+            <div class="h-16 flex items-center px-6 border-b"><div class="font-bold text-xl text-indigo-600">Anandi <span class="text-gray-900">Traders</span></div></div>
+            <nav class="flex-1 p-4">
+                <button onclick="view('settings')" id="btn-settings" class="nav-btn bg-blue-50 text-blue-700 border border-blue-200 mb-4"><i class="fa-solid fa-pen-to-square w-5"></i> Website Editor</button>
+                <button onclick="view('dashboard')" id="btn-dashboard" class="nav-btn"><i class="fa-solid fa-chart-line w-5"></i> Dashboard</button>
+                <button onclick="view('orders')" id="btn-orders" class="nav-btn"><i class="fa-solid fa-box w-5"></i> Orders</button>
+                <div class="border-t my-3"></div>
+                <button onclick="view('categories')" id="btn-categories" class="nav-btn"><i class="fa-solid fa-tags w-5"></i> Categories</button>
+                <button onclick="view('add')" id="btn-add" class="nav-btn"><i class="fa-solid fa-plus-circle w-5"></i> Add Product</button>
+                <button onclick="view('list')" id="btn-list" class="nav-btn"><i class="fa-solid fa-list w-5"></i> Inventory</button>
+            </nav>
+            <div class="p-4 border-t"><button onclick="logout()" class="w-full text-red-600 font-bold text-sm">Logout</button></div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white h-16 border-b flex items-center justify-between px-6 sticky top-0 z-10">
+                <h2 class="font-bold text-lg text-gray-700" id="page-title">Website Settings</h2>
+                <div class="text-xs text-green-600 font-bold flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Live Connected</div>
+            </header>
+
+            <div class="p-6 max-w-6xl mx-auto">
                 
-                <!-- CATEGORY DROPDOWN (Click Fix) -->
-                <div class="dropdown relative group h-full flex items-center">
-                    <button class="hover:text-blue-600 flex items-center gap-1 py-2">Categories <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                    <div id="nav-cats" class="dropdown-menu absolute bg-white shadow-xl rounded-lg w-56 top-full left-0 border py-2 z-50">
-                        <!-- Categories Load Here -->
+                <!-- 1. SETTINGS VIEW -->
+                <div id="view-settings" class="hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- WEBSITE CONTENT -->
+                        <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-blue-500">
+                            <h3 class="font-bold text-gray-800 mb-6 border-b pb-2 flex items-center gap-2"><i class="fa-solid fa-globe"></i> Website Text & Look</h3>
+                            
+                            <!-- LOGO -->
+                            <div class="mb-4 bg-gray-50 p-3 rounded border">
+                                <label class="block text-xs font-bold text-gray-600 mb-2">Shop Logo</label>
+                                <div class="flex items-center gap-4">
+                                    <input type="file" onchange="handleLogo(event)" class="text-xs">
+                                    <img id="logo-preview" class="h-10 w-10 object-contain border rounded hidden bg-white">
+                                </div>
+                            </div>
+
+                            <!-- STORE NAME -->
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-gray-600 mb-1">Store Name (Title)</label>
+                                <input id="store-name" class="w-full border p-2 rounded text-sm focus:border-blue-500 outline-none" placeholder="Ex: Anandi Traders">
+                            </div>
+
+                            <!-- WELCOME TEXT -->
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-blue-600 mb-1">HERO TEXT (Top Blue Banner)</label>
+                                <textarea id="store-desc" class="w-full border p-2 rounded h-20 text-sm focus:border-blue-500 outline-none" placeholder="Welcome text..."></textarea>
+                            </div>
+
+                            <!-- ABOUT US -->
+                            <div class="mb-4">
+                                <label class="block text-xs font-bold text-gray-600 mb-1">ABOUT US (Footer Text)</label>
+                                <textarea id="store-about" class="w-full border p-2 rounded h-20 text-sm focus:border-gray-500 outline-none" placeholder="Shop details..."></textarea>
+                            </div>
+                            
+                            <button id="save-btn" onclick="saveSettings()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-all shadow">Save Changes</button>
+                        </div>
+
+                        <!-- CONTACT & SECURITY -->
+                        <div class="space-y-6">
+                            <div class="bg-green-50 rounded-xl shadow-sm p-6 border border-green-200">
+                                <h3 class="font-bold text-green-800 mb-4 border-b pb-2"><i class="fa-brands fa-whatsapp"></i> Contact Info</h3>
+                                
+                                <label class="block text-xs font-bold text-green-700">WhatsApp Number</label>
+                                <input id="store-wa" class="w-full border-2 border-green-400 p-2 rounded font-bold text-lg mb-3 bg-white text-gray-700" placeholder="9199999999">
+                                
+                                <label class="block text-xs font-bold text-gray-500">Email</label>
+                                <input id="store-email" class="w-full border p-2 rounded mb-2 bg-white text-sm">
+                                
+                                <label class="block text-xs font-bold text-gray-500">Address</label>
+                                <input id="store-addr" class="w-full border p-2 rounded mb-2 bg-white text-sm">
+                            </div>
+
+                            <div class="bg-red-50 rounded-xl shadow-sm p-6 border border-red-200">
+                                <h3 class="font-bold text-red-800 mb-3"><i class="fa-solid fa-lock"></i> Change Password</h3>
+                                <input id="old-pass" type="password" class="w-full border p-2 rounded mb-2 bg-white text-sm" placeholder="Current Password">
+                                <input id="new-pass" type="password" class="w-full border p-2 rounded mb-2 bg-white text-sm" placeholder="New Password">
+                                <input id="confirm-pass" type="password" class="w-full border p-2 rounded mb-2 bg-white text-sm" placeholder="Confirm New Password">
+                                <button onclick="changePass()" class="w-full bg-red-600 text-white font-bold py-2 rounded text-sm hover:bg-red-700">Update Password</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <button onclick="scrollToContact()" class="hover:text-blue-600">Contact Us</button>
+                <!-- 2. ADD PRODUCT VIEW -->
+                <div id="view-add" class="hidden">
+                    <form onsubmit="saveProduct(event)" class="bg-white rounded-xl shadow-sm p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-gray-500">Product Name</label>
+                                <input id="p-name" class="border p-2 w-full rounded" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="text-xs font-bold text-gray-500">Cost Price</label><input id="p-cp" type="number" class="border p-2 w-full rounded" required></div>
+                                <div><label class="text-xs font-bold text-gray-500">Selling Price</label><input id="p-price" type="number" class="border p-2 w-full rounded font-bold text-green-600" required></div>
+                            </div>
+                            <div><label class="text-xs font-bold text-gray-500">MRP (Optional)</label><input id="p-mrp" type="number" class="border p-2 w-full rounded"></div>
+                            
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="text-xs font-bold text-gray-500">Category</label><select id="p-cat" class="w-full border-2 border-indigo-50 p-2 rounded bg-white font-bold"><option>Loading...</option></select></div>
+                                <div><label class="text-xs font-bold text-gray-500">Sub Category</label><input id="p-subcat" class="w-full border-2 border-indigo-50 p-2 rounded" placeholder="Ex: Mobile, Shirt"></div>
+                            </div>
+                            
+                            <div><label class="text-xs font-bold text-gray-500">Video Link</label><input id="p-video" class="w-full border-2 border-red-50 text-red-600 p-2 rounded" placeholder="YouTube URL"></div>
+                            <div><label class="text-xs font-bold text-gray-500">Description</label><textarea id="p-desc" class="border p-2 w-full rounded h-20"></textarea></div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <label class="block font-bold text-sm text-gray-600">Upload Images (Select Max 3)</label>
+                            <input type="file" multiple accept="image/*" onchange="handleImg(event)" class="border p-2 w-full rounded">
+                            <div id="preview-box" class="grid grid-cols-3 gap-2 bg-gray-50 p-2 rounded min-h-[100px] border border-dashed"></div>
+                            <button class="w-full bg-indigo-600 text-white font-bold py-3 rounded hover:bg-indigo-700 transition">Save Product</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 3. CATEGORIES -->
+                <div id="view-categories" class="hidden">
+                    <div class="bg-white rounded-xl shadow-sm p-6 max-w-2xl mx-auto">
+                        <h3 class="font-bold text-lg mb-4">Manage Categories</h3>
+                        <form onsubmit="addCategory(event)" class="flex gap-3 mb-6">
+                            <input id="new-cat-name" class="flex-1 border-2 border-indigo-100 p-3 rounded-lg" placeholder="New Category Name" required>
+                            <button class="bg-indigo-600 text-white px-6 rounded-lg font-bold">Add</button>
+                        </form>
+                        <div id="cat-list-ui" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- 4. DASHBOARD -->
+                <div id="view-dashboard" class="hidden">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded shadow border-l-4 border-green-500"><h3>Total Profit</h3><h2 class="text-3xl font-bold text-green-600" id="stat-profit">₹0</h2></div>
+                        <div class="bg-white p-6 rounded shadow border-l-4 border-blue-500"><h3>Total Revenue</h3><h2 class="text-3xl font-bold text-gray-800" id="stat-rev">₹0</h2></div>
+                    </div>
+                </div>
+
+                <!-- 5. LISTS -->
+                <div id="view-list" class="hidden"><div class="bg-white rounded shadow p-4"><table class="w-full text-sm text-left"><tbody id="inv-body"></tbody></table></div></div>
+                <div id="view-orders" class="hidden"><div class="bg-white rounded shadow p-4"><table class="w-full text-sm text-left"><tbody id="orders-body"></tbody></table></div></div>
+
             </div>
-
-            <!-- CART ICON -->
-            <div class="flex items-center gap-4">
-                <button onclick="toggleCart()" class="relative text-gray-700">
-                    <i class="fa-solid fa-cart-shopping text-2xl"></i>
-                    <span id="badge" class="absolute -top-1 -right-2 bg-red-600 text-white text-[10px] px-1.5 rounded-full hidden">0</span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- MOBILE CATEGORIES (Horizontal Scroll) -->
-    <div class="md:hidden bg-white border-b overflow-x-auto hide-scroll p-2 flex gap-3 sticky top-16 z-40" id="mobile-cats"></div>
-
-    <!-- HERO BANNER (WELCOME TEXT FIX) -->
-    <div class="hero-bg text-white py-12 px-4 text-center">
-        <h1 class="text-3xl font-bold mb-3" id="hero-title">Anandi Traders</h1>
-        <!-- Yahan text Admin se aayega -->
-        <p class="text-blue-100 text-sm md:text-base opacity-90 max-w-3xl mx-auto leading-relaxed whitespace-pre-line" id="hero-desc">Loading Welcome Message...</p>
+        </main>
     </div>
 
-    <!-- SUB CATEGORY FILTER -->
-    <div id="sub-cat-bar" class="container mx-auto px-4 py-2 hidden">
-        <div class="flex flex-wrap gap-2" id="sub-filters"></div>
-    </div>
-    
-    <!-- MAIN PRODUCT GRID -->
-    <div class="container mx-auto px-4 py-6 flex-1 space-y-8" id="main-content"></div>
-
-    <!-- FOOTER (ABOUT US FIX) -->
-    <footer id="contact-section" class="bg-slate-900 text-white py-12 mt-auto">
-        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-10 text-sm">
-            
-            <!-- ABOUT US -->
-            <div>
-                <h3 class="font-bold text-lg mb-4 text-blue-400 border-b border-gray-700 pb-2 inline-block">About Us</h3>
-                <p class="text-gray-300 whitespace-pre-line leading-relaxed" id="f-about">Loading About Us...</p>
-            </div>
-
-            <!-- CONTACT INFO -->
-            <div>
-                <h3 class="font-bold text-lg mb-4 text-blue-400 border-b border-gray-700 pb-2 inline-block">Contact Info</h3>
-                <p class="mb-4 flex items-center gap-3"><i class="fa-brands fa-whatsapp text-green-400 text-xl"></i> <span id="f-wa" class="font-bold text-lg tracking-wide">...</span></p>
-                <p class="mb-4 flex items-center gap-3"><i class="fa-solid fa-envelope text-red-400 text-xl"></i> <span id="f-email">...</span></p>
-                <p class="flex items-start gap-3 text-gray-400 mt-6 pt-4 border-t border-gray-800"><i class="fa-solid fa-location-dot text-blue-400 text-xl mt-1"></i><span id="f-addr">...</span></p>
-            </div>
-        </div>
-        <div class="text-center text-xs text-gray-600 mt-10 pt-6 border-t border-gray-800">© 2026 Anandi Traders</div>
-    </footer>
-
-    <!-- CART & MODAL -->
-    <div id="cart-panel" class="fixed inset-y-0 right-0 w-96 bg-white shadow-2xl transform translate-x-full transition-transform z-50 flex flex-col"><div class="p-4 bg-blue-600 text-white flex justify-between"><h2 class="font-bold">Your Cart</h2><button onclick="toggleCart()">x</button></div><div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div><div class="p-4 border-t bg-gray-50"><label class="text-xs font-bold">Select Location</label><select id="ship-loc" onchange="calcTotal()" class="w-full border p-2 rounded mb-3 text-sm"><option value="0">Select State...</option><option value="40">Delhi (₹40)</option><option value="80">Outside Delhi (₹80)</option></select><div class="flex justify-between font-bold text-lg mb-4 border-t pt-2"><span>Total:</span><span id="c-total">₹0</span></div><button onclick="checkout()" class="w-full bg-green-600 text-white font-bold py-3 rounded shadow"><i class="fa-brands fa-whatsapp"></i> Confirm Order</button></div></div>
-    <div id="modal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-50 flex items-center justify-center p-4"><div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full flex flex-col md:flex-row relative h-[90vh] md:h-auto overflow-hidden"><button onclick="document.getElementById('modal').classList.add('hidden');document.getElementById('m-video-box').innerHTML=''" class="absolute top-2 right-2 bg-gray-100 rounded-full p-2 z-10"><i class="fa-solid fa-times"></i></button><div class="w-full md:w-1/3 bg-gray-50 p-4 flex flex-col items-center overflow-y-auto"><img id="m-img" class="w-full h-64 object-contain mb-4 rounded border bg-white"><div id="m-thumbs" class="flex gap-2 mb-4 overflow-x-auto"></div><div id="m-video-box" class="w-full mt-2"></div></div><div class="w-full md:w-2/3 flex flex-col bg-white overflow-y-auto"><div class="p-6 border-b"><h2 class="text-2xl font-bold" id="m-name"></h2><div class="text-3xl font-bold text-blue-600 my-2" id="m-price"></div><p class="text-sm text-gray-600 mb-4" id="m-desc"></p><div class="grid grid-cols-2 gap-4"><button id="m-add-btn" class="bg-gray-100 text-gray-800 font-bold py-3 rounded">Add to Cart</button><button id="m-buy-btn" class="bg-green-500 text-white font-bold py-3 rounded"><i class="fa-brands fa-whatsapp"></i> Buy Now</button></div></div></div></div></div>
-
+    <!-- FIREBASE LOGIC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-        
-        // 🔴 CONFIG
+        import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // 🔴 AAPKA CONFIG
         const firebaseConfig = { apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q", authDomain: "anandi-store.firebaseapp.com", databaseURL: "https://anandi-store-default-rtdb.firebaseio.com", projectId: "anandi-store", storageBucket: "anandi-store.firebasestorage.app", messagingSenderId: "425386150717", appId: "1:425386150717:web:b045c9ca40b82f79a1d354" };
         const app = initializeApp(firebaseConfig); const db = getDatabase(app);
+
+        let tempImages=[], tempLogo=null, currentLogo="", adminPass="admin123";
+
+        // AUTH
+        onValue(ref(db,'settings/password'),s=>{if(s.val())adminPass=s.val()});
+        window.handleLogin=(e)=>{e.preventDefault(); if(document.getElementById('login-pass').value===adminPass){document.getElementById('login-screen').classList.add('hidden');document.getElementById('dashboard-ui').classList.remove('hidden');}else alert("Wrong Password!");}
         
-        let products=[], cart=[], storeWa="919999999999", allCats=[], activeCat='All';
-        window.scrollToContact = () => document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'});
+        // PASSWORD CHANGE
+        window.changePass = () => {
+            const oldP=document.getElementById('old-pass').value;
+            const newP=document.getElementById('new-pass').value;
+            const confP=document.getElementById('confirm-pass').value;
+            if(oldP!==adminPass) return alert("❌ Current password galat hai!");
+            if(newP!==confP) return alert("❌ New password match nahi kar raha!");
+            if(newP.length<4) return alert("❌ Password bahut chhota hai!");
+            update(ref(db,'settings'),{password:newP});
+            alert("✅ Password changed successfully!");
+            location.reload();
+        };
 
-        // 🔥 DATA SYNC LOGIC (FIXED)
-        onValue(ref(db, 'settings'), (s) => {
-            const d = s.val() || {};
+        window.logout=()=>location.reload();
+        window.view=(id)=>{['dashboard','add','list','orders','settings','categories'].forEach(v=>document.getElementById('view-'+v).classList.add('hidden'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('nav-active'));document.getElementById('view-'+id).classList.remove('hidden');document.getElementById('btn-'+id).classList.add('nav-active');document.getElementById('page-title').innerText=id.toUpperCase();}
+
+        // LOAD SETTINGS
+        onValue(ref(db,'settings'),(s)=>{
+            const d=s.val()||{};
+            document.getElementById('store-wa').value=d.wa||"";
+            document.getElementById('store-email').value=d.email||"";
+            document.getElementById('store-addr').value=d.addr||"";
+            document.getElementById('store-name').value=d.name||"";
+            document.getElementById('store-desc').value=d.desc||""; // Hero Text
+            document.getElementById('store-about').value=d.about||""; // Footer Text
+            if(d.logo){currentLogo=d.logo; document.getElementById('logo-preview').src=d.logo; document.getElementById('logo-preview').classList.remove('hidden');}
+        });
+
+        // SAVE SETTINGS (WITH ANIMATION)
+        window.saveSettings=()=>{
+            const btn = document.getElementById('save-btn');
+            const originalText = btn.innerText;
+            btn.innerText = "Saving..."; btn.classList.add('bg-gray-500');
             
-            // 1. WELCOME TEXT (Blue Box)
-            if(d.desc && d.desc.trim() !== "") {
-                document.getElementById('hero-desc').innerText = d.desc;
-            } else {
-                document.getElementById('hero-desc').innerText = "Welcome to Anandi Traders. Best quality products.";
-            }
-
-            // 2. ABOUT US (Footer)
-            if(d.about && d.about.trim() !== "") {
-                document.getElementById('f-about').innerText = d.about;
-            } else {
-                document.getElementById('f-about').innerText = "We provide premium quality products at affordable prices.";
-            }
-
-            // 3. LOGO & CONTACT
-            if(d.name) document.getElementById('hero-title').innerText = d.name;
-            if(d.logo){document.getElementById('nav-logo').src=d.logo;document.getElementById('nav-logo').classList.remove('hidden');document.getElementById('nav-text').classList.add('hidden');}
-            document.getElementById('f-wa').innerText=d.wa||"Not Set"; 
-            document.getElementById('f-email').innerText=d.email||"Not Set";
-            document.getElementById('f-addr').innerText=d.addr||"Not Set"; 
-            if(d.wa) storeWa=d.wa;
-        });
-
-        // 🔥 LOAD CATEGORIES (CLICK FIX)
-        onValue(ref(db, 'categories'), (s) => {
-            const d=s.val(); if(d) {
-                allCats = Object.values(d);
-                // Dropdown Menu
-                document.getElementById('nav-cats').innerHTML = allCats.map(c => 
-                    `<button onclick="window.filter('${c}')" class="block w-full text-left px-4 py-3 hover:bg-blue-50 text-sm font-medium text-gray-700 border-b last:border-0">${c}</button>`
-                ).join('');
-                
-                // Mobile Menu
-                document.getElementById('mobile-cats').innerHTML = ['All',...allCats].map(c => 
-                    `<button onclick="window.filter('${c}')" class="px-4 py-2 rounded-full border text-xs font-bold whitespace-nowrap bg-white shadow-sm">${c}</button>`
-                ).join('');
-                
-                renderHome();
-            }
-        });
-
-        onValue(ref(db, 'products'), (s) => { const d=s.val(); if(!d) return; products=Object.entries(d).map(([k,v])=>({id:k,...v})); renderHome(); });
-
-        // 🔥 RENDER LOGIC
-        window.renderHome = () => {
-            const container = document.getElementById('main-content'); container.innerHTML = ""; document.getElementById('sub-cat-bar').classList.add('hidden');
-            allCats.forEach(cat => { 
-                const list = products.filter(p => p.cat === cat).slice(0, 8); 
-                if(list.length > 0) { 
-                    container.innerHTML += `<div class="mb-10"><div class="flex justify-between items-center mb-4 border-b pb-2"><h2 class="text-2xl font-bold text-gray-800">${cat}</h2><button onclick="window.filter('${cat}')" class="text-sm text-blue-600 font-bold hover:underline">View All <i class="fa-solid fa-arrow-right"></i></button></div><div class="grid grid-cols-2 md:grid-cols-4 gap-6">${list.map(p=>getCard(p)).join('')}</div></div>`; 
-                }
+            update(ref(db,'settings'),{
+                wa:document.getElementById('store-wa').value,
+                email:document.getElementById('store-email').value,
+                addr:document.getElementById('store-addr').value,
+                name:document.getElementById('store-name').value,
+                desc:document.getElementById('store-desc').value,
+                about:document.getElementById('store-about').value,
+                logo:window.tempLogo||currentLogo
+            }).then(() => {
+                btn.innerText = "Saved! ✔"; btn.classList.remove('bg-gray-500'); btn.classList.add('bg-green-600');
+                setTimeout(() => { btn.innerText = originalText; btn.classList.remove('bg-green-600'); }, 2000);
             });
-        }
+        };
 
-        window.filter = (cat) => {
-            activeCat = cat; if(cat === 'All') { renderHome(); return; }
-            const list = products.filter(p => p.cat === cat);
-            document.getElementById('main-content').innerHTML = `<h2 class="text-3xl font-bold text-gray-800 mb-6">${cat}</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-6">${list.map(p=>getCard(p)).join('')}</div>`;
-            
-            // Sub Categories
-            const subCats = [...new Set(list.map(p => p.subCat).filter(Boolean))];
-            const subBar = document.getElementById('sub-cat-bar'); const subFilters = document.getElementById('sub-filters');
-            if(subCats.length > 0) { 
-                subBar.classList.remove('hidden'); 
-                subFilters.innerHTML = `<button onclick="window.filter('${cat}')" class="px-4 py-1 rounded-full bg-blue-600 text-white text-sm font-bold shadow">All</button>` + 
-                subCats.map(sc => `<button onclick="window.filterSub('${sc}')" class="px-4 py-1 rounded-full bg-white border hover:bg-gray-100 text-gray-700 text-sm font-bold shadow-sm transition">${sc}</button>`).join(''); 
-            } else { subBar.classList.add('hidden'); }
-        }
+        // HANDLERS
+        window.handleImg=(e)=>{const f=e.target.files; if(f.length>3)return alert("Max 3"); tempImages=[]; document.getElementById('preview-box').innerHTML=""; Array.from(f).forEach(file=>{const r=new FileReader();r.onload=x=>{tempImages.push(x.target.result);document.getElementById('preview-box').innerHTML+=`<img src="${x.target.result}" class="h-20 w-full object-contain border rounded">`};r.readAsDataURL(file);})};
+        window.handleLogo=(e)=>{const r=new FileReader();r.onload=x=>{window.tempLogo=x.target.result;document.getElementById('logo-preview').src=x.target.result;document.getElementById('logo-preview').classList.remove('hidden');};r.readAsDataURL(e.target.files[0]);}
 
-        window.filterSub = (sub) => { const list = products.filter(p => p.cat === activeCat && p.subCat === sub); document.getElementById('main-content').innerHTML = `<h2 class="text-2xl font-bold text-gray-800 mb-6">${activeCat} <span class="text-gray-400">/</span> ${sub}</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-6">${list.map(p=>getCard(p)).join('')}</div>`; }
-        function getCard(p) { const img = (p.images && p.images.length) ? p.images[0] : (p.image||""); return `<div class="bg-white rounded-xl border border-gray-100 p-3 shadow-sm hover:shadow-xl transition duration-300 cursor-pointer group" onclick="window.openModal('${p.id}')"><div class="h-48 overflow-hidden rounded-lg mb-3"><img src="${img}" class="h-full w-full object-contain group-hover:scale-110 transition duration-500"></div><h3 class="font-bold truncate text-gray-800">${p.name}</h3><div class="text-blue-600 font-bold text-lg">₹${p.price}</div><div class="grid grid-cols-2 gap-2 mt-3"><button onclick="event.stopPropagation();window.add('${p.id}')" class="bg-gray-100 text-xs font-bold py-2 rounded hover:bg-gray-200">ADD CART</button><button onclick="event.stopPropagation();window.buyNow('${p.id}')" class="bg-green-500 text-white text-xs font-bold py-2 rounded hover:bg-green-600">BUY NOW</button></div></div>`; }
-        window.calcTotal=()=>{const s=parseInt(document.getElementById('ship-loc').value)||0, t=cart.reduce((a,b)=>a+parseInt(b.price),0); document.getElementById('c-total').innerText="₹"+(t+s)};
-        window.checkout=()=>{if(!cart.length)return alert("Empty");const s=parseInt(document.getElementById('ship-loc').value);if(!s&&s!==0)return alert("Select Location");const t=cart.reduce((a,b)=>a+parseInt(b.price),0)+s;push(ref(db,'orders'),{date:new Date().toISOString(),items:cart.length,total:t,details:cart.map(x=>x.name)});let m=`*New Order*%0A`;cart.forEach(x=>m+=`• ${x.name} - ₹${x.price}%0A`);m+=`*Total: ₹${t}*`;window.open(`https://wa.me/${storeWa}?text=${m}`,'_blank');cart=[];window.upCart();window.toggleCart(false)};
-        window.add=(id)=>{cart.push(products.find(x=>x.id==id));window.upCart();window.toggleCart(true)}; window.upCart=()=>{document.getElementById('badge').innerText=cart.length;document.getElementById('badge').classList.toggle('hidden',!cart.length);document.getElementById('cart-items').innerHTML=cart.map((p,i)=>`<div class="flex gap-2 border p-2 text-xs items-center bg-gray-50 rounded"><img src="${(p.images&&p.images[0])||p.image}" class="w-10 h-10 object-contain bg-white border"><div class="flex-1 font-bold">${p.name}<div class="text-blue-600">₹${p.price}</div></div><button onclick="cart.splice(${i},1);window.upCart()" class="text-red-500 hover:bg-red-50 p-1 rounded"><i class="fa-solid fa-trash"></i></button></div>`).join('');window.calcTotal()}; window.toggleCart=(o)=>{const p=document.getElementById('cart-panel');if(o||p.classList.contains('translate-x-full'))p.classList.remove('translate-x-full');else p.classList.add('translate-x-full')};
-        window.buyNow=(id)=>{const p=products.find(x=>x.id==id); window.open(`https://wa.me/${storeWa}?text=*Buy:* ${p.name} (₹${p.price})`,'_blank')};
-        window.openModal=(id)=>{curPid=id;const p=products.find(x=>x.id==id),il=p.images||[p.image];document.getElementById('m-img').src=il[0];const tb=document.getElementById('m-thumbs');tb.innerHTML="";il.forEach(s=>{const t=document.createElement('img');t.src=s;t.className="w-16 h-16 object-cover border rounded cursor-pointer hover:border-blue-500";t.onclick=()=>document.getElementById('m-img').src=s;tb.appendChild(t)});document.getElementById('m-name').innerText=p.name;document.getElementById('m-price').innerText="₹"+p.price;document.getElementById('m-desc').innerText=p.desc||"";const vb=document.getElementById('m-video-box');if(p.video)vb.innerHTML=`<iframe class="w-full h-48 rounded" src="https://www.youtube.com/embed/${p.video.split('/').pop().replace('watch?v=','')}"></iframe>`;else vb.innerHTML="";document.getElementById('m-add-btn').onclick=()=>{window.add(id);document.getElementById('modal').classList.add('hidden')};document.getElementById('m-buy-btn').onclick=()=>{window.buyNow(id)};document.getElementById('modal').classList.remove('hidden')};
+        // PRODUCTS & CATS
+        window.saveProduct=(e)=>{
+            e.preventDefault(); if(!tempImages.length)return alert("Image needed"); 
+            push(ref(db,'products'),{
+                name:document.getElementById('p-name').value, price:document.getElementById('p-price').value, cp:document.getElementById('p-cp').value, mrp:document.getElementById('p-mrp').value, 
+                cat:document.getElementById('p-cat').value, subCat:document.getElementById('p-subcat').value, desc:document.getElementById('p-desc').value, video:document.getElementById('p-video').value, images:tempImages
+            }); 
+            alert("Added!"); e.target.reset(); tempImages=[]; document.getElementById('preview-box').innerHTML="";
+        };
+
+        const cRef=ref(db,'categories'); 
+        onValue(cRef,s=>{const d=s.val(), l=document.getElementById('cat-list-ui'), dd=document.getElementById('p-cat'); l.innerHTML=""; dd.innerHTML=""; if(d)Object.entries(d).forEach(([k,n])=>{l.innerHTML+=`<div class="flex justify-between p-3 bg-gray-50 rounded border items-center"><span class="font-bold">${n}</span><button onclick="window.del('${k}','categories')" class="text-red-500 bg-white p-1 rounded border shadow-sm px-3">Delete</button></div>`; dd.innerHTML+=`<option>${n}</option>`;}); else dd.innerHTML="<option>Default</option>";});
+        window.addCategory=(e)=>{e.preventDefault(); push(cRef,document.getElementById('new-cat-name').value); document.getElementById('new-cat-name').value="";};
+        
+        window.del=(k,path)=>remove(ref(db,path+'/'+k));
+        onValue(ref(db,'products'),s=>{const d=s.val(), l=document.getElementById('inv-body'); l.innerHTML=""; if(d)Object.entries(d).forEach(([k,p])=>{l.innerHTML+=`<tr class="border-b"><td class="p-3 font-bold text-gray-700">${p.name}</td><td class="p-3 text-green-600 font-bold">₹${p.price}</td><td class="p-3"><button onclick="del('${k}','products')" class="text-red-500 hover:bg-red-50 p-2 rounded">Delete</button></td></tr>`});});
+        onValue(ref(db,'orders'),s=>{const d=s.val(), l=document.getElementById('orders-body'); l.innerHTML=""; let r=0,p=0; if(d)Object.values(d).forEach(o=>{l.innerHTML+=`<tr class="border-b"><td class="p-3">${o.items}</td><td class="p-3 font-bold">₹${o.total}</td></tr>`; r+=o.total; p+=(o.total*0.3);}); document.getElementById('stat-rev').innerText="₹"+r; document.getElementById('stat-profit').innerText="₹"+p;});
+
+        window.view('settings');
     </script>
 </body>
 </html>
