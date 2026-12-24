@@ -1,264 +1,1141 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anandi Admin V48</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>body{font-family:'Inter',sans-serif;background:#f3f4f6}.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;color:#64748b;font-weight:500;margin-bottom:4px;transition:0.2s}.nav-btn:hover{background:#e2e8f0;color:#1e293b}.nav-active{background:#4f46e5!important;color:white!important}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Anandi Traders | Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --primary:#123d38;
+  --bg:#f3f6f4;
+  --border:#dce4e1;
+}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#172522;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border:1px solid #ccd8d2;
+  border-radius:7px;
+  background:white;
+  margin:6px 0 16px;
+}
+textarea{min-height:90px;resize:vertical}
+label{font-size:13px;font-weight:bold;color:#52615a}
+.btn{
+  padding:11px 17px;
+  border:0;
+  background:var(--primary);
+  color:white;
+  border-radius:7px;
+  font-weight:bold;
+}
+.btn:hover{background:#20594f}
+.danger{background:#b91c1c;color:white}
+.danger:hover{background:#991b1b}
+.secondary{background:#e4ece7;color:#123d38}
+.secondary:hover{background:#d3e0d8}
+.login{
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  background:#123d38;
+  padding:20px;
+}
+.login-card{
+  width:100%;
+  max-width:390px;
+  background:white;
+  border-radius:16px;
+  padding:30px;
+  box-shadow:0 12px 70px #0003;
+}
+.login-card h1{color:var(--primary)}
+.app{display:flex;min-height:100dvh}
+aside{
+  width:245px;
+  flex-shrink:0;
+  background:#123d38;
+  color:white;
+  padding:22px 15px;
+}
+aside h2{padding:0 10px;margin:5px 0 32px}
+nav{display:flex;flex-direction:column;gap:6px}
+.nav-btn{
+  width:100%;
+  text-align:left;
+  padding:13px;
+  background:transparent;
+  color:#d8e9e0;
+  border:0;
+  border-radius:7px;
+}
+.nav-btn.active,.nav-btn:hover{
+  background:#ffffff22;
+  color:white;
+}
+main{min-width:0;flex:1}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:20px 28px;
+  background:white;
+  border-bottom:1px solid var(--border);
+}
+header h2{margin:0}
+.content{max-width:1350px;margin:auto;padding:26px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+  margin-bottom:20px;
+}
+.card h3{margin:0 0 22px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.stat{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  border-top:4px solid #123d38;
+}
+.stat p{color:#66756e;font-size:13px}
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:#123d38;
+  overflow-wrap:anywhere;
+}
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e4e9e6}
+th{background:#f4f7f5;color:#66756e;font-size:13px}
+td{font-size:14px}
+td button{margin:3px}
+td select{min-width:125px;margin:0}
+.preview{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.preview img{
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  border-radius:8px;
+  border:1px solid var(--border);
+}
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  border-bottom:1px solid var(--border);
+}
+.small{color:#66756e;font-size:13px;line-height:1.6}
+#notice{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  max-width:calc(100% - 40px);
+  padding:15px 22px;
+  color:white;
+  background:#172522;
+  border-radius:9px;
+  z-index:100;
+}
+[hidden]{display:none!important}
+@media(max-width:950px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .app{display:block}
+  aside{width:100%;padding:12px}
+  aside h2{margin:10px}
+  nav{flex-direction:row;overflow:auto}
+  .nav-btn{width:auto;white-space:nowrap}
+  header{padding:16px}
+  .content{padding:15px}
+  .grid2{grid-template-columns:1fr}
+  .card{padding:16px}
+}
+</style>
 </head>
-<body class="bg-gray-100 h-screen overflow-hidden">
 
-    <!-- LOGIN SCREEN -->
-    <div id="login-screen" class="fixed inset-0 bg-gray-900 z-50 flex items-center justify-center">
-        <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-sm text-center">
-            <h2 class="text-2xl font-bold mb-2 text-indigo-700">Anandi Admin</h2>
-            <p class="text-gray-500 text-sm mb-6">Owner Login</p>
-            <form onsubmit="handleLogin(event)">
-                <input type="password" id="login-pass" class="w-full border-2 p-3 rounded-lg mb-4 text-center text-xl font-bold" placeholder="••••••" required>
-                <button class="w-full bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700">Login</button>
-            </form>
-        </div>
+<body>
+
+<div class="login" id="login-screen">
+  <form class="login-card" id="login-form">
+    <h1>Anandi Traders</h1>
+    <p class="small">Administrator Login</p>
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+
+    <button class="btn" style="width:100%">Sign In</button>
+    <p id="login-message" role="status"></p>
+  </form>
+</div>
+
+<div class="app" id="admin-app" hidden>
+
+<aside>
+  <h2>Anandi Traders</h2>
+  <nav>
+    <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+    <button class="nav-btn" data-view="inventory">Inventory</button>
+    <button class="nav-btn" data-view="product">Add Product</button>
+    <button class="nav-btn" data-view="categories">Categories</button>
+    <button class="nav-btn" data-view="orders">Orders</button>
+    <button class="nav-btn" data-view="settings">Website Settings</button>
+    <button class="nav-btn" id="logout">Logout</button>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <h2 id="page-title">Dashboard</h2>
+  <span class="small" id="admin-email"></span>
+</header>
+
+<div class="content">
+
+<section id="view-dashboard">
+  <div class="stats">
+    <div class="stat">
+      <p>Total Products</p>
+      <strong id="stat-products">0</strong>
+    </div>
+    <div class="stat">
+      <p>Total Orders</p>
+      <strong id="stat-orders">0</strong>
+    </div>
+    <div class="stat">
+      <p>Completed Order Revenue</p>
+      <strong id="stat-revenue">₹0</strong>
+    </div>
+    <div class="stat">
+      <p>Gross Profit</p>
+      <strong id="stat-profit">₹0</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Low-stock Products</h3>
+    <div id="low-stock"></div>
+  </div>
+
+  <div class="card">
+    <h3>Import Existing Website</h3>
+    <p class="small">
+      Copy your old products and website settings into the new secure catalogue.
+      Use only once when migrating the original website.
+    </p>
+    <button class="btn secondary" id="migrate">Import Old Data</button>
+  </div>
+</section>
+
+<section id="view-inventory" hidden>
+  <div class="card">
+    <input id="inventory-search" type="search" placeholder="Search inventory...">
+    <button class="btn" id="new-product">+ Add Product</button>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Selling Price</th>
+          <th>Cost Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="inventory-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="view-product" hidden>
+<form class="card" id="product-form">
+  <h3 id="product-heading">Add Product</h3>
+
+  <div class="grid2">
+    <div>
+      <label for="p-name">Product Name</label>
+      <input id="p-name" required maxlength="150">
+
+      <label for="p-category">Category</label>
+      <select id="p-category" required></select>
+
+      <label for="p-subcategory">Subcategory</label>
+      <input id="p-subcategory" maxlength="100">
+
+      <label for="p-sku">SKU / Product Code</label>
+      <input id="p-sku" maxlength="80">
+
+      <label for="p-description">Description</label>
+      <textarea id="p-description" maxlength="5000"></textarea>
+
+      <label for="p-video">YouTube Video URL</label>
+      <input type="url" id="p-video">
     </div>
 
-    <!-- MAIN DASHBOARD UI -->
-    <div id="dashboard-ui" class="flex h-screen hidden">
-        
-        <!-- SIDEBAR -->
-        <aside class="w-64 bg-white border-r flex flex-col z-20 hidden md:flex">
-            <div class="h-16 flex items-center px-6 border-b"><div class="font-bold text-xl text-indigo-600">Anandi <span class="text-gray-900">Traders</span></div></div>
-            <nav class="flex-1 p-4">
-                <button onclick="view('settings')" id="btn-settings" class="nav-btn bg-blue-50 text-blue-700 border border-blue-200 mb-4"><i class="fa-solid fa-pen-to-square w-5"></i> Website Editor</button>
-                <button onclick="view('dashboard')" id="btn-dashboard" class="nav-btn"><i class="fa-solid fa-chart-line w-5"></i> Dashboard</button>
-                <button onclick="view('orders')" id="btn-orders" class="nav-btn"><i class="fa-solid fa-box w-5"></i> Orders</button>
-                <div class="border-t my-3"></div>
-                <button onclick="view('categories')" id="btn-categories" class="nav-btn"><i class="fa-solid fa-tags w-5"></i> Categories</button>
-                <button onclick="view('add')" id="btn-add" class="nav-btn"><i class="fa-solid fa-plus-circle w-5"></i> Add Product</button>
-                <button onclick="view('list')" id="btn-list" class="nav-btn"><i class="fa-solid fa-list w-5"></i> Inventory</button>
-            </nav>
-            <div class="p-4 border-t"><button onclick="logout()" class="w-full text-red-600 font-bold text-sm">Logout</button></div>
-        </aside>
+    <div>
+      <label for="p-cost">Cost Price (₹)</label>
+      <input id="p-cost" type="number" min="0" step="0.01" required>
 
-        <!-- CONTENT AREA -->
-        <main class="flex-1 overflow-y-auto">
-            <header class="bg-white h-16 border-b flex items-center justify-between px-6 sticky top-0 z-10">
-                <h2 class="font-bold text-lg text-gray-700" id="page-title">Website Settings</h2>
-                <div class="text-xs text-green-600 font-bold flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> Live Connected</div>
-            </header>
+      <label for="p-price">Selling Price (₹)</label>
+      <input id="p-price" type="number" min="0" step="0.01" required>
 
-            <div class="p-6 max-w-6xl mx-auto">
-                
-                <!-- 1. SETTINGS VIEW -->
-                <div id="view-settings" class="hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        
-                        <!-- WEBSITE CONTENT -->
-                        <div class="bg-white rounded-xl shadow-sm p-6 border-t-4 border-blue-500">
-                            <h3 class="font-bold text-gray-800 mb-6 border-b pb-2 flex items-center gap-2"><i class="fa-solid fa-globe"></i> Website Text & Look</h3>
-                            
-                            <!-- LOGO -->
-                            <div class="mb-4 bg-gray-50 p-3 rounded border">
-                                <label class="block text-xs font-bold text-gray-600 mb-2">Shop Logo</label>
-                                <div class="flex items-center gap-4">
-                                    <input type="file" onchange="handleLogo(event)" class="text-xs">
-                                    <img id="logo-preview" class="h-10 w-10 object-contain border rounded hidden bg-white">
-                                </div>
-                            </div>
+      <label for="p-mrp">MRP (₹)</label>
+      <input id="p-mrp" type="number" min="0" step="0.01">
 
-                            <!-- STORE NAME -->
-                            <div class="mb-4">
-                                <label class="block text-xs font-bold text-gray-600 mb-1">Store Name (Title)</label>
-                                <input id="store-name" class="w-full border p-2 rounded text-sm focus:border-blue-500 outline-none" placeholder="Ex: Anandi Traders">
-                            </div>
+      <label for="p-stock">Stock Quantity</label>
+      <input id="p-stock" type="number" min="0" step="1"
+        placeholder="Leave blank if not tracked">
 
-                            <!-- WELCOME TEXT -->
-                            <div class="mb-4">
-                                <label class="block text-xs font-bold text-blue-600 mb-1">HERO TEXT (Top Blue Banner)</label>
-                                <textarea id="store-desc" class="w-full border p-2 rounded h-20 text-sm focus:border-blue-500 outline-none" placeholder="Welcome text..."></textarea>
-                            </div>
+      <label for="p-images">Product Images (Maximum 3)</label>
+      <input id="p-images" type="file"
+        accept="image/jpeg,image/png,image/webp" multiple>
 
-                            <!-- ABOUT US -->
-                            <div class="mb-4">
-                                <label class="block text-xs font-bold text-gray-600 mb-1">ABOUT US (Footer Text)</label>
-                                <textarea id="store-about" class="w-full border p-2 rounded h-20 text-sm focus:border-gray-500 outline-none" placeholder="Shop details..."></textarea>
-                            </div>
-                            
-                            <button id="save-btn" onclick="saveSettings()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-all shadow">Save Changes</button>
-                        </div>
+      <div class="preview" id="image-preview"></div>
+    </div>
+  </div>
 
-                        <!-- CONTACT & SECURITY -->
-                        <div class="space-y-6">
-                            <div class="bg-green-50 rounded-xl shadow-sm p-6 border border-green-200">
-                                <h3 class="font-bold text-green-800 mb-4 border-b pb-2"><i class="fa-brands fa-whatsapp"></i> Contact Info</h3>
-                                
-                                <label class="block text-xs font-bold text-green-700">WhatsApp Number</label>
-                                <input id="store-wa" class="w-full border-2 border-green-400 p-2 rounded font-bold text-lg mb-3 bg-white text-gray-700" placeholder="9199999999">
-                                
-                                <label class="block text-xs font-bold text-gray-500">Email</label>
-                                <input id="store-email" class="w-full border p-2 rounded mb-2 bg-white text-sm">
-                                
-                                <label class="block text-xs font-bold text-gray-500">Address</label>
-                                <input id="store-addr" class="w-full border p-2 rounded mb-2 bg-white text-sm">
-                            </div>
+  <button class="btn" id="save-product">Save Product</button>
+  <button type="button" class="btn secondary" id="cancel-edit">Cancel</button>
+</form>
+</section>
 
-                            <div class="bg-red-50 rounded-xl shadow-sm p-6 border border-red-200">
-                                <h3 class="font-bold text-red-800 mb-3"><i class="fa-solid fa-lock"></i> Change Password</h3>
-                                <input id="old-pass" type="password" class="w-full border p-2 rounded mb-2 bg-white text-sm" placeholder="Current Password">
-                                <input id="new-pass" type="password" class="w-full border p-2 rounded mb-2 bg-white text-sm" placeholder="New Password">
-                                <input id="confirm-pass" type="password" class="w-full border p-2 rounded mb-2 bg-white text-sm" placeholder="Confirm New Password">
-                                <button onclick="changePass()" class="w-full bg-red-600 text-white font-bold py-2 rounded text-sm hover:bg-red-700">Update Password</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<section id="view-categories" hidden>
+  <div class="card">
+    <h3>Manage Categories</h3>
 
-                <!-- 2. ADD PRODUCT VIEW -->
-                <div id="view-add" class="hidden">
-                    <form onsubmit="saveProduct(event)" class="bg-white rounded-xl shadow-sm p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-4">
-                            <div>
-                                <label class="text-xs font-bold text-gray-500">Product Name</label>
-                                <input id="p-name" class="border p-2 w-full rounded" required>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <div><label class="text-xs font-bold text-gray-500">Cost Price</label><input id="p-cp" type="number" class="border p-2 w-full rounded" required></div>
-                                <div><label class="text-xs font-bold text-gray-500">Selling Price</label><input id="p-price" type="number" class="border p-2 w-full rounded font-bold text-green-600" required></div>
-                            </div>
-                            <div><label class="text-xs font-bold text-gray-500">MRP (Optional)</label><input id="p-mrp" type="number" class="border p-2 w-full rounded"></div>
-                            
-                            <div class="grid grid-cols-2 gap-2">
-                                <div><label class="text-xs font-bold text-gray-500">Category</label><select id="p-cat" class="w-full border-2 border-indigo-50 p-2 rounded bg-white font-bold"><option>Loading...</option></select></div>
-                                <div><label class="text-xs font-bold text-gray-500">Sub Category</label><input id="p-subcat" class="w-full border-2 border-indigo-50 p-2 rounded" placeholder="Ex: Mobile, Shirt"></div>
-                            </div>
-                            
-                            <div><label class="text-xs font-bold text-gray-500">Video Link</label><input id="p-video" class="w-full border-2 border-red-50 text-red-600 p-2 rounded" placeholder="YouTube URL"></div>
-                            <div><label class="text-xs font-bold text-gray-500">Description</label><textarea id="p-desc" class="border p-2 w-full rounded h-20"></textarea></div>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <label class="block font-bold text-sm text-gray-600">Upload Images (Select Max 3)</label>
-                            <input type="file" multiple accept="image/*" onchange="handleImg(event)" class="border p-2 w-full rounded">
-                            <div id="preview-box" class="grid grid-cols-3 gap-2 bg-gray-50 p-2 rounded min-h-[100px] border border-dashed"></div>
-                            <button class="w-full bg-indigo-600 text-white font-bold py-3 rounded hover:bg-indigo-700 transition">Save Product</button>
-                        </div>
-                    </form>
-                </div>
+    <form id="category-form">
+      <label for="category-name">New Category</label>
+      <input id="category-name" required maxlength="80">
+      <button class="btn">Add Category</button>
+    </form>
 
-                <!-- 3. CATEGORIES -->
-                <div id="view-categories" class="hidden">
-                    <div class="bg-white rounded-xl shadow-sm p-6 max-w-2xl mx-auto">
-                        <h3 class="font-bold text-lg mb-4">Manage Categories</h3>
-                        <form onsubmit="addCategory(event)" class="flex gap-3 mb-6">
-                            <input id="new-cat-name" class="flex-1 border-2 border-indigo-100 p-3 rounded-lg" placeholder="New Category Name" required>
-                            <button class="bg-indigo-600 text-white px-6 rounded-lg font-bold">Add</button>
-                        </form>
-                        <div id="cat-list-ui" class="space-y-2"></div>
-                    </div>
-                </div>
+    <div id="category-list"></div>
+  </div>
+</section>
 
-                <!-- 4. DASHBOARD -->
-                <div id="view-dashboard" class="hidden">
-                    <div class="grid grid-cols-2 gap-6">
-                        <div class="bg-white p-6 rounded shadow border-l-4 border-green-500"><h3>Total Profit</h3><h2 class="text-3xl font-bold text-green-600" id="stat-profit">₹0</h2></div>
-                        <div class="bg-white p-6 rounded shadow border-l-4 border-blue-500"><h3>Total Revenue</h3><h2 class="text-3xl font-bold text-gray-800" id="stat-rev">₹0</h2></div>
-                    </div>
-                </div>
+<section id="view-orders" hidden>
+  <form class="card" id="order-form">
+    <h3>Record a confirmed WhatsApp order</h3>
 
-                <!-- 5. LISTS -->
-                <div id="view-list" class="hidden"><div class="bg-white rounded shadow p-4"><table class="w-full text-sm text-left"><tbody id="inv-body"></tbody></table></div></div>
-                <div id="view-orders" class="hidden"><div class="bg-white rounded shadow p-4"><table class="w-full text-sm text-left"><tbody id="orders-body"></tbody></table></div></div>
+    <div class="grid2">
+      <div>
+        <label for="o-name">Customer name</label>
+        <input id="o-name" required maxlength="100">
 
-            </div>
-        </main>
+        <label for="o-phone">Phone</label>
+        <input id="o-phone" type="tel" pattern="[0-9]{10}" required>
+
+        <label for="o-items">Items and Quantities</label>
+        <textarea id="o-items" required maxlength="2000"></textarea>
+      </div>
+
+      <div>
+        <label for="o-address">Delivery Address</label>
+        <textarea id="o-address" maxlength="500"></textarea>
+
+        <label for="o-total">Total Revenue (₹)</label>
+        <input id="o-total" type="number" min="0" step="0.01" required>
+
+        <label for="o-cost">Total Direct Cost (₹)</label>
+        <input id="o-cost" type="number" min="0" step="0.01" required>
+      </div>
     </div>
 
-    <!-- FIREBASE LOGIC -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+    <button class="btn">Record Order</button>
+  </form>
 
-        // 🔴 AAPKA CONFIG
-        const firebaseConfig = { apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q", authDomain: "anandi-store.firebaseapp.com", databaseURL: "https://anandi-store-default-rtdb.firebaseio.com", projectId: "anandi-store", storageBucket: "anandi-store.firebasestorage.app", messagingSenderId: "425386150717", appId: "1:425386150717:web:b045c9ca40b82f79a1d354" };
-        const app = initializeApp(firebaseConfig); const db = getDatabase(app);
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="orders-body"></tbody>
+    </table>
+  </div>
+</section>
 
-        let tempImages=[], tempLogo=null, currentLogo="", adminPass="admin123";
+<section id="view-settings" hidden>
 
-        // AUTH
-        onValue(ref(db,'settings/password'),s=>{if(s.val())adminPass=s.val()});
-        window.handleLogin=(e)=>{e.preventDefault(); if(document.getElementById('login-pass').value===adminPass){document.getElementById('login-screen').classList.add('hidden');document.getElementById('dashboard-ui').classList.remove('hidden');}else alert("Wrong Password!");}
-        
-        // PASSWORD CHANGE
-        window.changePass = () => {
-            const oldP=document.getElementById('old-pass').value;
-            const newP=document.getElementById('new-pass').value;
-            const confP=document.getElementById('confirm-pass').value;
-            if(oldP!==adminPass) return alert("❌ Current password galat hai!");
-            if(newP!==confP) return alert("❌ New password match nahi kar raha!");
-            if(newP.length<4) return alert("❌ Password bahut chhota hai!");
-            update(ref(db,'settings'),{password:newP});
-            alert("✅ Password changed successfully!");
-            location.reload();
-        };
+<form class="card" id="settings-form">
+  <h3>Store Settings</h3>
 
-        window.logout=()=>location.reload();
-        window.view=(id)=>{['dashboard','add','list','orders','settings','categories'].forEach(v=>document.getElementById('view-'+v).classList.add('hidden'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('nav-active'));document.getElementById('view-'+id).classList.remove('hidden');document.getElementById('btn-'+id).classList.add('nav-active');document.getElementById('page-title').innerText=id.toUpperCase();}
+  <div class="grid2">
+    <div>
+      <label for="store-name">Website Name</label>
+      <input id="store-name" required maxlength="100">
 
-        // LOAD SETTINGS
-        onValue(ref(db,'settings'),(s)=>{
-            const d=s.val()||{};
-            document.getElementById('store-wa').value=d.wa||"";
-            document.getElementById('store-email').value=d.email||"";
-            document.getElementById('store-addr').value=d.addr||"";
-            document.getElementById('store-name').value=d.name||"";
-            document.getElementById('store-desc').value=d.desc||""; // Hero Text
-            document.getElementById('store-about').value=d.about||""; // Footer Text
-            if(d.logo){currentLogo=d.logo; document.getElementById('logo-preview').src=d.logo; document.getElementById('logo-preview').classList.remove('hidden');}
-        });
+      <label for="store-desc">Homepage Description</label>
+      <textarea id="store-desc" maxlength="2000"></textarea>
 
-        // SAVE SETTINGS (WITH ANIMATION)
-        window.saveSettings=()=>{
-            const btn = document.getElementById('save-btn');
-            const originalText = btn.innerText;
-            btn.innerText = "Saving..."; btn.classList.add('bg-gray-500');
-            
-            update(ref(db,'settings'),{
-                wa:document.getElementById('store-wa').value,
-                email:document.getElementById('store-email').value,
-                addr:document.getElementById('store-addr').value,
-                name:document.getElementById('store-name').value,
-                desc:document.getElementById('store-desc').value,
-                about:document.getElementById('store-about').value,
-                logo:window.tempLogo||currentLogo
-            }).then(() => {
-                btn.innerText = "Saved! ✔"; btn.classList.remove('bg-gray-500'); btn.classList.add('bg-green-600');
-                setTimeout(() => { btn.innerText = originalText; btn.classList.remove('bg-green-600'); }, 2000);
-            });
-        };
+      <label for="store-about">About Us</label>
+      <textarea id="store-about" maxlength="4000"></textarea>
+    </div>
 
-        // HANDLERS
-        window.handleImg=(e)=>{const f=e.target.files; if(f.length>3)return alert("Max 3"); tempImages=[]; document.getElementById('preview-box').innerHTML=""; Array.from(f).forEach(file=>{const r=new FileReader();r.onload=x=>{tempImages.push(x.target.result);document.getElementById('preview-box').innerHTML+=`<img src="${x.target.result}" class="h-20 w-full object-contain border rounded">`};r.readAsDataURL(file);})};
-        window.handleLogo=(e)=>{const r=new FileReader();r.onload=x=>{window.tempLogo=x.target.result;document.getElementById('logo-preview').src=x.target.result;document.getElementById('logo-preview').classList.remove('hidden');};r.readAsDataURL(e.target.files[0]);}
+    <div>
+      <label for="store-wa">WhatsApp Number (with country code)</label>
+      <input id="store-wa" type="tel" required placeholder="91XXXXXXXXXX">
 
-        // PRODUCTS & CATS
-        window.saveProduct=(e)=>{
-            e.preventDefault(); if(!tempImages.length)return alert("Image needed"); 
-            push(ref(db,'products'),{
-                name:document.getElementById('p-name').value, price:document.getElementById('p-price').value, cp:document.getElementById('p-cp').value, mrp:document.getElementById('p-mrp').value, 
-                cat:document.getElementById('p-cat').value, subCat:document.getElementById('p-subcat').value, desc:document.getElementById('p-desc').value, video:document.getElementById('p-video').value, images:tempImages
-            }); 
-            alert("Added!"); e.target.reset(); tempImages=[]; document.getElementById('preview-box').innerHTML="";
-        };
+      <label for="store-email">Business Email</label>
+      <input id="store-email" type="email">
 
-        const cRef=ref(db,'categories'); 
-        onValue(cRef,s=>{const d=s.val(), l=document.getElementById('cat-list-ui'), dd=document.getElementById('p-cat'); l.innerHTML=""; dd.innerHTML=""; if(d)Object.entries(d).forEach(([k,n])=>{l.innerHTML+=`<div class="flex justify-between p-3 bg-gray-50 rounded border items-center"><span class="font-bold">${n}</span><button onclick="window.del('${k}','categories')" class="text-red-500 bg-white p-1 rounded border shadow-sm px-3">Delete</button></div>`; dd.innerHTML+=`<option>${n}</option>`;}); else dd.innerHTML="<option>Default</option>";});
-        window.addCategory=(e)=>{e.preventDefault(); push(cRef,document.getElementById('new-cat-name').value); document.getElementById('new-cat-name').value="";};
-        
-        window.del=(k,path)=>remove(ref(db,path+'/'+k));
-        onValue(ref(db,'products'),s=>{const d=s.val(), l=document.getElementById('inv-body'); l.innerHTML=""; if(d)Object.entries(d).forEach(([k,p])=>{l.innerHTML+=`<tr class="border-b"><td class="p-3 font-bold text-gray-700">${p.name}</td><td class="p-3 text-green-600 font-bold">₹${p.price}</td><td class="p-3"><button onclick="del('${k}','products')" class="text-red-500 hover:bg-red-50 p-2 rounded">Delete</button></td></tr>`});});
-        onValue(ref(db,'orders'),s=>{const d=s.val(), l=document.getElementById('orders-body'); l.innerHTML=""; let r=0,p=0; if(d)Object.values(d).forEach(o=>{l.innerHTML+=`<tr class="border-b"><td class="p-3">${o.items}</td><td class="p-3 font-bold">₹${o.total}</td></tr>`; r+=o.total; p+=(o.total*0.3);}); document.getElementById('stat-rev').innerText="₹"+r; document.getElementById('stat-profit').innerText="₹"+p;});
+      <label for="store-address">Business Address</label>
+      <textarea id="store-address" maxlength="500"></textarea>
 
-        window.view('settings');
-    </script>
+      <label for="store-logo">Store Logo</label>
+      <input id="store-logo" type="file"
+        accept="image/jpeg,image/png,image/webp">
+
+      <div class="preview">
+        <img id="logo-preview" alt="Logo preview" hidden>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn">Save Settings</button>
+</form>
+
+<div class="card">
+  <h3>Account Security</h3>
+  <p class="small">
+    Send a password reset email to the authenticated administrator.
+  </p>
+  <button class="btn" id="reset-password">Reset Password</button>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<div id="notice" role="status" hidden></div>
+
+<script type="module">
+
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getDatabase,ref,get,onValue,push,set,update,remove,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+import {
+  getAuth,signInWithEmailAndPassword,onAuthStateChanged,
+  signOut,sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
+  authDomain:"anandi-store.firebaseapp.com",
+  databaseURL:"https://anandi-store-default-rtdb.firebaseio.com",
+  projectId:"anandi-store",
+  storageBucket:"anandi-store.firebasestorage.app",
+  messagingSenderId:"425386150717",
+  appId:"1:425386150717:web:b045c9ca40b82f79a1d354"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+
+let products={};
+let categories={};
+let costs={};
+let orders={};
+let settings={};
+let images=[];
+let logo="";
+let editId=null;
+let unsubscribers=[];
+let authorised=false;
+let noticeTimer;
+let imageTask=Promise.resolve();
+let logoTask=Promise.resolve();
+
+const money=x=>new Intl.NumberFormat("en-IN",{
+  style:"currency",currency:"INR"
+}).format(Number(x)||0);
+
+function el(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=String(text);
+  if(cls)e.className=cls;
+  return e;
+}
+
+function btn(text,cls,fn){
+  const b=el("button",text,cls);
+  b.type="button";
+  b.onclick=fn;
+  return b;
+}
+
+function notify(message){
+  $("notice").textContent=message;
+  $("notice").hidden=false;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>$("notice").hidden=true,4000);
+}
+
+function showView(name){
+  document.querySelectorAll("section[id^='view-']").forEach(s=>{
+    s.hidden=s.id!=="view-"+name;
+  });
+  document.querySelectorAll("[data-view]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.view===name);
+  });
+
+  const titles={
+    dashboard:"Dashboard",
+    inventory:"Inventory",
+    product:"Product Editor",
+    categories:"Categories",
+    orders:"Order Management",
+    settings:"Website Settings"
+  };
+  $("page-title").textContent=titles[name];
+}
+
+function run(form,action){
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!authorised)return notify("Not authorised.");
+
+    const submit=form.querySelector("button:not([type='button'])");
+    if(submit)submit.disabled=true;
+
+    try{
+      await action();
+    }catch(error){
+      notify(error.message||"Operation failed.");
+    }finally{
+      if(submit)submit.disabled=false;
+    }
+  });
+}
+
+function watch(path,callback){
+  unsubscribers.push(onValue(ref(db,path),s=>{
+    callback(s.val()||{});
+  },error=>notify("Database: "+error.message)));
+}
+
+function disconnect(){
+  unsubscribers.forEach(unsubscribe=>unsubscribe());
+  unsubscribers=[];
+  authorised=false;
+  products={};
+  categories={};
+  costs={};
+  orders={};
+  settings={};
+  images=[];
+  editId=null;
+}
+
+$("login-form").onsubmit=async e=>{
+  e.preventDefault();
+  const submit=e.target.querySelector("button");
+  submit.disabled=true;
+  $("login-message").textContent="Signing in...";
+
+  try{
+    await signInWithEmailAndPassword(
+      auth,$("email").value.trim(),$("password").value
+    );
+    $("password").value="";
+    $("login-message").textContent="";
+  }catch{
+    $("login-message").textContent="Unable to sign in. Check your email and password.";
+  }finally{
+    submit.disabled=false;
+  }
+};
+
+onAuthStateChanged(auth,async user=>{
+  disconnect();
+  $("login-screen").hidden=false;
+  $("admin-app").hidden=true;
+
+  if(!user)return;
+
+  try{
+    const permission=await get(ref(db,"admins/"+user.uid));
+    if(permission.val()!==true){
+      await signOut(auth);
+      $("login-message").textContent="This account is not an authorised administrator.";
+      return;
+    }
+
+    authorised=true;
+    $("login-screen").hidden=true;
+    $("admin-app").hidden=false;
+    $("admin-email").textContent=user.email||"Administrator";
+    showView("dashboard");
+
+    watch("catalog",data=>{
+      products=data;
+      renderInventory();
+      renderDashboard();
+    });
+
+    watch("productCosts",data=>{
+      costs=data;
+      renderInventory();
+    });
+
+    watch("categories",data=>{
+      categories=data;
+      renderCategories();
+    });
+
+    watch("orders",data=>{
+      orders=data;
+      renderOrders();
+      renderDashboard();
+    });
+
+    watch("publicSettings",data=>{
+      settings=data;
+      fillSettings();
+    });
+
+  }catch{
+    await signOut(auth);
+    $("login-message").textContent="Access denied. Check administrator permissions.";
+  }
+});
+
+$("logout").onclick=()=>signOut(auth);
+
+document.querySelectorAll("[data-view]").forEach(b=>{
+  b.onclick=()=>{
+    if(b.dataset.view==="product")resetProduct();
+    showView(b.dataset.view);
+  };
+});
+
+$("reset-password").onclick=async()=>{
+  try{
+    await sendPasswordResetEmail(auth,auth.currentUser.email);
+    notify("Password reset email sent.");
+  }catch(error){
+    notify(error.message);
+  }
+};
+
+function safeImage(url){
+  if(typeof url!=="string")return "";
+  if(/^data:image\/(jpeg|png|webp|gif);base64,/i.test(url))return url;
+
+  try{
+    const u=new URL(url);
+    return u.protocol==="https:"?u.href:"";
+  }catch{return ""}
+}
+
+function preview(container,list){
+  container.replaceChildren();
+  list.forEach(src=>{
+    const url=safeImage(src);
+    if(!url)return;
+    const img=el("img");
+    img.src=url;
+    img.alt="Product image";
+    container.append(img);
+  });
+}
+
+async function compress(file,maxSize=900){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    throw Error("Please select JPEG, PNG or WebP images.");
+  }
+  if(file.size>10*1024*1024){
+    throw Error("Each selected image must be under 10 MB.");
+  }
+
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,maxSize/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="white";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close();
+
+  let quality=.8;
+  let output=canvas.toDataURL("image/jpeg",quality);
+
+  while(output.length>300000&&quality>.35){
+    quality-=.1;
+    output=canvas.toDataURL("image/jpeg",quality);
+  }
+  if(output.length>350000)throw Error("Image is too large after compression.");
+  return output;
+}
+
+$("p-images").onchange=()=>{
+  const files=Array.from($("p-images").files);
+  if(!files.length)return;
+  if(files.length>3){
+    $("p-images").value="";
+    return notify("Select at most three images.");
+  }
+
+  $("save-product").disabled=true;
+  imageTask=Promise.all(files.map(f=>compress(f)))
+    .then(result=>{
+      images=result;
+      preview($("image-preview"),images);
+    })
+    .catch(error=>{
+      $("p-images").value="";
+      notify(error.message);
+    })
+    .finally(()=>$("save-product").disabled=false);
+};
+
+$("store-logo").onchange=()=>{
+  const file=$("store-logo").files[0];
+  if(!file)return;
+
+  logoTask=compress(file,400).then(result=>{
+    logo=result;
+    $("logo-preview").src=result;
+    $("logo-preview").hidden=false;
+  }).catch(error=>notify(error.message));
+};
+
+function resetProduct(){
+  editId=null;
+  images=[];
+  $("product-form").reset();
+  $("image-preview").replaceChildren();
+  $("product-heading").textContent="Add Product";
+}
+
+$("new-product").onclick=()=>{
+  resetProduct();
+  showView("product");
+};
+$("cancel-edit").onclick=()=>{
+  resetProduct();
+  showView("inventory");
+};
+
+function editProduct(id){
+  const p=products[id];
+  if(!p)return;
+
+  resetProduct();
+  editId=id;
+  $("product-heading").textContent="Edit Product";
+  $("p-name").value=p.name||"";
+  $("p-category").value=p.cat||"";
+  $("p-subcategory").value=p.subCat||"";
+  $("p-sku").value=p.sku||"";
+  $("p-price").value=p.price??"";
+  $("p-cost").value=costs[id]??"";
+  $("p-mrp").value=p.mrp??"";
+  $("p-stock").value=p.stock??"";
+  $("p-description").value=p.desc||"";
+  $("p-video").value=p.video||"";
+  images=Object.values(p.images||{}).filter(safeImage);
+  preview($("image-preview"),images);
+  showView("product");
+}
+
+run($("product-form"),async()=>{
+  await imageTask;
+
+  const name=$("p-name").value.trim();
+  const category=$("p-category").value;
+  const price=Number($("p-price").value);
+  const cost=Number($("p-cost").value);
+  const mrp=$("p-mrp").value===""?null:Number($("p-mrp").value);
+  const stock=$("p-stock").value===""?null:Number($("p-stock").value);
+
+  if(!name||!category)throw Error("Name and category required.");
+  if(!Object.values(categories).includes(category)){
+    throw Error("Select a valid category.");
+  }
+
+  if(!Number.isFinite(price)||price<0||!Number.isFinite(cost)||cost<0){
+    throw Error("Invalid price.");
+  }
+
+  if(mrp!==null&&(!Number.isFinite(mrp)||mrp<price)){
+    throw Error("MRP cannot be below selling price.");
+  }
+
+  if(stock!==null&&(!Number.isInteger(stock)||stock<0)){
+    throw Error("Invalid stock.");
+  }
+
+  if(!images.length)throw Error("Upload at least one product image.");
+
+  const id=editId||push(ref(db,"catalog")).key;
+
+  const product={
+    name,
+    cat:category,
+    subCat:$("p-subcategory").value.trim(),
+    sku:$("p-sku").value.trim(),
+    desc:$("p-description").value.trim(),
+    video:$("p-video").value.trim(),
+    price,
+    images:[...images],
+    createdAt:products[id]?.createdAt||Date.now(),
+    updatedAt:serverTimestamp()
+  };
+
+  if(mrp!==null)product.mrp=mrp;
+  if(stock!==null)product.stock=stock;
+
+  await update(ref(db),{
+    ["catalog/"+id]:product,
+    ["productCosts/"+id]:cost
+  });
+
+  notify(editId?"Product updated.":"Product added.");
+  resetProduct();
+  showView("inventory");
+});
+
+function renderInventory(){
+  const body=$("inventory-body");
+  body.replaceChildren();
+
+  const query=$("inventory-search").value.toLowerCase().trim();
+
+  Object.entries(products).forEach(([id,p])=>{
+    if(!`${p.name} ${p.cat||""} ${p.sku||""}`.toLowerCase().includes(query)){
+      return;
+    }
+
+    const tr=el("tr");
+
+    [
+      p.name,
+      p.cat||"—",
+      money(p.price),
+      costs[id]===undefined?"—":money(costs[id]),
+      p.stock??"Not tracked"
+    ].forEach(value=>tr.append(el("td",value)));
+
+    const actions=el("td");
+    actions.append(
+      btn("Edit","btn secondary",()=>editProduct(id)),
+      btn("Delete","btn danger",async()=>{
+        if(!confirm("Delete "+p.name+"?"))return;
+        try{
+          await update(ref(db),{
+            ["catalog/"+id]:null,
+            ["productCosts/"+id]:null
+          });
+          notify("Product deleted.");
+        }catch(error){notify(error.message)}
+      })
+    );
+    tr.append(actions);
+    body.append(tr);
+  });
+}
+
+$("inventory-search").oninput=renderInventory;
+
+function renderCategories(){
+  const list=$("category-list");
+  const select=$("p-category");
+  const old=select.value;
+
+  list.replaceChildren();
+  select.replaceChildren(new Option("Select category",""));
+
+  Object.entries(categories).forEach(([id,name])=>{
+    select.append(new Option(name,name));
+    const row=el("div",undefined,"row");
+    row.append(el("strong",name));
+
+    row.append(btn("Delete","btn danger",async()=>{
+      if(Object.values(products).some(p=>p.cat===name)){
+        return notify("Move products out of this category before deleting it.");
+      }
+      if(!confirm("Delete category "+name+"?"))return;
+
+      try{
+        await remove(ref(db,"categories/"+id));
+        notify("Category deleted.");
+      }catch(error){notify(error.message)}
+    }));
+    list.append(row);
+  });
+
+  if(Object.values(categories).includes(old))select.value=old;
+}
+
+run($("category-form"),async()=>{
+  const name=$("category-name").value.trim();
+  if(!name)throw Error("Enter a category.");
+  if(Object.values(categories).some(c=>String(c).toLowerCase()===name.toLowerCase())){
+    throw Error("Category already exists.");
+  }
+
+  await push(ref(db,"categories"),name);
+  $("category-name").value="";
+  notify("Category added.");
+});
+
+function fillSettings(){
+  $("store-name").value=settings.name||"Anandi Traders";
+  $("store-desc").value=settings.desc||"";
+  $("store-about").value=settings.about||"";
+  $("store-wa").value=settings.wa||"";
+  $("store-email").value=settings.email||"";
+  $("store-address").value=settings.addr||"";
+  logo=settings.logo||"";
+  const url=safeImage(logo);
+  $("logo-preview").hidden=!url;
+  if(url)$("logo-preview").src=url;
+}
+
+run($("settings-form"),async()=>{
+  await logoTask;
+  let wa=$("store-wa").value.replace(/\D/g,"");
+  if(wa.length===10)wa="91"+wa;
+
+  if(!/^[1-9][0-9]{10,14}$/.test(wa)){
+    throw Error("Enter a valid WhatsApp number with country code.");
+  }
+
+  await set(ref(db,"publicSettings"),{
+    name:$("store-name").value.trim(),
+    desc:$("store-desc").value.trim(),
+    about:$("store-about").value.trim(),
+    wa,
+    email:$("store-email").value.trim(),
+    addr:$("store-address").value.trim(),
+    logo
+  });
+
+  notify("Website settings saved.");
+});
+
+run($("order-form"),async()=>{
+  const total=Number($("o-total").value);
+  const cost=Number($("o-cost").value);
+  if(!Number.isFinite(total)||total<0||!Number.isFinite(cost)||cost<0){
+    throw Error("Invalid amount.");
+  }
+
+  await push(ref(db,"orders"),{
+    customer:$("o-name").value.trim(),
+    phone:$("o-phone").value.trim(),
+    address:$("o-address").value.trim(),
+    items:$("o-items").value.trim(),
+    total,
+    cost,
+    status:"Confirmed",
+    createdAt:serverTimestamp()
+  });
+
+  $("order-form").reset();
+  notify("Order recorded.");
+});
+
+function renderOrders(){
+  const tbody=$("orders-body");
+  tbody.replaceChildren();
+
+  Object.entries(orders)
+    .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0))
+    .forEach(([id,o])=>{
+      const row=el("tr");
+
+      [
+        id.slice(-8),
+        o.customer||"—",
+        typeof o.items==="string"?o.items:JSON.stringify(o.items||{}),
+        money(o.total)
+      ].forEach(value=>row.append(el("td",value)));
+
+      const td=el("td");
+      const select=el("select");
+
+      ["Confirmed","Processing","Shipped","Completed","Cancelled"]
+        .forEach(s=>select.append(new Option(s,s)));
+
+      select.value=o.status||"Confirmed";
+
+      select.onchange=async()=>{
+        select.disabled=true;
+        try{
+          await update(ref(db,"orders/"+id),{
+            status:select.value
+          });
+          notify("Order status updated.");
+        }catch(error){
+          notify(error.message);
+          select.value=o.status||"Confirmed";
+        }finally{
+          select.disabled=false;
+        }
+      };
+
+      td.append(select);
+      row.append(td);
+      tbody.append(row);
+    });
+}
+
+function renderDashboard(){
+  const allProducts=Object.values(products);
+  const allOrders=Object.values(orders);
+  const completed=allOrders.filter(o=>o.status==="Completed");
+
+  $("stat-products").textContent=allProducts.length;
+  $("stat-orders").textContent=allOrders.length;
+
+  $("stat-revenue").textContent=money(
+    completed.reduce((sum,o)=>sum+(Number(o.total)||0),0)
+  );
+
+  const costKnown=completed.filter(o=>o.cost!==undefined);
+
+  $("stat-profit").textContent=completed.length!==costKnown.length
+    ?"Cost incomplete"
+    :money(costKnown.reduce((sum,o)=>sum+Number(o.total)-Number(o.cost),0));
+
+  const low=$("low-stock");
+  low.replaceChildren();
+
+  const list=allProducts.filter(p=>p.stock!==undefined&&Number(p.stock)<=5);
+
+  if(!list.length)low.append(el("p","No tracked low-stock products.","small"));
+  list.forEach(p=>{
+    const row=el("div",undefined,"row");
+    row.append(el("span",p.name),el("strong",p.stock+" remaining"));
+    low.append(row);
+  });
+}
+
+$("migrate").onclick=async()=>{
+  if(!authorised)return;
+  if(!confirm("Import your old products and website settings?"))return;
+
+  $("migrate").disabled=true;
+
+  try{
+    const [oldProducts,oldSettings,newProducts,newSettings]=await Promise.all([
+      get(ref(db,"products")),
+      get(ref(db,"settings")),
+      get(ref(db,"catalog")),
+      get(ref(db,"publicSettings"))
+    ]);
+
+    const changes={};
+    const existing=newProducts.val()||{};
+
+    for(const [id,p] of Object.entries(oldProducts.val()||{})){
+      if(existing[id])continue;
+
+      const price=Number(p.price);
+      if(!p.name||!Number.isFinite(price)||price<0)continue;
+
+      const product={
+        name:String(p.name).slice(0,150),
+        cat:String(p.cat||"Default"),
+        subCat:String(p.subCat||""),
+        desc:String(p.desc||""),
+        video:String(p.video||""),
+        price,
+        createdAt:Date.now()
+      };
+
+      const oldImages=Object.values(p.images||{}).filter(safeImage).slice(0,3);
+      if(!oldImages.length&&safeImage(p.image))oldImages.push(p.image);
+      if(oldImages.length)product.images=oldImages;
+
+      if(Number(p.mrp)>=price&&p.mrp!==""){
+        product.mrp=Number(p.mrp);
+      }
+
+      changes["catalog/"+id]=product;
+
+      if(p.cp!==undefined&&Number.isFinite(Number(p.cp))&&Number(p.cp)>=0){
+        changes["productCosts/"+id]=Number(p.cp);
+      }
+    }
+
+    if(!newSettings.exists()){
+      const s=oldSettings.val()||{};
+      changes.publicSettings={
+        name:String(s.name||"Anandi Traders"),
+        desc:String(s.desc||""),
+        about:String(s.about||""),
+        wa:String(s.wa||""),
+        email:String(s.email||""),
+        addr:String(s.addr||""),
+        logo:safeImage(s.logo)
+      };
+    }
+
+    if(Object.keys(changes).length){
+      await update(ref(db),changes);
+      notify("Old data imported successfully.");
+    }else{
+      notify("No new data to import.");
+    }
+
+  }catch(error){
+    notify(error.message);
+  }finally{
+    $("migrate").disabled=false;
+  }
+};
+
+</script>
 </body>
 </html>
