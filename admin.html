@@ -3,1139 +3,2662 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anandi Traders | Admin Panel</title>
 
 <style>
-*{box-sizing:border-box}
-:root{
-  --primary:#123d38;
-  --bg:#f3f6f4;
-  --border:#dce4e1;
+* {
+    box-sizing: border-box;
 }
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:#172522;
+
+:root {
+    --primary: #ea580c;
+    --dark: #18181b;
+    --light: #ffedd5;
+    --border: #e7e5e4;
 }
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{
-  width:100%;
-  padding:11px;
-  border:1px solid #ccd8d2;
-  border-radius:7px;
-  background:white;
-  margin:6px 0 16px;
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    color: #292524;
 }
-textarea{min-height:90px;resize:vertical}
-label{font-size:13px;font-weight:bold;color:#52615a}
-.btn{
-  padding:11px 17px;
-  border:0;
-  background:var(--primary);
-  color:white;
-  border-radius:7px;
-  font-weight:bold;
+
+button, input, select, textarea {
+    font: inherit;
 }
-.btn:hover{background:#20594f}
-.danger{background:#b91c1c;color:white}
-.danger:hover{background:#991b1b}
-.secondary{background:#e4ece7;color:#123d38}
-.secondary:hover{background:#d3e0d8}
-.login{
-  min-height:100dvh;
-  display:grid;
-  place-items:center;
-  background:#123d38;
-  padding:20px;
+
+button {
+    cursor: pointer;
 }
-.login-card{
-  width:100%;
-  max-width:390px;
-  background:white;
-  border-radius:16px;
-  padding:30px;
-  box-shadow:0 12px 70px #0003;
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
-.login-card h1{color:var(--primary)}
-.app{display:flex;min-height:100dvh}
-aside{
-  width:245px;
-  flex-shrink:0;
-  background:#123d38;
-  color:white;
-  padding:22px 15px;
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
 }
-aside h2{padding:0 10px;margin:5px 0 32px}
-nav{display:flex;flex-direction:column;gap:6px}
-.nav-btn{
-  width:100%;
-  text-align:left;
-  padding:13px;
-  background:transparent;
-  color:#d8e9e0;
-  border:0;
-  border-radius:7px;
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
 }
-.nav-btn.active,.nav-btn:hover{
-  background:#ffffff22;
-  color:white;
+
+label {
+    color: #57534e;
+    font-size: 13px;
+    font-weight: bold;
 }
-main{min-width:0;flex:1}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:20px 28px;
-  background:white;
-  border-bottom:1px solid var(--border);
+
+.btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
 }
-header h2{margin:0}
-.content{max-width:1350px;margin:auto;padding:26px}
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:23px;
-  margin-bottom:20px;
+
+.btn:hover {
+    background: #c2410c;
 }
-.card h3{margin:0 0 22px}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
+
+.secondary {
+    background: #ffedd5;
+    color: #9a3412;
 }
-.stat{
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  border-top:4px solid #123d38;
+
+.secondary:hover {
+    background: #fed7aa;
 }
-.stat p{color:#66756e;font-size:13px}
-.stat strong{
-  display:block;
-  font-size:25px;
-  color:#123d38;
-  overflow-wrap:anywhere;
+
+.danger {
+    background: #dc2626;
 }
-.grid2{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
+
+.danger:hover {
+    background: #b91c1c;
 }
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:13px;border-bottom:1px solid #e4e9e6}
-th{background:#f4f7f5;color:#66756e;font-size:13px}
-td{font-size:14px}
-td button{margin:3px}
-td select{min-width:125px;margin:0}
-.preview{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.preview img{
-  width:100px;
-  height:100px;
-  object-fit:contain;
-  border-radius:8px;
-  border:1px solid var(--border);
+
+.login {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #18181b;
+    padding: 20px;
 }
-.row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:12px;
-  border-bottom:1px solid var(--border);
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    border-top: 6px solid #ea580c;
+    box-shadow: 0 10px 50px #0004;
 }
-.small{color:#66756e;font-size:13px;line-height:1.6}
-#notice{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  max-width:calc(100% - 40px);
-  padding:15px 22px;
-  color:white;
-  background:#172522;
-  border-radius:9px;
-  z-index:100;
+
+.login-card h1 {
+    color: #ea580c;
 }
-[hidden]{display:none!important}
-@media(max-width:950px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.app {
+    display: flex;
+    min-height: 100dvh;
 }
-@media(max-width:700px){
-  .app{display:block}
-  aside{width:100%;padding:12px}
-  aside h2{margin:10px}
-  nav{flex-direction:row;overflow:auto}
-  .nav-btn{width:auto;white-space:nowrap}
-  header{padding:16px}
-  .content{padding:15px}
-  .grid2{grid-template-columns:1fr}
-  .card{padding:16px}
+
+aside {
+    width: 250px;
+    flex-shrink: 0;
+    background: #18181b;
+    color: white;
+    padding: 22px 14px;
+}
+
+aside h2 {
+    color: #fb923c;
+    padding: 0 10px;
+    margin: 8px 0 30px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-btn {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #d4d4d8;
+    text-align: left;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.nav-btn.active,
+.nav-btn:hover {
+    background: #ea580c;
+    color: white;
+}
+
+.promotion-nav {
+    background: #ffffff12;
+    color: #fdba74;
+    font-weight: bold;
+}
+
+main {
+    min-width: 0;
+    flex: 1;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.secure-label {
+    color: #15803d;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid #ea580c;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat p {
+    font-size: 13px;
+    color: #78716c;
+}
+
+.stat strong {
+    font-size: 27px;
+    color: #c2410c;
+    overflow-wrap: anywhere;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+td button {
+    margin: 3px;
+}
+
+td select {
+    margin: 0;
+    min-width: 130px;
+}
+
+.preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.preview img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.small {
+    font-size: 13px;
+    color: #78716c;
+    line-height: 1.6;
+}
+
+#notice {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: calc(100% - 40px);
+    padding: 15px 22px;
+    background: #18181b;
+    color: white;
+    border-radius: 9px;
+    z-index: 100;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:1000px) {
+    .stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px) {
+    .app {
+        display: block;
+    }
+
+    aside {
+        width: 100%;
+    }
+
+    aside h2 {
+        margin: 10px;
+    }
+
+    nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-btn {
+        white-space: nowrap;
+    }
+
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    header {
+        padding: 16px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- LOGIN SCREEN -->
+
 <div class="login" id="login-screen">
-  <form class="login-card" id="login-form">
-    <h1>Anandi Traders</h1>
-    <p class="small">Administrator Login</p>
 
-    <label for="email">Email address</label>
-    <input id="email" type="email" autocomplete="username" required>
+    <form class="login-card" id="login-form">
 
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required>
+        <h1>Anandi Traders</h1>
 
-    <button class="btn" style="width:100%">Sign In</button>
-    <p id="login-message" role="status"></p>
-  </form>
+        <p class="small">Secure Administrator Login</p>
+
+        <label for="email">Email Address</label>
+        <input id="email"
+               type="email"
+               autocomplete="username"
+               required>
+
+        <label for="password">Password</label>
+        <input id="password"
+               type="password"
+               autocomplete="current-password"
+               required>
+
+        <button class="btn" style="width:100%">
+            Sign In
+        </button>
+
+        <p id="login-message" role="status"></p>
+
+        <p class="small">
+            Automatic logout is enabled when the admin
+            page is reopened.
+        </p>
+
+    </form>
+
 </div>
+
+<!-- ADMIN PANEL -->
 
 <div class="app" id="admin-app" hidden>
 
-<aside>
-  <h2>Anandi Traders</h2>
-  <nav>
-    <button class="nav-btn active" data-view="dashboard">Dashboard</button>
-    <button class="nav-btn" data-view="inventory">Inventory</button>
-    <button class="nav-btn" data-view="product">Add Product</button>
-    <button class="nav-btn" data-view="categories">Categories</button>
-    <button class="nav-btn" data-view="orders">Orders</button>
-    <button class="nav-btn" data-view="settings">Website Settings</button>
-    <button class="nav-btn" id="logout">Logout</button>
-  </nav>
-</aside>
+    <aside>
 
-<main>
-<header>
-  <h2 id="page-title">Dashboard</h2>
-  <span class="small" id="admin-email"></span>
-</header>
+        <h2>Anandi Traders</h2>
 
-<div class="content">
+        <nav>
+
+            <button class="nav-btn active"
+                    data-view="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-btn"
+                    data-view="inventory">
+                Inventory
+            </button>
+
+            <button class="nav-btn"
+                    data-view="product">
+                Add Product
+            </button>
+
+            <button class="nav-btn"
+                    data-view="categories">
+                Categories
+            </button>
+
+            <button class="nav-btn"
+                    data-view="orders">
+                Orders
+            </button>
+
+            <!-- PROMOTION CENTER -->
+
+            <a class="nav-btn promotion-nav"
+               href="promotion.html">
+                Promotion Center
+            </a>
+
+            <button class="nav-btn"
+                    data-view="settings">
+                Website Settings
+            </button>
+
+            <a class="nav-btn"
+               href="index.html"
+               target="_blank"
+               rel="noopener">
+                View Website
+            </a>
+
+            <button class="nav-btn" id="logout">
+                Logout
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <main>
+
+        <!-- EMAIL REMOVED FROM HEADER -->
+
+        <header>
+
+            <h2 id="page-title">Dashboard</h2>
+
+            <span class="secure-label">
+                ● Administrator
+            </span>
+
+        </header>
+
+        <div class="content">
+
+<!-- DASHBOARD -->
 
 <section id="view-dashboard">
-  <div class="stats">
-    <div class="stat">
-      <p>Total Products</p>
-      <strong id="stat-products">0</strong>
-    </div>
-    <div class="stat">
-      <p>Total Orders</p>
-      <strong id="stat-orders">0</strong>
-    </div>
-    <div class="stat">
-      <p>Completed Order Revenue</p>
-      <strong id="stat-revenue">₹0</strong>
-    </div>
-    <div class="stat">
-      <p>Gross Profit</p>
-      <strong id="stat-profit">₹0</strong>
-    </div>
-  </div>
 
-  <div class="card" style="margin-top:20px">
-    <h3>Low-stock Products</h3>
-    <div id="low-stock"></div>
-  </div>
+    <div class="stats">
 
-  <div class="card">
-    <h3>Import Existing Website</h3>
-    <p class="small">
-      Copy your old products and website settings into the new secure catalogue.
-      Use only once when migrating the original website.
-    </p>
-    <button class="btn secondary" id="migrate">Import Old Data</button>
-  </div>
+        <div class="stat">
+            <p>Total Products</p>
+            <strong id="stat-products">0</strong>
+        </div>
+
+        <div class="stat">
+            <p>Total Orders</p>
+            <strong id="stat-orders">0</strong>
+        </div>
+
+        <div class="stat">
+            <p>Completed Order Revenue</p>
+            <strong id="stat-revenue">₹0</strong>
+        </div>
+
+        <div class="stat">
+            <p>Gross Profit</p>
+            <strong id="stat-profit">₹0</strong>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Quick Actions</h3>
+
+        <button class="btn" id="quick-add">
+            + Add Product
+        </button>
+
+        <button class="btn secondary"
+                id="quick-promotion">
+            Promote Products
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Low-stock Products</h3>
+
+        <div id="low-stock"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Import Existing Website</h3>
+
+        <p class="small">
+            Import existing products and website settings
+            into the secure catalogue.
+        </p>
+
+        <button class="btn secondary" id="migrate">
+            Import Old Data
+        </button>
+
+    </div>
+
 </section>
+
+<!-- INVENTORY -->
 
 <section id="view-inventory" hidden>
-  <div class="card">
-    <input id="inventory-search" type="search" placeholder="Search inventory...">
-    <button class="btn" id="new-product">+ Add Product</button>
-  </div>
 
-  <div class="card table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Category</th>
-          <th>Selling Price</th>
-          <th>Cost Price</th>
-          <th>Stock</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="inventory-body"></tbody>
-    </table>
-  </div>
+    <div class="card">
+
+        <input type="search"
+               id="inventory-search"
+               placeholder="Search inventory...">
+
+        <button class="btn" id="new-product">
+            + Add Product
+        </button>
+
+    </div>
+
+    <div class="card table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Selling Price</th>
+                    <th>Cost Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="inventory-body"></tbody>
+
+        </table>
+
+    </div>
+
 </section>
+
+<!-- ADD PRODUCT -->
 
 <section id="view-product" hidden>
-<form class="card" id="product-form">
-  <h3 id="product-heading">Add Product</h3>
 
-  <div class="grid2">
-    <div>
-      <label for="p-name">Product Name</label>
-      <input id="p-name" required maxlength="150">
+    <form class="card" id="product-form">
 
-      <label for="p-category">Category</label>
-      <select id="p-category" required></select>
+        <h3 id="product-heading">Add Product</h3>
 
-      <label for="p-subcategory">Subcategory</label>
-      <input id="p-subcategory" maxlength="100">
+        <div class="grid2">
 
-      <label for="p-sku">SKU / Product Code</label>
-      <input id="p-sku" maxlength="80">
+            <div>
 
-      <label for="p-description">Description</label>
-      <textarea id="p-description" maxlength="5000"></textarea>
+                <label>Product Name</label>
+                <input id="p-name" required maxlength="150">
 
-      <label for="p-video">YouTube Video URL</label>
-      <input type="url" id="p-video">
-    </div>
+                <label>Category</label>
+                <select id="p-category" required></select>
 
-    <div>
-      <label for="p-cost">Cost Price (₹)</label>
-      <input id="p-cost" type="number" min="0" step="0.01" required>
+                <label>Subcategory</label>
+                <input id="p-subcategory" maxlength="100">
 
-      <label for="p-price">Selling Price (₹)</label>
-      <input id="p-price" type="number" min="0" step="0.01" required>
+                <label>SKU / Product Code</label>
+                <input id="p-sku" maxlength="80">
 
-      <label for="p-mrp">MRP (₹)</label>
-      <input id="p-mrp" type="number" min="0" step="0.01">
+                <label>Description</label>
+                <textarea id="p-description"></textarea>
 
-      <label for="p-stock">Stock Quantity</label>
-      <input id="p-stock" type="number" min="0" step="1"
-        placeholder="Leave blank if not tracked">
+                <label>YouTube Video URL</label>
+                <input id="p-video" type="url">
 
-      <label for="p-images">Product Images (Maximum 3)</label>
-      <input id="p-images" type="file"
-        accept="image/jpeg,image/png,image/webp" multiple>
+            </div>
 
-      <div class="preview" id="image-preview"></div>
-    </div>
-  </div>
+            <div>
 
-  <button class="btn" id="save-product">Save Product</button>
-  <button type="button" class="btn secondary" id="cancel-edit">Cancel</button>
-</form>
-</section>
+                <label>Cost Price (₹)</label>
 
-<section id="view-categories" hidden>
-  <div class="card">
-    <h3>Manage Categories</h3>
+                <input id="p-cost"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       required>
 
-    <form id="category-form">
-      <label for="category-name">New Category</label>
-      <input id="category-name" required maxlength="80">
-      <button class="btn">Add Category</button>
+                <label>Selling Price (₹)</label>
+
+                <input id="p-price"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       required>
+
+                <label>MRP (₹)</label>
+
+                <input id="p-mrp"
+                       type="number"
+                       min="0"
+                       step="0.01">
+
+                <label>Stock Quantity</label>
+
+                <input id="p-stock"
+                       type="number"
+                       min="0"
+                       step="1"
+                       placeholder="Leave blank if not tracked">
+
+                <label>Product Images (Maximum 3)</label>
+
+                <input id="p-images"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp"
+                       multiple>
+
+                <div class="preview"
+                     id="image-preview"></div>
+
+            </div>
+
+        </div>
+
+        <button class="btn" id="save-product">
+            Save Product
+        </button>
+
+        <button type="button"
+                class="btn secondary"
+                id="cancel-edit">
+            Cancel
+        </button>
+
     </form>
 
-    <div id="category-list"></div>
-  </div>
 </section>
 
-<section id="view-orders" hidden>
-  <form class="card" id="order-form">
-    <h3>Record a confirmed WhatsApp order</h3>
+<!-- CATEGORY MANAGEMENT -->
 
-    <div class="grid2">
-      <div>
-        <label for="o-name">Customer name</label>
-        <input id="o-name" required maxlength="100">
+<section id="view-categories" hidden>
 
-        <label for="o-phone">Phone</label>
-        <input id="o-phone" type="tel" pattern="[0-9]{10}" required>
+    <div class="card">
 
-        <label for="o-items">Items and Quantities</label>
-        <textarea id="o-items" required maxlength="2000"></textarea>
-      </div>
+        <h3>Manage Categories</h3>
 
-      <div>
-        <label for="o-address">Delivery Address</label>
-        <textarea id="o-address" maxlength="500"></textarea>
+        <form id="category-form">
 
-        <label for="o-total">Total Revenue (₹)</label>
-        <input id="o-total" type="number" min="0" step="0.01" required>
+            <label>New Category</label>
 
-        <label for="o-cost">Total Direct Cost (₹)</label>
-        <input id="o-cost" type="number" min="0" step="0.01" required>
-      </div>
+            <input id="category-name"
+                   maxlength="80"
+                   required>
+
+            <button class="btn">
+                Add Category
+            </button>
+
+        </form>
+
+        <div id="category-list"></div>
+
     </div>
 
-    <button class="btn">Record Order</button>
-  </form>
-
-  <div class="card table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Order ID</th>
-          <th>Customer</th>
-          <th>Items</th>
-          <th>Total</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="orders-body"></tbody>
-    </table>
-  </div>
 </section>
+
+<!-- ORDER MANAGEMENT -->
+
+<section id="view-orders" hidden>
+
+    <form class="card" id="order-form">
+
+        <h3>Record Confirmed WhatsApp Order</h3>
+
+        <div class="grid2">
+
+            <div>
+
+                <label>Customer Name</label>
+                <input id="o-name" required>
+
+                <label>Phone Number</label>
+
+                <input id="o-phone"
+                       type="tel"
+                       pattern="[0-9]{10}"
+                       required>
+
+                <label>Items and Quantities</label>
+
+                <textarea id="o-items" required></textarea>
+
+            </div>
+
+            <div>
+
+                <label>Delivery Address</label>
+                <textarea id="o-address"></textarea>
+
+                <label>Total Revenue (₹)</label>
+
+                <input id="o-total"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       required>
+
+                <label>Total Direct Cost (₹)</label>
+
+                <input id="o-cost"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button class="btn">
+            Record Order
+        </button>
+
+    </form>
+
+    <div class="card table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="orders-body"></tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- WEBSITE SETTINGS -->
 
 <section id="view-settings" hidden>
 
-<form class="card" id="settings-form">
-  <h3>Store Settings</h3>
+    <form class="card" id="settings-form">
 
-  <div class="grid2">
-    <div>
-      <label for="store-name">Website Name</label>
-      <input id="store-name" required maxlength="100">
+        <h3>Website Settings</h3>
 
-      <label for="store-desc">Homepage Description</label>
-      <textarea id="store-desc" maxlength="2000"></textarea>
+        <div class="grid2">
 
-      <label for="store-about">About Us</label>
-      <textarea id="store-about" maxlength="4000"></textarea>
+            <div>
+
+                <label>Website Name</label>
+
+                <input id="store-name"
+                       required
+                       maxlength="100">
+
+                <label>Homepage Description</label>
+
+                <textarea id="store-desc"></textarea>
+
+                <label>About Us</label>
+
+                <textarea id="store-about"></textarea>
+
+            </div>
+
+            <div>
+
+                <label>WhatsApp Number</label>
+
+                <input id="store-wa"
+                       type="tel"
+                       placeholder="91XXXXXXXXXX"
+                       required>
+
+                <label>Business Email</label>
+
+                <input id="store-email" type="email">
+
+                <label>Business Address</label>
+
+                <textarea id="store-address"></textarea>
+
+                <label>Store Logo</label>
+
+                <input id="store-logo"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp">
+
+                <div class="preview">
+
+                    <img id="logo-preview"
+                         alt="Store logo"
+                         hidden>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="btn">
+
+            Save Website Settings
+
+        </button>
+
+    </form>
+
+    <div class="card">
+
+        <h3>Social Media Promotion</h3>
+
+        <p class="small">
+            Manage Instagram, Facebook and WhatsApp
+            promotions and social profile settings.
+        </p>
+
+        <button class="btn" id="settings-promotion">
+            Open Promotion Center
+        </button>
+
     </div>
 
-    <div>
-      <label for="store-wa">WhatsApp Number (with country code)</label>
-      <input id="store-wa" type="tel" required placeholder="91XXXXXXXXXX">
+    <div class="card">
 
-      <label for="store-email">Business Email</label>
-      <input id="store-email" type="email">
+        <h3>Account Security</h3>
 
-      <label for="store-address">Business Address</label>
-      <textarea id="store-address" maxlength="500"></textarea>
+        <p class="small">
+            Automatic logout is enabled. Your administrator
+            email is not displayed on the dashboard.
+        </p>
 
-      <label for="store-logo">Store Logo</label>
-      <input id="store-logo" type="file"
-        accept="image/jpeg,image/png,image/webp">
+        <button class="btn" id="reset-password">
+            Send Password Reset Email
+        </button>
 
-      <div class="preview">
-        <img id="logo-preview" alt="Logo preview" hidden>
-      </div>
     </div>
-  </div>
 
-  <button class="btn">Save Settings</button>
-</form>
-
-<div class="card">
-  <h3>Account Security</h3>
-  <p class="small">
-    Send a password reset email to the authenticated administrator.
-  </p>
-  <button class="btn" id="reset-password">Reset Password</button>
-</div>
 </section>
 
-</div>
-</main>
+        </div>
+
+    </main>
+
 </div>
 
 <div id="notice" role="status" hidden></div>
 
 <script type="module">
 
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+// FIREBASE IMPORTS
 
 import {
-  getDatabase,ref,get,onValue,push,set,update,remove,serverTimestamp
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    push,
+    update,
+    remove,
+    onValue,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 import {
-  getAuth,signInWithEmailAndPassword,onAuthStateChanged,
-  signOut,sendPasswordResetEmail
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut,
+    sendPasswordResetEmail,
+    setPersistence,
+    browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-const firebaseConfig={
-  apiKey:"AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
-  authDomain:"anandi-store.firebaseapp.com",
-  databaseURL:"https://anandi-store-default-rtdb.firebaseio.com",
-  projectId:"anandi-store",
-  storageBucket:"anandi-store.firebasestorage.app",
-  messagingSenderId:"425386150717",
-  appId:"1:425386150717:web:b045c9ca40b82f79a1d354"
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
+
+    authDomain: "anandi-store.firebaseapp.com",
+
+    databaseURL:
+        "https://anandi-store-default-rtdb.firebaseio.com",
+
+    projectId: "anandi-store",
+
+    storageBucket:
+        "anandi-store.firebasestorage.app",
+
+    messagingSenderId: "425386150717",
+
+    appId:
+        "1:425386150717:web:b045c9ca40b82f79a1d354"
+
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getDatabase(app);
-const auth=getAuth(app);
-const $=id=>document.getElementById(id);
+const app = initializeApp(firebaseConfig);
 
-let products={};
-let categories={};
-let costs={};
-let orders={};
-let settings={};
-let images=[];
-let logo="";
-let editId=null;
-let unsubscribers=[];
-let authorised=false;
-let noticeTimer;
-let imageTask=Promise.resolve();
-let logoTask=Promise.resolve();
+const db = getDatabase(app);
 
-const money=x=>new Intl.NumberFormat("en-IN",{
-  style:"currency",currency:"INR"
-}).format(Number(x)||0);
+const auth = getAuth(app);
 
-function el(tag,text,cls){
-  const e=document.createElement(tag);
-  if(text!==undefined)e.textContent=String(text);
-  if(cls)e.className=cls;
-  return e;
-}
+const $ = id => document.getElementById(id);
 
-function btn(text,cls,fn){
-  const b=el("button",text,cls);
-  b.type="button";
-  b.onclick=fn;
-  return b;
-}
+// VARIABLES
 
-function notify(message){
-  $("notice").textContent=message;
-  $("notice").hidden=false;
-  clearTimeout(noticeTimer);
-  noticeTimer=setTimeout(()=>$("notice").hidden=true,4000);
-}
+let authorised = false;
 
-function showView(name){
-  document.querySelectorAll("section[id^='view-']").forEach(s=>{
-    s.hidden=s.id!=="view-"+name;
-  });
-  document.querySelectorAll("[data-view]").forEach(b=>{
-    b.classList.toggle("active",b.dataset.view===name);
-  });
+let authReady = false;
 
-  const titles={
-    dashboard:"Dashboard",
-    inventory:"Inventory",
-    product:"Product Editor",
-    categories:"Categories",
-    orders:"Order Management",
-    settings:"Website Settings"
-  };
-  $("page-title").textContent=titles[name];
-}
+let products = {};
 
-function run(form,action){
-  form.addEventListener("submit",async e=>{
-    e.preventDefault();
-    if(!authorised)return notify("Not authorised.");
+let categories = {};
 
-    const submit=form.querySelector("button:not([type='button'])");
-    if(submit)submit.disabled=true;
+let costs = {};
 
-    try{
-      await action();
-    }catch(error){
-      notify(error.message||"Operation failed.");
-    }finally{
-      if(submit)submit.disabled=false;
-    }
-  });
-}
+let orders = {};
 
-function watch(path,callback){
-  unsubscribers.push(onValue(ref(db,path),s=>{
-    callback(s.val()||{});
-  },error=>notify("Database: "+error.message)));
-}
+let settings = {};
 
-function disconnect(){
-  unsubscribers.forEach(unsubscribe=>unsubscribe());
-  unsubscribers=[];
-  authorised=false;
-  products={};
-  categories={};
-  costs={};
-  orders={};
-  settings={};
-  images=[];
-  editId=null;
-}
+let images = [];
 
-$("login-form").onsubmit=async e=>{
-  e.preventDefault();
-  const submit=e.target.querySelector("button");
-  submit.disabled=true;
-  $("login-message").textContent="Signing in...";
+let logo = "";
 
-  try{
-    await signInWithEmailAndPassword(
-      auth,$("email").value.trim(),$("password").value
+let editId = null;
+
+let subscriptions = [];
+
+let imageTask = Promise.resolve();
+
+let logoTask = Promise.resolve();
+
+let imageGeneration = 0;
+
+let toastTimer;
+
+// AUTOMATIC LOGOUT
+
+try {
+
+    await setPersistence(
+
+        auth,
+
+        browserSessionPersistence
+
     );
-    $("password").value="";
-    $("login-message").textContent="";
-  }catch{
-    $("login-message").textContent="Unable to sign in. Check your email and password.";
-  }finally{
-    submit.disabled=false;
-  }
-};
 
-onAuthStateChanged(auth,async user=>{
-  disconnect();
-  $("login-screen").hidden=false;
-  $("admin-app").hidden=true;
+    // Logout every time admin.html loads.
 
-  if(!user)return;
-
-  try{
-    const permission=await get(ref(db,"admins/"+user.uid));
-    if(permission.val()!==true){
-      await signOut(auth);
-      $("login-message").textContent="This account is not an authorised administrator.";
-      return;
-    }
-
-    authorised=true;
-    $("login-screen").hidden=true;
-    $("admin-app").hidden=false;
-    $("admin-email").textContent = "Administrator";
-    showView("dashboard");
-
-    watch("catalog",data=>{
-      products=data;
-      renderInventory();
-      renderDashboard();
-    });
-
-    watch("productCosts",data=>{
-      costs=data;
-      renderInventory();
-    });
-
-    watch("categories",data=>{
-      categories=data;
-      renderCategories();
-    });
-
-    watch("orders",data=>{
-      orders=data;
-      renderOrders();
-      renderDashboard();
-    });
-
-    watch("publicSettings",data=>{
-      settings=data;
-      fillSettings();
-    });
-
-  }catch{
     await signOut(auth);
-    $("login-message").textContent="Access denied. Check administrator permissions.";
-  }
-});
 
-$("logout").onclick=()=>signOut(auth);
+    authReady = true;
 
-document.querySelectorAll("[data-view]").forEach(b=>{
-  b.onclick=()=>{
-    if(b.dataset.view==="product")resetProduct();
-    showView(b.dataset.view);
-  };
-});
+} catch (error) {
 
-$("reset-password").onclick=async()=>{
-  try{
-    await sendPasswordResetEmail(auth,auth.currentUser.email);
-    notify("Password reset email sent.");
-  }catch(error){
-    notify(error.message);
-  }
-};
+    $("login-message").textContent =
 
-function safeImage(url){
-  if(typeof url!=="string")return "";
-  if(/^data:image\/(jpeg|png|webp|gif);base64,/i.test(url))return url;
+        "Secure login initialization failed: " +
 
-  try{
-    const u=new URL(url);
-    return u.protocol==="https:"?u.href:"";
-  }catch{return ""}
+        error.message;
+
 }
 
-function preview(container,list){
-  container.replaceChildren();
-  list.forEach(src=>{
-    const url=safeImage(src);
-    if(!url)return;
-    const img=el("img");
-    img.src=url;
-    img.alt="Product image";
-    container.append(img);
-  });
-}
+// Handle browser back navigation.
 
-async function compress(file,maxSize=900){
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-    throw Error("Please select JPEG, PNG or WebP images.");
-  }
-  if(file.size>10*1024*1024){
-    throw Error("Each selected image must be under 10 MB.");
-  }
+window.addEventListener("pageshow", event => {
 
-  const bitmap=await createImageBitmap(file);
-  const scale=Math.min(1,maxSize/Math.max(bitmap.width,bitmap.height));
-  const canvas=document.createElement("canvas");
-  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    if (event.persisted) {
 
-  const ctx=canvas.getContext("2d");
-  ctx.fillStyle="white";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-  bitmap.close();
+        location.reload();
 
-  let quality=.8;
-  let output=canvas.toDataURL("image/jpeg",quality);
-
-  while(output.length>300000&&quality>.35){
-    quality-=.1;
-    output=canvas.toDataURL("image/jpeg",quality);
-  }
-  if(output.length>350000)throw Error("Image is too large after compression.");
-  return output;
-}
-
-$("p-images").onchange=()=>{
-  const files=Array.from($("p-images").files);
-  if(!files.length)return;
-  if(files.length>3){
-    $("p-images").value="";
-    return notify("Select at most three images.");
-  }
-
-  $("save-product").disabled=true;
-  imageTask=Promise.all(files.map(f=>compress(f)))
-    .then(result=>{
-      images=result;
-      preview($("image-preview"),images);
-    })
-    .catch(error=>{
-      $("p-images").value="";
-      notify(error.message);
-    })
-    .finally(()=>$("save-product").disabled=false);
-};
-
-$("store-logo").onchange=()=>{
-  const file=$("store-logo").files[0];
-  if(!file)return;
-
-  logoTask=compress(file,400).then(result=>{
-    logo=result;
-    $("logo-preview").src=result;
-    $("logo-preview").hidden=false;
-  }).catch(error=>notify(error.message));
-};
-
-function resetProduct(){
-  editId=null;
-  images=[];
-  $("product-form").reset();
-  $("image-preview").replaceChildren();
-  $("product-heading").textContent="Add Product";
-}
-
-$("new-product").onclick=()=>{
-  resetProduct();
-  showView("product");
-};
-$("cancel-edit").onclick=()=>{
-  resetProduct();
-  showView("inventory");
-};
-
-function editProduct(id){
-  const p=products[id];
-  if(!p)return;
-
-  resetProduct();
-  editId=id;
-  $("product-heading").textContent="Edit Product";
-  $("p-name").value=p.name||"";
-  $("p-category").value=p.cat||"";
-  $("p-subcategory").value=p.subCat||"";
-  $("p-sku").value=p.sku||"";
-  $("p-price").value=p.price??"";
-  $("p-cost").value=costs[id]??"";
-  $("p-mrp").value=p.mrp??"";
-  $("p-stock").value=p.stock??"";
-  $("p-description").value=p.desc||"";
-  $("p-video").value=p.video||"";
-  images=Object.values(p.images||{}).filter(safeImage);
-  preview($("image-preview"),images);
-  showView("product");
-}
-
-run($("product-form"),async()=>{
-  await imageTask;
-
-  const name=$("p-name").value.trim();
-  const category=$("p-category").value;
-  const price=Number($("p-price").value);
-  const cost=Number($("p-cost").value);
-  const mrp=$("p-mrp").value===""?null:Number($("p-mrp").value);
-  const stock=$("p-stock").value===""?null:Number($("p-stock").value);
-
-  if(!name||!category)throw Error("Name and category required.");
-  if(!Object.values(categories).includes(category)){
-    throw Error("Select a valid category.");
-  }
-
-  if(!Number.isFinite(price)||price<0||!Number.isFinite(cost)||cost<0){
-    throw Error("Invalid price.");
-  }
-
-  if(mrp!==null&&(!Number.isFinite(mrp)||mrp<price)){
-    throw Error("MRP cannot be below selling price.");
-  }
-
-  if(stock!==null&&(!Number.isInteger(stock)||stock<0)){
-    throw Error("Invalid stock.");
-  }
-
-  if(!images.length)throw Error("Upload at least one product image.");
-
-  const id=editId||push(ref(db,"catalog")).key;
-
-  const product={
-    name,
-    cat:category,
-    subCat:$("p-subcategory").value.trim(),
-    sku:$("p-sku").value.trim(),
-    desc:$("p-description").value.trim(),
-    video:$("p-video").value.trim(),
-    price,
-    images:[...images],
-    createdAt:products[id]?.createdAt||Date.now(),
-    updatedAt:serverTimestamp()
-  };
-
-  if(mrp!==null)product.mrp=mrp;
-  if(stock!==null)product.stock=stock;
-
-  await update(ref(db),{
-    ["catalog/"+id]:product,
-    ["productCosts/"+id]:cost
-  });
-
-  notify(editId?"Product updated.":"Product added.");
-  resetProduct();
-  showView("inventory");
-});
-
-function renderInventory(){
-  const body=$("inventory-body");
-  body.replaceChildren();
-
-  const query=$("inventory-search").value.toLowerCase().trim();
-
-  Object.entries(products).forEach(([id,p])=>{
-    if(!`${p.name} ${p.cat||""} ${p.sku||""}`.toLowerCase().includes(query)){
-      return;
     }
 
-    const tr=el("tr");
-
-    [
-      p.name,
-      p.cat||"—",
-      money(p.price),
-      costs[id]===undefined?"—":money(costs[id]),
-      p.stock??"Not tracked"
-    ].forEach(value=>tr.append(el("td",value)));
-
-    const actions=el("td");
-    actions.append(
-      btn("Edit","btn secondary",()=>editProduct(id)),
-      btn("Delete","btn danger",async()=>{
-        if(!confirm("Delete "+p.name+"?"))return;
-        try{
-          await update(ref(db),{
-            ["catalog/"+id]:null,
-            ["productCosts/"+id]:null
-          });
-          notify("Product deleted.");
-        }catch(error){notify(error.message)}
-      })
-    );
-    tr.append(actions);
-    body.append(tr);
-  });
-}
-
-$("inventory-search").oninput=renderInventory;
-
-function renderCategories(){
-  const list=$("category-list");
-  const select=$("p-category");
-  const old=select.value;
-
-  list.replaceChildren();
-  select.replaceChildren(new Option("Select category",""));
-
-  Object.entries(categories).forEach(([id,name])=>{
-    select.append(new Option(name,name));
-    const row=el("div",undefined,"row");
-    row.append(el("strong",name));
-
-    row.append(btn("Delete","btn danger",async()=>{
-      if(Object.values(products).some(p=>p.cat===name)){
-        return notify("Move products out of this category before deleting it.");
-      }
-      if(!confirm("Delete category "+name+"?"))return;
-
-      try{
-        await remove(ref(db,"categories/"+id));
-        notify("Category deleted.");
-      }catch(error){notify(error.message)}
-    }));
-    list.append(row);
-  });
-
-  if(Object.values(categories).includes(old))select.value=old;
-}
-
-run($("category-form"),async()=>{
-  const name=$("category-name").value.trim();
-  if(!name)throw Error("Enter a category.");
-  if(Object.values(categories).some(c=>String(c).toLowerCase()===name.toLowerCase())){
-    throw Error("Category already exists.");
-  }
-
-  await push(ref(db,"categories"),name);
-  $("category-name").value="";
-  notify("Category added.");
 });
 
-function fillSettings(){
-  $("store-name").value=settings.name||"Anandi Traders";
-  $("store-desc").value=settings.desc||"";
-  $("store-about").value=settings.about||"";
-  $("store-wa").value=settings.wa||"";
-  $("store-email").value=settings.email||"";
-  $("store-address").value=settings.addr||"";
-  logo=settings.logo||"";
-  const url=safeImage(logo);
-  $("logo-preview").hidden=!url;
-  if(url)$("logo-preview").src=url;
+// HELPER FUNCTIONS
+
+function money(value) {
+
+    return new Intl.NumberFormat("en-IN", {
+
+        style: "currency",
+
+        currency: "INR"
+
+    }).format(Number(value) || 0);
+
 }
 
-run($("settings-form"),async()=>{
-  await logoTask;
-  let wa=$("store-wa").value.replace(/\D/g,"");
-  if(wa.length===10)wa="91"+wa;
+function el(tag, text, cls) {
 
-  if(!/^[1-9][0-9]{10,14}$/.test(wa)){
-    throw Error("Enter a valid WhatsApp number with country code.");
-  }
+    const element = document.createElement(tag);
 
-  await set(ref(db,"publicSettings"),{
-    name:$("store-name").value.trim(),
-    desc:$("store-desc").value.trim(),
-    about:$("store-about").value.trim(),
-    wa,
-    email:$("store-email").value.trim(),
-    addr:$("store-address").value.trim(),
-    logo
-  });
+    if (text !== undefined) {
 
-  notify("Website settings saved.");
-});
+        element.textContent = String(text);
 
-run($("order-form"),async()=>{
-  const total=Number($("o-total").value);
-  const cost=Number($("o-cost").value);
-  if(!Number.isFinite(total)||total<0||!Number.isFinite(cost)||cost<0){
-    throw Error("Invalid amount.");
-  }
+    }
 
-  await push(ref(db,"orders"),{
-    customer:$("o-name").value.trim(),
-    phone:$("o-phone").value.trim(),
-    address:$("o-address").value.trim(),
-    items:$("o-items").value.trim(),
-    total,
-    cost,
-    status:"Confirmed",
-    createdAt:serverTimestamp()
-  });
+    if (cls) {
 
-  $("order-form").reset();
-  notify("Order recorded.");
-});
+        element.className = cls;
 
-function renderOrders(){
-  const tbody=$("orders-body");
-  tbody.replaceChildren();
+    }
 
-  Object.entries(orders)
-    .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0))
-    .forEach(([id,o])=>{
-      const row=el("tr");
+    return element;
 
-      [
-        id.slice(-8),
-        o.customer||"—",
-        typeof o.items==="string"?o.items:JSON.stringify(o.items||{}),
-        money(o.total)
-      ].forEach(value=>row.append(el("td",value)));
+}
 
-      const td=el("td");
-      const select=el("select");
+function btn(text, cls, action) {
 
-      ["Confirmed","Processing","Shipped","Completed","Cancelled"]
-        .forEach(s=>select.append(new Option(s,s)));
+    const b = el("button", text, cls);
 
-      select.value=o.status||"Confirmed";
+    b.type = "button";
 
-      select.onchange=async()=>{
-        select.disabled=true;
-        try{
-          await update(ref(db,"orders/"+id),{
-            status:select.value
-          });
-          notify("Order status updated.");
-        }catch(error){
-          notify(error.message);
-          select.value=o.status||"Confirmed";
-        }finally{
-          select.disabled=false;
-        }
-      };
+    b.onclick = action;
 
-      td.append(select);
-      row.append(td);
-      tbody.append(row);
+    return b;
+
+}
+
+// NOTIFICATIONS
+
+function notify(message) {
+
+    $("notice").textContent = message;
+
+    $("notice").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        $("notice").hidden = true;
+
+    }, 4000);
+
+}
+
+// SIDE MENU NAVIGATION
+
+function showView(name) {
+
+    document.querySelectorAll("section[id^='view-']")
+
+        .forEach(section => {
+
+            section.hidden =
+                section.id !== "view-" + name;
+
+        });
+
+    document.querySelectorAll("[data-view]")
+
+        .forEach(button => {
+
+            button.classList.toggle(
+
+                "active",
+
+                button.dataset.view === name
+
+            );
+
+        });
+
+    const titles = {
+
+        dashboard: "Dashboard",
+
+        inventory: "Inventory",
+
+        product: "Product Editor",
+
+        categories: "Categories",
+
+        orders: "Order Management",
+
+        settings: "Website Settings"
+
+    };
+
+    $("page-title").textContent = titles[name];
+
+}
+
+document.querySelectorAll("[data-view]")
+
+    .forEach(button => {
+
+        button.onclick = () => {
+
+            if (button.dataset.view === "product") {
+
+                resetProduct();
+
+            }
+
+            showView(button.dataset.view);
+
+        };
+
     });
+
+// PROMOTION CENTER NAVIGATION
+
+function openPromotion() {
+
+    if (!authorised) return;
+
+    window.location.href = "promotion.html";
+
 }
 
-function renderDashboard(){
-  const allProducts=Object.values(products);
-  const allOrders=Object.values(orders);
-  const completed=allOrders.filter(o=>o.status==="Completed");
+$("quick-promotion").onclick = openPromotion;
 
-  $("stat-products").textContent=allProducts.length;
-  $("stat-orders").textContent=allOrders.length;
+$("settings-promotion").onclick = openPromotion;
 
-  $("stat-revenue").textContent=money(
-    completed.reduce((sum,o)=>sum+(Number(o.total)||0),0)
-  );
+// DATABASE LISTENERS
 
-  const costKnown=completed.filter(o=>o.cost!==undefined);
+function watch(path, callback) {
 
-  $("stat-profit").textContent=completed.length!==costKnown.length
-    ?"Cost incomplete"
-    :money(costKnown.reduce((sum,o)=>sum+Number(o.total)-Number(o.cost),0));
+    subscriptions.push(
 
-  const low=$("low-stock");
-  low.replaceChildren();
+        onValue(
 
-  const list=allProducts.filter(p=>p.stock!==undefined&&Number(p.stock)<=5);
+            ref(db, path),
 
-  if(!list.length)low.append(el("p","No tracked low-stock products.","small"));
-  list.forEach(p=>{
-    const row=el("div",undefined,"row");
-    row.append(el("span",p.name),el("strong",p.stock+" remaining"));
-    low.append(row);
-  });
+            snapshot => {
+
+                callback(snapshot.val() || {});
+
+            },
+
+            error => notify(error.message)
+
+        )
+
+    );
+
 }
 
-$("migrate").onclick=async()=>{
-  if(!authorised)return;
-  if(!confirm("Import your old products and website settings?"))return;
+function disconnect() {
 
-  $("migrate").disabled=true;
+    subscriptions.forEach(fn => fn());
 
-  try{
-    const [oldProducts,oldSettings,newProducts,newSettings]=await Promise.all([
-      get(ref(db,"products")),
-      get(ref(db,"settings")),
-      get(ref(db,"catalog")),
-      get(ref(db,"publicSettings"))
-    ]);
+    subscriptions = [];
 
-    const changes={};
-    const existing=newProducts.val()||{};
+    authorised = false;
 
-    for(const [id,p] of Object.entries(oldProducts.val()||{})){
-      if(existing[id])continue;
+    products = {};
 
-      const price=Number(p.price);
-      if(!p.name||!Number.isFinite(price)||price<0)continue;
+    categories = {};
 
-      const product={
-        name:String(p.name).slice(0,150),
-        cat:String(p.cat||"Default"),
-        subCat:String(p.subCat||""),
-        desc:String(p.desc||""),
-        video:String(p.video||""),
+    costs = {};
+
+    orders = {};
+
+    settings = {};
+
+    images = [];
+
+    logo = "";
+
+    editId = null;
+
+    imageGeneration++;
+
+}
+
+// ADMIN LOGIN
+
+$("login-form").onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (!authReady) {
+
+        return notify("Authentication unavailable.");
+
+    }
+
+    const submit = event.target.querySelector("button");
+
+    submit.disabled = true;
+
+    $("login-message").textContent = "Signing in...";
+
+    try {
+
+        await signInWithEmailAndPassword(
+
+            auth,
+
+            $("email").value.trim(),
+
+            $("password").value
+
+        );
+
+        $("password").value = "";
+
+        $("login-message").textContent = "";
+
+    } catch {
+
+        $("login-message").textContent =
+
+            "Unable to sign in. Check email and password.";
+
+    } finally {
+
+        submit.disabled = false;
+
+    }
+
+};
+
+// AUTHENTICATION AND ADMIN PERMISSION
+
+onAuthStateChanged(auth, async user => {
+
+    disconnect();
+
+    $("admin-app").hidden = true;
+
+    $("login-screen").hidden = false;
+
+    if (!user || !authReady) return;
+
+    try {
+
+        const permission = await get(
+
+            ref(db, "admins/" + user.uid)
+
+        );
+
+        if (auth.currentUser?.uid !== user.uid) {
+
+            return;
+
+        }
+
+        if (permission.val() !== true) {
+
+            await signOut(auth);
+
+            $("login-message").textContent =
+
+                "Administrator access denied.";
+
+            return;
+
+        }
+
+        authorised = true;
+
+        $("login-screen").hidden = true;
+
+        $("admin-app").hidden = false;
+
+        // Administrator email is NOT displayed.
+
+        showView("dashboard");
+
+        watch("catalog", data => {
+
+            products = data;
+
+            renderInventory();
+
+            renderDashboard();
+
+        });
+
+        watch("categories", data => {
+
+            categories = data;
+
+            renderCategories();
+
+        });
+
+        watch("productCosts", data => {
+
+            costs = data;
+
+            renderInventory();
+
+        });
+
+        watch("orders", data => {
+
+            orders = data;
+
+            renderOrders();
+
+            renderDashboard();
+
+        });
+
+        watch("publicSettings", data => {
+
+            settings = data;
+
+            fillSettings();
+
+        });
+
+    } catch {
+
+        await signOut(auth);
+
+        $("login-message").textContent =
+
+            "Unable to verify administrator access.";
+
+    }
+
+});
+
+// LOGOUT
+
+$("logout").onclick = async () => {
+
+    try {
+
+        await signOut(auth);
+
+        location.reload();
+
+    } catch (error) {
+
+        notify(error.message);
+
+    }
+
+};
+
+// PASSWORD RESET
+
+$("reset-password").onclick = async () => {
+
+    if (!authorised || !auth.currentUser) return;
+
+    try {
+
+        await sendPasswordResetEmail(
+
+            auth,
+
+            auth.currentUser.email
+
+        );
+
+        notify("Password reset email sent.");
+
+    } catch (error) {
+
+        notify(error.message);
+
+    }
+
+};
+
+// HANDLE FORMS
+
+function run(form, action) {
+
+    form.onsubmit = async event => {
+
+        event.preventDefault();
+
+        if (!authorised) {
+
+            return notify("Not authorised.");
+
+        }
+
+        const submit = form.querySelector(
+
+            "button:not([type='button'])"
+
+        );
+
+        if (submit) submit.disabled = true;
+
+        try {
+
+            await action();
+
+        } catch (error) {
+
+            notify(error.message);
+
+        } finally {
+
+            if (submit) submit.disabled = false;
+
+        }
+
+    };
+
+}
+
+// IMAGE VALIDATION
+
+function safeImage(src) {
+
+    if (typeof src !== "string") return false;
+
+    if (/^data:image\/(jpeg|png|webp|gif);base64,/i.test(src)) {
+
+        return true;
+
+    }
+
+    try {
+
+        return new URL(src).protocol === "https:";
+
+    } catch {
+
+        return false;
+
+    }
+
+}
+
+// IMAGE COMPRESSION
+
+async function compress(file, maxSize = 900) {
+
+    if (![
+
+        "image/jpeg",
+
+        "image/png",
+
+        "image/webp"
+
+    ].includes(file.type)) {
+
+        throw Error("Select JPEG, PNG or WebP images.");
+
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+
+        throw Error("Each image must be under 10 MB.");
+
+    }
+
+    const bitmap = await createImageBitmap(file);
+
+    const scale = Math.min(
+
+        1,
+
+        maxSize / Math.max(bitmap.width, bitmap.height)
+
+    );
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = Math.max(
+
+        1,
+
+        Math.round(bitmap.width * scale)
+
+    );
+
+    canvas.height = Math.max(
+
+        1,
+
+        Math.round(bitmap.height * scale)
+
+    );
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.drawImage(
+
+        bitmap,
+
+        0,
+
+        0,
+
+        canvas.width,
+
+        canvas.height
+
+    );
+
+    bitmap.close();
+
+    let quality = .8;
+
+    let output = canvas.toDataURL(
+
+        "image/jpeg",
+
+        quality
+
+    );
+
+    while (output.length > 300000 && quality > .35) {
+
+        quality -= .1;
+
+        output = canvas.toDataURL(
+
+            "image/jpeg",
+
+            quality
+
+        );
+
+    }
+
+    if (output.length > 350000) {
+
+        throw Error("Compressed image is too large.");
+
+    }
+
+    return output;
+
+}
+
+// PRODUCT IMAGE PREVIEW
+
+function previewImages() {
+
+    $("image-preview").replaceChildren();
+
+    images.forEach(src => {
+
+        if (!safeImage(src)) return;
+
+        const img = el("img");
+
+        img.src = src;
+
+        img.alt = "Product image";
+
+        $("image-preview").append(img);
+
+    });
+
+}
+
+$("p-images").onchange = () => {
+
+    const files = Array.from(
+
+        $("p-images").files
+
+    );
+
+    if (!files.length) return;
+
+    if (files.length > 3) {
+
+        $("p-images").value = "";
+
+        return notify("Maximum three images allowed.");
+
+    }
+
+    const token = ++imageGeneration;
+
+    $("save-product").disabled = true;
+
+    imageTask = Promise.all(
+
+        files.map(file => compress(file))
+
+    ).then(result => {
+
+        if (token !== imageGeneration) return;
+
+        images = result;
+
+        previewImages();
+
+    }).catch(error => {
+
+        if (token === imageGeneration) {
+
+            $("p-images").value = "";
+
+            notify(error.message);
+
+        }
+
+    }).finally(() => {
+
+        if (token === imageGeneration) {
+
+            $("save-product").disabled = false;
+
+        }
+
+    });
+
+};
+
+// RESET PRODUCT FORM
+
+function resetProduct() {
+
+    imageGeneration++;
+
+    editId = null;
+
+    images = [];
+
+    imageTask = Promise.resolve();
+
+    $("product-form").reset();
+
+    $("image-preview").replaceChildren();
+
+    $("product-heading").textContent =
+
+        "Add Product";
+
+    $("save-product").disabled = false;
+
+}
+
+function newProduct() {
+
+    resetProduct();
+
+    showView("product");
+
+}
+
+$("new-product").onclick = newProduct;
+
+$("quick-add").onclick = newProduct;
+
+$("cancel-edit").onclick = () => {
+
+    resetProduct();
+
+    showView("inventory");
+
+};
+
+// EDIT EXISTING PRODUCT
+
+function editProduct(id) {
+
+    const p = products[id];
+
+    if (!p) return;
+
+    resetProduct();
+
+    editId = id;
+
+    $("product-heading").textContent = "Edit Product";
+
+    $("p-name").value = p.name || "";
+
+    $("p-category").value = p.cat || "";
+
+    $("p-subcategory").value = p.subCat || "";
+
+    $("p-sku").value = p.sku || "";
+
+    $("p-price").value = p.price ?? "";
+
+    $("p-cost").value = costs[id] ?? "";
+
+    $("p-mrp").value = p.mrp ?? "";
+
+    $("p-stock").value = p.stock ?? "";
+
+    $("p-description").value = p.desc || "";
+
+    $("p-video").value = p.video || "";
+
+    images = Object.values(
+
+        p.images || {}
+
+    ).filter(safeImage);
+
+    previewImages();
+
+    showView("product");
+
+}
+
+// SAVE PRODUCT
+
+run($("product-form"), async () => {
+
+    await imageTask;
+
+    const name = $("p-name").value.trim();
+
+    const category = $("p-category").value;
+
+    const price = Number($("p-price").value);
+
+    const cost = Number($("p-cost").value);
+
+    const mrp = $("p-mrp").value === ""
+
+        ? null
+
+        : Number($("p-mrp").value);
+
+    const stock = $("p-stock").value === ""
+
+        ? null
+
+        : Number($("p-stock").value);
+
+    if (
+
+        !name ||
+
+        !Object.values(categories).includes(category)
+
+    ) {
+
+        throw Error("Enter product name and valid category.");
+
+    }
+
+    if (
+
+        !Number.isFinite(price) ||
+
+        !Number.isFinite(cost) ||
+
+        price < 0 ||
+
+        cost < 0
+
+    ) {
+
+        throw Error("Invalid product price.");
+
+    }
+
+    if (
+
+        mrp !== null &&
+
+        (!Number.isFinite(mrp) || mrp < price)
+
+    ) {
+
+        throw Error("MRP cannot be below selling price.");
+
+    }
+
+    if (
+
+        stock !== null &&
+
+        (!Number.isInteger(stock) || stock < 0)
+
+    ) {
+
+        throw Error("Invalid stock quantity.");
+
+    }
+
+    if (!images.length) {
+
+        throw Error("Upload at least one product image.");
+
+    }
+
+    const id = editId || push(ref(db,"catalog")).key;
+
+    const product = {
+
+        name,
+
         price,
-        createdAt:Date.now()
-      };
 
-      const oldImages=Object.values(p.images||{}).filter(safeImage).slice(0,3);
-      if(!oldImages.length&&safeImage(p.image))oldImages.push(p.image);
-      if(oldImages.length)product.images=oldImages;
+        cat: category,
 
-      if(Number(p.mrp)>=price&&p.mrp!==""){
-        product.mrp=Number(p.mrp);
-      }
+        subCat: $("p-subcategory").value.trim(),
 
-      changes["catalog/"+id]=product;
+        sku: $("p-sku").value.trim(),
 
-      if(p.cp!==undefined&&Number.isFinite(Number(p.cp))&&Number(p.cp)>=0){
-        changes["productCosts/"+id]=Number(p.cp);
-      }
+        desc: $("p-description").value.trim(),
+
+        video: $("p-video").value.trim(),
+
+        images: [...images],
+
+        createdAt: products[id]?.createdAt || Date.now(),
+
+        updatedAt: serverTimestamp()
+
+    };
+
+    if (mrp !== null) product.mrp = mrp;
+
+    if (stock !== null) product.stock = stock;
+
+    await update(ref(db), {
+
+        ["catalog/" + id]: product,
+
+        ["productCosts/" + id]: cost
+
+    });
+
+    notify(
+
+        editId
+
+            ? "Product updated successfully."
+
+            : "Product added successfully."
+
+    );
+
+    resetProduct();
+
+    showView("inventory");
+
+});
+
+// INVENTORY
+
+function renderInventory() {
+
+    const tbody = $("inventory-body");
+
+    tbody.replaceChildren();
+
+    const query = $("inventory-search")
+
+        .value.toLowerCase().trim();
+
+    Object.entries(products).forEach(([id,p]) => {
+
+        if (
+
+            !`${p.name} ${p.cat || ""} ${p.sku || ""}`
+
+                .toLowerCase()
+
+                .includes(query)
+
+        ) return;
+
+        const row = el("tr");
+
+        [
+
+            p.name,
+
+            p.cat || "—",
+
+            money(p.price),
+
+            costs[id] === undefined
+
+                ? "—"
+
+                : money(costs[id]),
+
+            p.stock ?? "Not tracked"
+
+        ].forEach(value => {
+
+            row.append(el("td",value));
+
+        });
+
+        const actions = el("td");
+
+        actions.append(
+
+            btn("Edit","btn secondary",() => {
+
+                editProduct(id);
+
+            }),
+
+            btn("Promote","btn",openPromotion),
+
+            btn("Delete","btn danger",async () => {
+
+                if (!confirm("Delete " + p.name + "?")) {
+
+                    return;
+
+                }
+
+                try {
+
+                    await update(ref(db),{
+
+                        ["catalog/" + id]: null,
+
+                        ["productCosts/" + id]: null
+
+                    });
+
+                    notify("Product deleted.");
+
+                } catch (error) {
+
+                    notify(error.message);
+
+                }
+
+            })
+
+        );
+
+        row.append(actions);
+
+        tbody.append(row);
+
+    });
+
+    if (!tbody.children.length) {
+
+        const row = el("tr");
+
+        const td = el("td","No products found.");
+
+        td.colSpan = 6;
+
+        row.append(td);
+
+        tbody.append(row);
+
     }
 
-    if(!newSettings.exists()){
-      const s=oldSettings.val()||{};
-      changes.publicSettings={
-        name:String(s.name||"Anandi Traders"),
-        desc:String(s.desc||""),
-        about:String(s.about||""),
-        wa:String(s.wa||""),
-        email:String(s.email||""),
-        addr:String(s.addr||""),
-        logo:safeImage(s.logo)
-      };
+}
+
+$("inventory-search").oninput = renderInventory;
+
+// CATEGORY MANAGEMENT
+
+function renderCategories() {
+
+    const list = $("category-list");
+
+    const select = $("p-category");
+
+    const old = select.value;
+
+    list.replaceChildren();
+
+    select.replaceChildren(
+
+        new Option("Select category","")
+
+    );
+
+    Object.entries(categories).forEach(([id,name]) => {
+
+        select.append(new Option(name,name));
+
+        const row = el("div",undefined,"row");
+
+        row.append(el("strong",name));
+
+        row.append(
+
+            btn("Delete","btn danger",async () => {
+
+                if (
+
+                    Object.values(products)
+
+                        .some(p => p.cat === name)
+
+                ) {
+
+                    return notify(
+
+                        "Move products out of this category first."
+
+                    );
+
+                }
+
+                if (!confirm("Delete category?")) return;
+
+                try {
+
+                    await remove(
+
+                        ref(db,"categories/" + id)
+
+                    );
+
+                    notify("Category deleted.");
+
+                } catch (error) {
+
+                    notify(error.message);
+
+                }
+
+            })
+
+        );
+
+        list.append(row);
+
+    });
+
+    if (Object.values(categories).includes(old)) {
+
+        select.value = old;
+
     }
 
-    if(Object.keys(changes).length){
-      await update(ref(db),changes);
-      notify("Old data imported successfully.");
-    }else{
-      notify("No new data to import.");
+}
+
+run($("category-form"),async () => {
+
+    const name = $("category-name").value.trim();
+
+    if (!name) {
+
+        throw Error("Enter category name.");
+
     }
 
-  }catch(error){
-    notify(error.message);
-  }finally{
-    $("migrate").disabled=false;
-  }
+    if (
+
+        Object.values(categories).some(
+
+            value => String(value).toLowerCase() ===
+
+                name.toLowerCase()
+
+        )
+
+    ) {
+
+        throw Error("Category already exists.");
+
+    }
+
+    await push(ref(db,"categories"),name);
+
+    $("category-name").value = "";
+
+    notify("Category added.");
+
+});
+
+// WEBSITE SETTINGS
+
+function fillSettings() {
+
+    $("store-name").value =
+
+        settings.name || "Anandi Traders";
+
+    $("store-desc").value = settings.desc || "";
+
+    $("store-about").value = settings.about || "";
+
+    $("store-wa").value = settings.wa || "";
+
+    $("store-email").value = settings.email || "";
+
+    $("store-address").value = settings.addr || "";
+
+    logo = settings.logo || "";
+
+    $("logo-preview").hidden = !safeImage(logo);
+
+    if (safeImage(logo)) {
+
+        $("logo-preview").src = logo;
+
+    }
+
+}
+
+$("store-logo").onchange = () => {
+
+    const file = $("store-logo").files[0];
+
+    if (!file) return;
+
+    logoTask = compress(file,400)
+
+        .then(result => {
+
+            logo = result;
+
+            $("logo-preview").src = logo;
+
+            $("logo-preview").hidden = false;
+
+        })
+
+        .catch(error => notify(error.message));
+
+};
+
+run($("settings-form"),async () => {
+
+    await logoTask;
+
+    let wa = $("store-wa").value.replace(/\D/g,"");
+
+    if (wa.length === 10) {
+
+        wa = "91" + wa;
+
+    }
+
+    if (!/^[1-9][0-9]{10,14}$/.test(wa)) {
+
+        throw Error("Invalid WhatsApp number.");
+
+    }
+
+    await set(ref(db,"publicSettings"),{
+
+        name: $("store-name").value.trim(),
+
+        desc: $("store-desc").value.trim(),
+
+        about: $("store-about").value.trim(),
+
+        wa,
+
+        email: $("store-email").value.trim(),
+
+        addr: $("store-address").value.trim(),
+
+        logo
+
+    });
+
+    notify("Website settings saved successfully.");
+
+});
+
+// RECORD ORDER
+
+run($("order-form"),async () => {
+
+    const total = Number($("o-total").value);
+
+    const cost = Number($("o-cost").value);
+
+    if (
+
+        !Number.isFinite(total) ||
+
+        !Number.isFinite(cost) ||
+
+        total < 0 ||
+
+        cost < 0
+
+    ) {
+
+        throw Error("Invalid order amount.");
+
+    }
+
+    await push(ref(db,"orders"),{
+
+        customer: $("o-name").value.trim(),
+
+        phone: $("o-phone").value.trim(),
+
+        address: $("o-address").value.trim(),
+
+        items: $("o-items").value.trim(),
+
+        total,
+
+        cost,
+
+        status: "Confirmed",
+
+        createdAt: serverTimestamp()
+
+    });
+
+    $("order-form").reset();
+
+    notify("Order recorded successfully.");
+
+});
+
+// ORDER LIST
+
+function renderOrders() {
+
+    const tbody = $("orders-body");
+
+    tbody.replaceChildren();
+
+    Object.entries(orders)
+
+        .sort((a,b) =>
+
+            (b[1].createdAt || 0) -
+
+            (a[1].createdAt || 0)
+
+        )
+
+        .forEach(([id,order]) => {
+
+            const row = el("tr");
+
+            [
+
+                id.slice(-8),
+
+                order.customer || "—",
+
+                typeof order.items === "string"
+
+                    ? order.items
+
+                    : JSON.stringify(order.items || {}),
+
+                money(order.total)
+
+            ].forEach(value => {
+
+                row.append(el("td",value));
+
+            });
+
+            const td = el("td");
+
+            const select = el("select");
+
+            [
+
+                "Confirmed",
+
+                "Processing",
+
+                "Shipped",
+
+                "Completed",
+
+                "Cancelled"
+
+            ].forEach(status => {
+
+                select.append(new Option(status,status));
+
+            });
+
+            select.value = order.status || "Confirmed";
+
+            select.onchange = async () => {
+
+                select.disabled = true;
+
+                try {
+
+                    await update(
+
+                        ref(db,"orders/" + id),
+
+                        {status:select.value}
+
+                    );
+
+                    notify("Order status updated.");
+
+                } catch (error) {
+
+                    select.value =
+
+                        order.status || "Confirmed";
+
+                    notify(error.message);
+
+                } finally {
+
+                    select.disabled = false;
+
+                }
+
+            };
+
+            td.append(select);
+
+            row.append(td);
+
+            tbody.append(row);
+
+        });
+
+}
+
+// DASHBOARD STATISTICS
+
+function renderDashboard() {
+
+    const allProducts = Object.values(products);
+
+    const allOrders = Object.values(orders);
+
+    const completed = allOrders.filter(
+
+        order => order.status === "Completed"
+
+    );
+
+    $("stat-products").textContent =
+
+        allProducts.length;
+
+    $("stat-orders").textContent =
+
+        allOrders.length;
+
+    $("stat-revenue").textContent = money(
+
+        completed.reduce(
+
+            (sum,order) =>
+
+                sum + (Number(order.total) || 0),
+
+            0
+
+        )
+
+    );
+
+    const validCosts = completed.every(
+
+        order =>
+
+            order.cost !== undefined &&
+
+            Number.isFinite(Number(order.cost))
+
+    );
+
+    $("stat-profit").textContent = validCosts
+
+        ? money(completed.reduce(
+
+            (sum,order) =>
+
+                sum + Number(order.total) -
+
+                Number(order.cost),
+
+            0
+
+        ))
+
+        : "Cost incomplete";
+
+    const lowStock = $("low-stock");
+
+    lowStock.replaceChildren();
+
+    const low = allProducts.filter(
+
+        p =>
+
+            p.stock !== undefined &&
+
+            Number(p.stock) <= 5
+
+    );
+
+    if (!low.length) {
+
+        lowStock.append(
+
+            el("p","No tracked low-stock products.","small")
+
+        );
+
+    }
+
+    low.forEach(p => {
+
+        const row = el("div",undefined,"row");
+
+        row.append(
+
+            el("span",p.name),
+
+            el("strong",p.stock + " remaining")
+
+        );
+
+        lowStock.append(row);
+
+    });
+
+}
+
+// IMPORT OLD PRODUCTS
+
+$("migrate").onclick = async () => {
+
+    if (!authorised) return;
+
+    if (!confirm("Import existing products and settings?")) {
+
+        return;
+
+    }
+
+    $("migrate").disabled = true;
+
+    try {
+
+        const [
+
+            oldProducts,
+
+            oldSettings,
+
+            newProducts,
+
+            newSettings
+
+        ] = await Promise.all([
+
+            get(ref(db,"products")),
+
+            get(ref(db,"settings")),
+
+            get(ref(db,"catalog")),
+
+            get(ref(db,"publicSettings"))
+
+        ]);
+
+        const changes = {};
+
+        const existing = newProducts.val() || {};
+
+        for (const [id,p] of Object.entries(
+
+            oldProducts.val() || {}
+
+        )) {
+
+            if (existing[id]) continue;
+
+            const price = Number(p.price);
+
+            if (
+
+                !p.name ||
+
+                !Number.isFinite(price) ||
+
+                price < 0
+
+            ) continue;
+
+            const product = {
+
+                name: String(p.name).slice(0,150),
+
+                cat: String(p.cat || "Default"),
+
+                subCat: String(p.subCat || ""),
+
+                desc: String(p.desc || ""),
+
+                video: String(p.video || ""),
+
+                price,
+
+                createdAt: Date.now()
+
+            };
+
+            const oldImages = Object.values(
+
+                p.images || {}
+
+            ).filter(safeImage).slice(0,3);
+
+            if (!oldImages.length && safeImage(p.image)) {
+
+                oldImages.push(p.image);
+
+            }
+
+            if (oldImages.length) {
+
+                product.images = oldImages;
+
+            }
+
+            if (
+
+                p.mrp !== "" &&
+
+                p.mrp !== undefined &&
+
+                Number.isFinite(Number(p.mrp)) &&
+
+                Number(p.mrp) >= price
+
+            ) {
+
+                product.mrp = Number(p.mrp);
+
+            }
+
+            changes["catalog/" + id] = product;
+
+            if (
+
+                p.cp !== undefined &&
+
+                Number.isFinite(Number(p.cp)) &&
+
+                Number(p.cp) >= 0
+
+            ) {
+
+                changes["productCosts/" + id] =
+
+                    Number(p.cp);
+
+            }
+
+        }
+
+        if (!newSettings.exists()) {
+
+            const s = oldSettings.val() || {};
+
+            changes.publicSettings = {
+
+                name: String(s.name || "Anandi Traders"),
+
+                desc: String(s.desc || ""),
+
+                about: String(s.about || ""),
+
+                wa: String(s.wa || ""),
+
+                email: String(s.email || ""),
+
+                addr: String(s.addr || ""),
+
+                logo: safeImage(s.logo) ? s.logo : ""
+
+            };
+
+        }
+
+        if (Object.keys(changes).length) {
+
+            await update(ref(db),changes);
+
+            notify("Old data imported successfully.");
+
+        } else {
+
+            notify("No new data to import.");
+
+        }
+
+    } catch (error) {
+
+        notify(error.message);
+
+    } finally {
+
+        $("migrate").disabled = false;
+
+    }
+
 };
 
 </script>
+
 </body>
 </html>
