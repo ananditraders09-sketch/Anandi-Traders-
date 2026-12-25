@@ -2,846 +2,2684 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Explore products and request quotations from Anandi Traders.">
+<meta name="description" content="Explore and shop products at Anandi Traders.">
+
 <title>Anandi Traders | Online Store</title>
 
 <style>
-*{box-sizing:border-box}
-:root{
-  --primary:#123d38;
-  --accent:#dca65e;
-  --bg:#f5f7f6;
-  --border:#dce4e1;
+
+* {
+    box-sizing: border-box;
 }
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:#172522;
+
+:root {
+    --primary: #c2410c;
+    --orange: #fdba74;
+    --light-orange: #ffedd5;
+    --background: #fffaf5;
+    --border: #eadfd5;
+    --text: #292524;
 }
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,a:focus-visible,input:focus-visible{
-  outline:3px solid var(--accent);
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
 }
-header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:white;
-  border-bottom:1px solid var(--border);
+
+button, input, select, textarea {
+    font: inherit;
 }
-nav{
-  max-width:1300px;
-  margin:auto;
-  padding:16px 24px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
+
+button {
+    cursor: pointer;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:22px;
-  font-weight:800;
-  color:var(--primary);
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
-.brand img{width:45px;height:45px;object-fit:contain}
-nav a{color:var(--primary);text-decoration:none}
-.search{
-  flex:1;
-  min-width:160px;
-  padding:13px 16px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:#f4f6f5;
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    border-bottom: 1px solid var(--border);
 }
-.btn{
-  border:0;
-  background:var(--primary);
-  color:white;
-  padding:12px 18px;
-  border-radius:8px;
-  font-weight:600;
+
+nav {
+    max-width: 1350px;
+    margin: auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
 }
-.btn:hover{background:#20594f}
-.secondary{background:#e5eeea;color:var(--primary)}
-.secondary:hover{background:#cfdfd7}
-.gold{background:var(--accent);color:#172522}
-.gold:hover{background:#efbd7d}
-.hero{
-  padding:64px 24px;
-  background:linear-gradient(115deg,#123d38,#215f52);
-  color:white;
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: none;
 }
-.hero-inner{max-width:1250px;margin:auto}
-.hero h1{
-  font-size:clamp(36px,6vw,64px);
-  margin:0 0 15px;
+
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
 }
-.hero p{
-  font-size:18px;
-  line-height:1.7;
-  max-width:650px;
-  color:#dcece6;
-  white-space:pre-line;
+
+nav a {
+    text-decoration: none;
+    color: var(--primary);
 }
-.container{
-  max-width:1300px;
-  margin:auto;
-  padding:28px 24px;
+
+.search {
+    flex: 1;
+    min-width: 160px;
+    padding: 13px 16px;
+    background: #fffaf5;
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
-.filters{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap;
-  margin-bottom:20px;
+
+.btn {
+    border: 0;
+    background: var(--primary);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
 }
-.filters select{
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  background:white;
+
+.btn:hover {
+    background: #9a3412;
 }
-.category-list{
-  display:flex;
-  gap:10px;
-  overflow:auto;
-  padding-bottom:15px;
+
+.secondary {
+    background: #ffedd5;
+    color: #9a3412;
 }
-.category{
-  white-space:nowrap;
-  padding:10px 18px;
-  border:1px solid var(--border);
-  background:white;
-  border-radius:30px;
+
+.secondary:hover {
+    background: #fed7aa;
 }
-.category.active{background:var(--primary);color:white}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:20px;
+
+.gold {
+    background: #fed7aa;
+    color: #7c2d12;
 }
-.card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  transition:.2s;
+
+.gold:hover {
+    background: #fdba74;
 }
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 8px 25px #00000012;
+
+.whatsapp {
+    background: #15803d;
+    color: white;
 }
-.product-image{
-  width:100%;
-  height:230px;
-  object-fit:contain;
-  background:white;
-  padding:15px;
-  cursor:pointer;
+
+.whatsapp:hover {
+    background: #166534;
 }
-.info{padding:16px;flex:1}
-.info h3{margin:10px 0;overflow-wrap:anywhere}
-.small{font-size:13px;color:#65736c}
-.price{font-size:24px;font-weight:bold;color:var(--primary)}
-.mrp{color:#84908a;text-decoration:line-through;font-size:14px}
-.discount{color:#287848;font-size:13px;font-weight:bold}
-.actions{display:flex;gap:8px;margin-top:16px}
-.actions button{flex:1;padding:11px 6px;font-size:13px}
-footer{
-  background:#112f2b;
-  color:#e4eeea;
-  padding:40px 24px;
-  margin-top:40px;
+
+.facebook {
+    background: #1877f2;
+    color: white;
 }
-footer p{white-space:pre-line;line-height:1.6}
-.footer-grid{
-  max-width:1250px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:2fr 1fr;
-  gap:30px;
+
+.facebook:hover {
+    background: #1559b7;
 }
-dialog{
-  border:0;
-  border-radius:16px;
-  padding:24px;
-  max-width:900px;
-  width:calc(100% - 24px);
-  max-height:90dvh;
-  overflow:auto;
+
+.hero {
+    padding: 65px 24px;
+    background: linear-gradient(135deg, #ffedd5, #fdba74);
+    color: #7c2d12;
 }
-dialog::backdrop{background:#0009}
-.dialog-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:18px;
+
+.hero-inner {
+    max-width: 1300px;
+    margin: auto;
 }
-.close{
-  border:0;
-  border-radius:50%;
-  background:#eef2ef;
-  width:36px;
-  height:36px;
-  font-size:22px;
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 62px);
+    margin: 0 0 18px;
 }
-.detail-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:28px;
+
+.hero p {
+    max-width: 700px;
+    font-size: 18px;
+    color: #9a3412;
+    line-height: 1.7;
+    white-space: pre-line;
 }
-.detail-image{
-  width:100%;
-  height:300px;
-  object-fit:contain;
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+    padding: 28px 24px;
+    min-height: 400px;
 }
-.thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.thumbs img{
-  width:65px;
-  height:65px;
-  object-fit:contain;
-  border:1px solid var(--border);
-  border-radius:6px;
-  cursor:pointer;
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 18px;
 }
-.field{
-  display:block;
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:7px;
-  padding:12px;
-  margin:8px 0 16px;
+
+.category {
+    white-space: nowrap;
+    padding: 11px 19px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: white;
+    color: #7c2d12;
+    font-weight: bold;
 }
-#cart-dialog{max-width:510px}
-.cart-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  border-bottom:1px solid var(--border);
-  padding:15px 0;
+
+.category.active {
+    background: #fed7aa;
+    color: #7c2d12;
 }
-.cart-item img{
-  width:65px;
-  height:65px;
-  object-fit:contain;
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
 }
-.cart-info{flex:1;min-width:0;overflow-wrap:anywhere}
-.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
-.qty button{border:1px solid var(--border);background:white;padding:6px 10px}
-.total{
-  display:flex;
-  justify-content:space-between;
-  font-size:20px;
-  font-weight:bold;
-  padding:20px 0;
+
+.filters h2 {
+    margin-right: auto;
 }
-.empty{text-align:center;padding:55px 10px;color:#65736c;grid-column:1/-1}
-#toast{
-  position:fixed;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#172522;
-  color:white;
-  padding:12px 22px;
-  border-radius:10px;
-  z-index:100;
-  max-width:90%;
+
+.filters select {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
 }
-[hidden]{display:none!important}
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
-@media(max-width:650px){
-  nav{padding:12px;gap:10px}
-  .search{order:3;flex-basis:100%}
-  nav a{display:none}
-  .container{padding:20px 12px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .product-image{height:155px;padding:10px}
-  .info{padding:12px}
-  .info h3{font-size:15px}
-  .price{font-size:20px}
-  .actions{flex-direction:column}
-  .hero{padding:40px 20px}
-  .footer-grid,.detail-grid{grid-template-columns:1fr}
-  .detail-image{height:220px}
-  dialog{padding:16px}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .25s;
 }
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #00000010;
+}
+
+.image-button {
+    border: 0;
+    background: white;
+    width: 100%;
+    padding: 0;
+}
+
+.product-image {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    padding: 15px;
+    background: white;
+}
+
+.info {
+    padding: 17px;
+    flex: 1;
+}
+
+.info h3 {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.small {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #78716c;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #c2410c;
+}
+
+.mrp {
+    color: #a8a29e;
+    font-size: 14px;
+    text-decoration: line-through;
+}
+
+.discount {
+    color: #15803d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 13px;
+}
+
+.share-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-weight: bold;
+}
+
+.share-button:hover {
+    background: #ffedd5;
+}
+
+footer {
+    background: #ffedd5;
+    color: #7c2d12;
+    padding: 42px 24px;
+    margin-top: 40px;
+}
+
+.footer-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+footer p {
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+footer a {
+    color: #9a3412;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.social-links a {
+    padding: 10px 14px;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+    background: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+dialog {
+    width: calc(100% - 24px);
+    max-width: 900px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #00000080;
+}
+
+.dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.dialog-head h2 {
+    margin: 0;
+}
+
+.close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffedd5;
+    color: #9a3412;
+    font-size: 22px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail-image {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}
+
+.thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.thumbs button {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.thumbs img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.field {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 8px 0 16px;
+}
+
+#cart-dialog {
+    max-width: 520px;
+}
+
+#quote-dialog {
+    max-width: 480px;
+}
+
+#share-dialog {
+    max-width: 450px;
+}
+
+.share-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.cart-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.qty {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.qty button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #fff7ed;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.empty {
+    padding: 60px 15px;
+    text-align: center;
+    color: #78716c;
+    grid-column: 1 / -1;
+}
+
+#toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #18181b;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 10px;
+    z-index: 100;
+    max-width: 90%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 950px) {
+
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media(max-width: 650px) {
+
+    nav {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    nav .contact-nav {
+        display: none;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .brand img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .hero {
+        padding: 40px 20px;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 155px;
+        padding: 8px;
+    }
+
+    .info {
+        padding: 12px;
+    }
+
+    .info h3 {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .footer-grid, .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-image {
+        height: 220px;
+    }
+
+    dialog {
+        padding: 16px;
+    }
+
+}
+
 </style>
+
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
-  <nav>
-    <div class="brand">
-      <img id="logo" alt="Store logo" hidden>
-      <span id="brand">Anandi Traders</span>
-    </div>
-    <input class="search" id="search" type="search"
-      placeholder="Search products..." aria-label="Search products">
-    <a href="#contact">Contact</a>
-    <button class="btn gold" id="quote-open">Get Quote</button>
-    <button class="btn" id="cart-open">Cart (<span id="count">0</span>)</button>
-  </nav>
+
+    <nav>
+
+        <a class="brand" href="/">
+
+            <img id="logo" alt="Store logo" hidden>
+
+            <span id="brand">Anandi Traders</span>
+
+        </a>
+
+        <input id="search"
+               class="search"
+               type="search"
+               aria-label="Search products"
+               placeholder="Search products...">
+
+        <a class="contact-nav" href="#contact">
+            Contact Us
+        </a>
+
+        <button class="btn gold" id="quote-open">
+            Get Quote
+        </button>
+
+        <button class="btn" id="cart-open">
+            Cart (<span id="count">0</span>)
+        </button>
+
+    </nav>
+
 </header>
 
+<!-- HERO BANNER -->
+
 <section class="hero">
-  <div class="hero-inner">
-    <h1 id="store-title">Anandi Traders</h1>
-    <p id="store-desc">Explore our products and contact us for your requirements.</p>
-    <button class="btn gold" id="explore">Explore Products</button>
-  </div>
+
+    <div class="hero-inner">
+
+        <h1 id="store-title">Anandi Traders</h1>
+
+        <p id="store-desc">
+            Explore our catalogue and discover our products.
+        </p>
+
+        <button class="btn" id="explore">
+            Explore Products
+        </button>
+
+    </div>
+
 </section>
 
+<!-- PRODUCT CATALOGUE -->
+
 <main class="container" id="shop">
-  <div id="categories" class="category-list"></div>
 
-  <div class="filters">
-    <h2 style="margin-right:auto" id="catalog-title">All Products</h2>
-    <select id="subcategory" aria-label="Subcategory"></select>
-    <select id="sort" aria-label="Sort products">
-      <option value="new">Newest</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-      <option value="name">Name: A–Z</option>
-    </select>
-  </div>
+    <div class="categories" id="categories"></div>
 
-  <p id="result-count" class="small" aria-live="polite">Loading products...</p>
-  <div class="grid" id="products"></div>
+    <div class="filters">
+
+        <h2 id="catalog-title">All Products</h2>
+
+        <select id="subcategory" aria-label="Subcategory">
+            <option value="">All Subcategories</option>
+        </select>
+
+        <select id="sort" aria-label="Sort products">
+
+            <option value="new">Newest</option>
+
+            <option value="low">Price: Low to High</option>
+
+            <option value="high">Price: High to Low</option>
+
+            <option value="name">Name: A–Z</option>
+
+        </select>
+
+    </div>
+
+    <p class="small"
+       id="result-count"
+       aria-live="polite">Loading products...</p>
+
+    <div class="grid" id="products"></div>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer id="contact">
-  <div class="footer-grid">
-    <div>
-      <h2 id="footer-name">Anandi Traders</h2>
-      <p id="about"></p>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h2 id="footer-name">Anandi Traders</h2>
+
+            <p id="about"></p>
+
+            <div class="social-links">
+
+                <a id="social-instagram"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   hidden>
+                    Instagram
+                </a>
+
+                <a id="social-facebook"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   hidden>
+                    Facebook
+                </a>
+
+                <a id="social-whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   hidden>
+                    WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <h3>Contact Us</h3>
+
+            <p id="contact-wa"></p>
+
+            <p id="contact-email"></p>
+
+            <p id="contact-address"></p>
+
+        </div>
+
     </div>
-    <div>
-      <h3>Contact Us</h3>
-      <p id="contact-wa"></p>
-      <p id="contact-email"></p>
-      <p id="contact-address"></p>
-    </div>
-  </div>
+
+    <p style="text-align:center;font-size:13px;margin-top:30px">
+
+        © <span id="year"></span> Anandi Traders.
+        All rights reserved.
+
+    </p>
+
 </footer>
+
+<!-- PRODUCT DETAILS -->
 
 <dialog id="product-dialog"></dialog>
 
-<dialog id="cart-dialog">
-  <div class="dialog-head">
-    <h2>Your Cart</h2>
-    <button class="close" data-close="cart-dialog" aria-label="Close">×</button>
-  </div>
+<!-- SHARE PRODUCT -->
 
-  <div id="cart-items"></div>
+<dialog id="share-dialog">
 
-  <label for="shipping">Delivery location</label>
-  <select class="field" id="shipping">
-    <option value="">Select location</option>
-    <option value="40">Delhi — ₹40</option>
-    <option value="80">Outside Delhi — ₹80</option>
-  </select>
+    <div class="dialog-head">
 
-  <form id="checkout">
-    <label for="customer-name">Your name</label>
-    <input class="field" id="customer-name" required maxlength="100">
+        <h2>Share Product</h2>
 
-    <label for="customer-phone">Phone number</label>
-    <input class="field" id="customer-phone" type="tel"
-      pattern="[0-9]{10}" maxlength="10" required>
+        <button class="close"
+                data-close="share-dialog"
+                aria-label="Close">
+            ×
+        </button>
 
-    <label for="customer-address">Delivery address</label>
-    <textarea class="field" id="customer-address" required maxlength="500"></textarea>
-
-    <div class="total">
-      <span>Estimated total</span>
-      <span id="total">₹0</span>
     </div>
 
-    <button class="btn" type="submit" style="width:100%">
-      Request Order on WhatsApp
-    </button>
-    <p class="small">Orders and delivery charges are subject to seller confirmation.</p>
-  </form>
+    <p id="share-name"></p>
+
+    <label for="share-link">Product Link</label>
+
+    <input class="field"
+           id="share-link"
+           readonly>
+
+    <div class="share-options">
+
+        <button class="btn whatsapp" id="share-whatsapp">
+            Share on WhatsApp
+        </button>
+
+        <button class="btn facebook" id="share-facebook">
+            Share on Facebook
+        </button>
+
+        <button class="btn" id="native-share">
+            Share to Other Apps
+        </button>
+
+        <button class="btn secondary" id="copy-link">
+            Copy Product Link
+        </button>
+
+    </div>
+
+    <p class="small">
+        Share with friends and family using your
+        favourite application.
+    </p>
+
 </dialog>
 
-<dialog id="quote-dialog" style="max-width:480px">
-  <div class="dialog-head">
-    <h2>Request a Quote</h2>
-    <button class="close" data-close="quote-dialog" aria-label="Close">×</button>
-  </div>
+<!-- SHOPPING CART -->
 
-  <form id="quote-form">
-    <label for="q-name">Full name</label>
-    <input class="field" id="q-name" required maxlength="100">
-    <label for="q-phone">Phone number</label>
-    <input class="field" id="q-phone" type="tel"
-      pattern="[0-9]{10}" maxlength="10" required>
-    <label for="q-product">Product</label>
-    <select class="field" id="q-product"></select>
-    <label for="q-message">Requirements</label>
-    <textarea class="field" id="q-message" required maxlength="1000"></textarea>
-    <button class="btn" style="width:100%">Send on WhatsApp</button>
-  </form>
+<dialog id="cart-dialog">
+
+    <div class="dialog-head">
+
+        <h2>Your Cart</h2>
+
+        <button class="close"
+                data-close="cart-dialog"
+                aria-label="Close">
+            ×
+        </button>
+
+    </div>
+
+    <div id="cart-items"></div>
+
+    <label for="shipping">Delivery Location</label>
+
+    <select class="field" id="shipping">
+
+        <option value="">Select location</option>
+
+        <option value="40">Delhi — ₹40</option>
+
+        <option value="80">Outside Delhi — ₹80</option>
+
+    </select>
+
+    <form id="checkout">
+
+        <label for="customer-name">Full Name</label>
+
+        <input class="field"
+               id="customer-name"
+               required
+               maxlength="100">
+
+        <label for="customer-phone">Phone Number</label>
+
+        <input class="field"
+               id="customer-phone"
+               type="tel"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+        <label for="customer-address">Delivery Address</label>
+
+        <textarea class="field"
+                  id="customer-address"
+                  required
+                  maxlength="500"></textarea>
+
+        <div class="total">
+
+            <span>Estimated Total</span>
+
+            <span id="total">₹0</span>
+
+        </div>
+
+        <button class="btn whatsapp"
+                type="submit"
+                style="width:100%">
+
+            Request Order on WhatsApp
+
+        </button>
+
+        <p class="small">
+
+            Product availability and final delivery
+            charges are subject to confirmation.
+
+        </p>
+
+    </form>
+
+</dialog>
+
+<!-- REQUEST QUOTE -->
+
+<dialog id="quote-dialog">
+
+    <div class="dialog-head">
+
+        <h2>Request a Quote</h2>
+
+        <button class="close"
+                data-close="quote-dialog"
+                aria-label="Close">
+            ×
+        </button>
+
+    </div>
+
+    <form id="quote-form">
+
+        <label for="q-name">Full Name</label>
+
+        <input class="field"
+               id="q-name"
+               required
+               maxlength="100">
+
+        <label for="q-phone">Phone Number</label>
+
+        <input class="field"
+               id="q-phone"
+               type="tel"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+        <label for="q-product">Product</label>
+
+        <select class="field" id="q-product"></select>
+
+        <label for="q-message">Your Requirements</label>
+
+        <textarea class="field"
+                  id="q-message"
+                  required
+                  maxlength="1000"></textarea>
+
+        <button class="btn whatsapp" style="width:100%">
+
+            Send on WhatsApp
+
+        </button>
+
+    </form>
+
 </dialog>
 
 <div id="toast" role="status" hidden></div>
 
 <script type="module">
 
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+// FIREBASE IMPORTS
 
-import {getDatabase,ref,onValue} from
-"https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
-  authDomain: "anandi-store.firebaseapp.com",
-  databaseURL: "https://anandi-store-default-rtdb.firebaseio.com",
-  projectId: "anandi-store",
-  storageBucket: "anandi-store.firebasestorage.app",
-  messagingSenderId: "425386150717",
-  appId: "1:425386150717:web:b045c9ca40b82f79a1d354"
+
+    apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
+
+    authDomain: "anandi-store.firebaseapp.com",
+
+    databaseURL:
+        "https://anandi-store-default-rtdb.firebaseio.com",
+
+    projectId: "anandi-store",
+
+    storageBucket: "anandi-store.firebasestorage.app",
+
+    messagingSenderId: "425386150717",
+
+    appId:
+        "1:425386150717:web:b045c9ca40b82f79a1d354"
+
 };
 
 const app = initializeApp(firebaseConfig);
+
 const db = getDatabase(app);
+
 const $ = id => document.getElementById(id);
 
+// GLOBAL VARIABLES
+
 let products = [];
+
 let categories = [];
+
+let cart = [];
+
 let activeCategory = "";
+
 let storeWhatsApp = "";
+
+let socialSettings = {};
+
 let loaded = false;
+
+let sharedProductOpened = false;
+
+let shareSelection = null;
+
 let toastTimer;
 
-const money = value => new Intl.NumberFormat("en-IN",{
-  style:"currency",currency:"INR"
-}).format(Number(value)||0);
+$("year").textContent = new Date().getFullYear();
 
-function node(tag,text,cls){
-  const el=document.createElement(tag);
-  if(text!==undefined) el.textContent=String(text);
-  if(cls) el.className=cls;
-  return el;
+// CURRENCY FORMAT
+
+function money(value) {
+
+    return new Intl.NumberFormat("en-IN", {
+
+        style: "currency",
+
+        currency: "INR"
+
+    }).format(Number(value) || 0);
+
 }
 
-function button(text,cls,fn){
-  const b=node("button",text,cls);
-  b.type="button";
-  b.addEventListener("click",fn);
-  return b;
-}
+// CREATE SAFE HTML ELEMENTS
 
-function safeImage(url){
-  if(typeof url!=="string") return "";
-  if(/^data:image\/(jpeg|png|webp|gif);base64,/i.test(url)) return url;
-  try{
-    const u=new URL(url);
-    return u.protocol==="https:"?u.href:"";
-  }catch{return ""}
-}
+function node(tag, text, cls) {
 
-function image(src,alt,cls){
-  const img=node("img",undefined,cls);
-  img.alt=alt;
-  img.loading="lazy";
-  const url=safeImage(src);
-  if(url) img.src=url;
-  return img;
-}
+    const element = document.createElement(tag);
 
-function pictures(p){
-  const list=Object.values(p.images||{}).filter(x=>safeImage(x));
-  return list.length?list:[p.image||""];
-}
+    if (text !== undefined) {
 
-function notify(message){
-  $("toast").textContent=message;
-  $("toast").hidden=false;
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>$("toast").hidden=true,3000);
-}
+        element.textContent = String(text);
 
-let cart=[];
-
-try{
-  const stored=JSON.parse(localStorage.getItem("anandi-cart")||"[]");
-  if(Array.isArray(stored)){
-    cart=stored.filter(x=>
-      typeof x.id==="string" &&
-      Number.isInteger(x.qty) &&
-      x.qty>0 && x.qty<=99
-    ).slice(0,100);
-  }
-}catch{}
-
-function saveCart(){
-  try{localStorage.setItem("anandi-cart",JSON.stringify(cart))}catch{}
-}
-
-function changeQty(id,amount){
-  const p=products.find(x=>x.id===id);
-  if(!p)return notify("Product is unavailable.");
-  let item=cart.find(x=>x.id===id);
-  const next=(item?.qty||0)+amount;
-  if(next>99)return notify("Maximum quantity is 99.");
-  if(p.stock!==undefined && next>Number(p.stock)){
-    return notify("Not enough stock.");
-  }
-  if(next<=0)cart=cart.filter(x=>x.id!==id);
-  else if(item)item.qty=next;
-  else cart.push({id,qty:next});
-  saveCart();
-  renderCart();
-}
-
-function addToCart(id){
-  changeQty(id,1);
-  notify("Cart updated");
-}
-
-function renderCategories(){
-  const list=$("categories");
-  list.replaceChildren();
-  const options=["",...new Set(categories.concat(
-    products.map(p=>p.cat).filter(Boolean)
-  ))];
-
-  if(!options.includes(activeCategory))activeCategory="";
-
-  options.forEach(cat=>{
-    list.append(button(
-      cat||"All Products",
-      "category"+(activeCategory===cat?" active":""),
-      ()=>{
-        activeCategory=cat;
-        $("catalog-title").textContent=cat||"All Products";
-        renderCategories();
-        renderProducts();
-      }
-    ));
-  });
-
-  const old=$("subcategory").value;
-  $("subcategory").replaceChildren(new Option("All subcategories",""));
-
-  [...new Set(products
-    .filter(p=>!activeCategory||p.cat===activeCategory)
-    .map(p=>p.subCat).filter(Boolean))]
-    .forEach(s=>$("subcategory").append(new Option(s,s)));
-
-  if([...$("subcategory").options].some(o=>o.value===old)){
-    $("subcategory").value=old;
-  }
-}
-
-function renderProducts(){
-  const grid=$("products");
-  grid.replaceChildren();
-
-  const q=$("search").value.trim().toLowerCase();
-  const sub=$("subcategory").value;
-
-  let list=products.filter(p=>
-    (!activeCategory||p.cat===activeCategory)&&
-    (!sub||p.subCat===sub)&&
-    `${p.name} ${p.desc||""} ${p.cat||""} ${p.subCat||""}`
-      .toLowerCase().includes(q)
-  );
-
-  const sort=$("sort").value;
-  if(sort==="low")list.sort((a,b)=>a.price-b.price);
-  if(sort==="high")list.sort((a,b)=>b.price-a.price);
-  if(sort==="name")list.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  if(sort==="new")list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-
-  $("result-count").textContent=loaded?`${list.length} products`:"Loading...";
-
-  if(!list.length){
-    grid.append(node("div",loaded?"No matching products.":"Loading products...","empty"));
-    return;
-  }
-
-  for(const p of list){
-    const card=node("article",undefined,"card");
-    const photo=image(pictures(p)[0],p.name,"product-image");
-    const photoButton=button("", "secondary",()=>openProduct(p.id));
-    photoButton.style.cssText="padding:0;background:white";
-    photoButton.setAttribute("aria-label","View "+p.name);
-    photoButton.append(photo);
-    card.append(photoButton);
-
-    const info=node("div",undefined,"info");
-    info.append(node("div",p.cat||"Product","small"));
-    info.append(node("h3",p.name));
-    info.append(node("span",money(p.price),"price"));
-
-    if(Number(p.mrp)>Number(p.price)){
-      info.append(document.createTextNode(" "));
-      info.append(node("span",money(p.mrp),"mrp"));
-      info.append(node("p",
-        Math.round((1-p.price/p.mrp)*100)+"% off","discount"));
     }
 
-    const unavailable=p.stock!==undefined&&Number(p.stock)<=0;
-    if(unavailable)info.append(node("p","Out of stock","small"));
+    if (cls) element.className = cls;
 
-    const actions=node("div",undefined,"actions");
-    const add=button("Add to Cart","btn secondary",()=>addToCart(p.id));
-    add.disabled=unavailable;
-    actions.append(add,button("View Details","btn",()=>openProduct(p.id)));
+    return element;
+
+}
+
+function button(text, cls, action) {
+
+    const b = node("button", text, cls);
+
+    b.type = "button";
+
+    b.onclick = action;
+
+    return b;
+
+}
+
+// SAFE IMAGE URL
+
+function safeImage(url) {
+
+    if (typeof url !== "string") return "";
+
+    if (
+
+        /^data:image\/(jpeg|png|webp|gif);base64,/i.test(url)
+
+    ) {
+
+        return url;
+
+    }
+
+    try {
+
+        const parsed = new URL(url);
+
+        return parsed.protocol === "https:"
+            ? parsed.href
+            : "";
+
+    } catch {
+
+        return "";
+
+    }
+
+}
+
+function image(src, alt, cls) {
+
+    const img = node("img", undefined, cls);
+
+    img.alt = alt;
+
+    img.loading = "lazy";
+
+    const url = safeImage(src);
+
+    if (url) img.src = url;
+
+    return img;
+
+}
+
+function pictures(p) {
+
+    const list = Object.values(
+        p.images || {}
+    ).filter(src => safeImage(src));
+
+    return list.length
+        ? list
+        : [p.image || ""];
+
+}
+
+// NOTIFICATIONS
+
+function notify(message) {
+
+    $("toast").textContent = message;
+
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        $("toast").hidden = true;
+
+    }, 3500);
+
+}
+
+// SAVE CART IN LOCAL STORAGE
+
+try {
+
+    const stored = JSON.parse(
+
+        localStorage.getItem("anandi-cart") || "[]"
+
+    );
+
+    if (Array.isArray(stored)) {
+
+        cart = stored.filter(item =>
+
+            item &&
+
+            typeof item.id === "string" &&
+
+            Number.isInteger(item.qty) &&
+
+            item.qty > 0 &&
+
+            item.qty <= 99
+
+        ).slice(0,100);
+
+    }
+
+} catch {}
+
+function saveCart() {
+
+    try {
+
+        localStorage.setItem(
+
+            "anandi-cart",
+
+            JSON.stringify(cart)
+
+        );
+
+    } catch {}
+
+}
+
+// ADD OR REMOVE PRODUCT QUANTITY
+
+function changeQty(id, amount) {
+
+    const p = products.find(x => x.id === id);
+
+    if (!p) {
+
+        notify("Product unavailable.");
+
+        return false;
+
+    }
+
+    const item = cart.find(x => x.id === id);
+
+    const next = (item?.qty || 0) + amount;
+
+    if (next > 99) {
+
+        notify("Maximum quantity is 99.");
+
+        return false;
+
+    }
+
+    if (
+
+        amount > 0 &&
+
+        p.stock !== undefined &&
+
+        next > Number(p.stock)
+
+    ) {
+
+        notify("Not enough stock.");
+
+        return false;
+
+    }
+
+    if (next <= 0) {
+
+        cart = cart.filter(x => x.id !== id);
+
+    } else if (item) {
+
+        item.qty = next;
+
+    } else {
+
+        cart.push({
+
+            id,
+
+            qty: next
+
+        });
+
+    }
+
+    saveCart();
+
+    renderCart();
+
+    return true;
+
+}
+
+function addToCart(id) {
+
+    if (changeQty(id, 1)) {
+
+        notify("Product added to cart!");
+
+    }
+
+}
+
+// RENDER CATEGORIES
+
+function renderCategories() {
+
+    const container = $("categories");
+
+    container.replaceChildren();
+
+    const options = [
+
+        "",
+
+        ...new Set(
+
+            categories.concat(
+
+                products.map(p => p.cat).filter(Boolean)
+
+            )
+
+        )
+
+    ];
+
+    if (!options.includes(activeCategory)) {
+
+        activeCategory = "";
+
+    }
+
+    options.forEach(category => {
+
+        container.append(
+
+            button(
+
+                category || "All Products",
+
+                "category" +
+
+                (activeCategory === category
+                    ? " active"
+                    : ""),
+
+                () => {
+
+                    activeCategory = category;
+
+                    $("subcategory").value = "";
+
+                    $("catalog-title").textContent =
+                        category || "All Products";
+
+                    renderCategories();
+
+                    renderProducts();
+
+                }
+
+            )
+
+        );
+
+    });
+
+    const old = $("subcategory").value;
+
+    $("subcategory").replaceChildren(
+
+        new Option("All Subcategories", "")
+
+    );
+
+    const subcategories = [
+
+        ...new Set(
+
+            products
+
+                .filter(p =>
+
+                    !activeCategory ||
+
+                    p.cat === activeCategory
+
+                )
+
+                .map(p => p.subCat)
+
+                .filter(Boolean)
+
+        )
+
+    ];
+
+    subcategories.forEach(category => {
+
+        $("subcategory").append(
+
+            new Option(category, category)
+
+        );
+
+    });
+
+    if (
+
+        [...$("subcategory").options].some(
+
+            option => option.value === old
+
+        )
+
+    ) {
+
+        $("subcategory").value = old;
+
+    }
+
+}
+
+// RENDER PRODUCT CARDS
+
+function renderProducts() {
+
+    const container = $("products");
+
+    container.replaceChildren();
+
+    const query = $("search")
+        .value.trim().toLowerCase();
+
+    const subcategory = $("subcategory").value;
+
+    let list = products.filter(p =>
+
+        (!activeCategory || p.cat === activeCategory) &&
+
+        (!subcategory || p.subCat === subcategory) &&
+
+        `${p.name} ${p.desc || ""} ${p.cat || ""}`
+
+            .toLowerCase().includes(query)
+
+    );
+
+    const sorting = $("sort").value;
+
+    if (sorting === "low") {
+
+        list.sort((a,b) => a.price - b.price);
+
+    }
+
+    if (sorting === "high") {
+
+        list.sort((a,b) => b.price - a.price);
+
+    }
+
+    if (sorting === "name") {
+
+        list.sort((a,b) =>
+
+            String(a.name).localeCompare(String(b.name))
+
+        );
+
+    }
+
+    if (sorting === "new") {
+
+        list.sort((a,b) =>
+
+            (b.createdAt || 0) - (a.createdAt || 0)
+
+        );
+
+    }
+
+    $("result-count").textContent = loaded
+
+        ? list.length + " products"
+
+        : "Loading products...";
+
+    if (!list.length) {
+
+        container.append(
+
+            node(
+
+                "div",
+
+                loaded
+                    ? "No matching products."
+                    : "Loading products...",
+
+                "empty"
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    list.forEach(p => {
+
+        const card = node("article", undefined, "card");
+
+        const photoButton = button(
+
+            "",
+
+            "image-button",
+
+            () => openProduct(p.id)
+
+        );
+
+        photoButton.setAttribute(
+
+            "aria-label",
+
+            "View " + p.name
+
+        );
+
+        photoButton.append(
+
+            image(
+
+                pictures(p)[0],
+
+                p.name,
+
+                "product-image"
+
+            )
+
+        );
+
+        card.append(photoButton);
+
+        const info = node("div", undefined, "info");
+
+        info.append(
+
+            node("div", p.cat || "Product", "small"),
+
+            node("h3", p.name),
+
+            node("span", money(p.price), "price")
+
+        );
+
+        if (Number(p.mrp) > Number(p.price)) {
+
+            info.append(document.createTextNode(" "));
+
+            info.append(
+
+                node("span", money(p.mrp), "mrp")
+
+            );
+
+            info.append(
+
+                node(
+
+                    "p",
+
+                    Math.round(
+
+                        (1 - p.price / p.mrp) * 100
+
+                    ) + "% OFF",
+
+                    "discount"
+
+                )
+
+            );
+
+        }
+
+        const unavailable =
+
+            p.stock !== undefined &&
+
+            Number(p.stock) <= 0;
+
+        if (unavailable) {
+
+            info.append(
+
+                node("p", "Out of stock", "small")
+
+            );
+
+        }
+
+        const actions = node(
+
+            "div",
+
+            undefined,
+
+            "actions"
+
+        );
+
+        const add = button(
+
+            "Add to Cart",
+
+            "btn secondary",
+
+            () => addToCart(p.id)
+
+        );
+
+        add.disabled = unavailable;
+
+        actions.append(
+
+            add,
+
+            button(
+
+                "View Details",
+
+                "btn",
+
+                () => openProduct(p.id)
+
+            )
+
+        );
+
+        info.append(actions);
+
+        // NEW SHARE PRODUCT BUTTON
+
+        info.append(
+
+            button(
+
+                "↗ Share Product",
+
+                "share-button",
+
+                () => shareProduct(p.id)
+
+            )
+
+        );
+
+        card.append(info);
+
+        container.append(card);
+
+    });
+
+}
+
+// YOUTUBE LINK VALIDATION
+
+function youtubeId(url) {
+
+    try {
+
+        const u = new URL(url);
+
+        let id = "";
+
+        if (u.hostname === "youtu.be") {
+
+            id = u.pathname.slice(1);
+
+        } else if ([
+
+            "youtube.com",
+
+            "www.youtube.com",
+
+            "m.youtube.com"
+
+        ].includes(u.hostname)) {
+
+            id = u.searchParams.get("v") ||
+
+                u.pathname.split("/").pop();
+
+        }
+
+        return /^[A-Za-z0-9_-]{11}$/.test(id)
+
+            ? id
+
+            : "";
+
+    } catch {
+
+        return "";
+
+    }
+
+}
+
+// PRODUCT DETAIL WINDOW
+
+function openProduct(id) {
+
+    const p = products.find(x => x.id === id);
+
+    if (!p) return;
+
+    const dialog = $("product-dialog");
+
+    dialog.replaceChildren();
+
+    const head = node(
+
+        "div",
+
+        undefined,
+
+        "dialog-head"
+
+    );
+
+    head.append(
+
+        node("h2", "Product Details"),
+
+        button("×", "close", () => dialog.close())
+
+    );
+
+    const layout = node(
+
+        "div",
+
+        undefined,
+
+        "detail-grid"
+
+    );
+
+    const media = node("div");
+
+    const list = pictures(p);
+
+    const mainImage = image(
+
+        list[0],
+
+        p.name,
+
+        "detail-image"
+
+    );
+
+    media.append(mainImage);
+
+    const thumbnails = node(
+
+        "div",
+
+        undefined,
+
+        "thumbs"
+
+    );
+
+    list.forEach(src => {
+
+        const thumb = button("", "", () => {
+
+            const url = safeImage(src);
+
+            if (url) mainImage.src = url;
+
+        });
+
+        thumb.setAttribute(
+
+            "aria-label",
+
+            "View product image"
+
+        );
+
+        thumb.append(
+
+            image(src, p.name)
+
+        );
+
+        thumbnails.append(thumb);
+
+    });
+
+    media.append(thumbnails);
+
+    const video = youtubeId(p.video || "");
+
+    if (video) {
+
+        const link = node("a", "Watch Product Video");
+
+        link.href =
+
+            "https://www.youtube.com/watch?v=" + video;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        media.append(link);
+
+    }
+
+    const info = node("div");
+
+    info.append(
+
+        node("div", p.cat || "", "small"),
+
+        node("h2", p.name),
+
+        node("div", money(p.price), "price")
+
+    );
+
+    if (Number(p.mrp) > Number(p.price)) {
+
+        info.append(
+
+            node("p", money(p.mrp), "mrp"),
+
+            node(
+
+                "p",
+
+                Math.round(
+
+                    (1 - p.price / p.mrp) * 100
+
+                ) + "% OFF",
+
+                "discount"
+
+            )
+
+        );
+
+    }
+
+    const description = node("p", p.desc || "");
+
+    description.style.whiteSpace = "pre-line";
+
+    info.append(description);
+
+    const actions = node("div", undefined, "actions");
+
+    const add = button(
+
+        "Add to Cart",
+
+        "btn secondary",
+
+        () => addToCart(p.id)
+
+    );
+
+    const buy = button(
+
+        "Buy Now",
+
+        "btn",
+
+        () => {
+
+            if (changeQty(p.id,1)) {
+
+                dialog.close();
+
+                $("cart-dialog").showModal();
+
+            }
+
+        }
+
+    );
+
+    add.disabled = buy.disabled =
+
+        p.stock !== undefined &&
+
+        Number(p.stock) <= 0;
+
+    actions.append(add,buy);
 
     info.append(actions);
-    card.append(info);
-    grid.append(card);
-  }
-}
 
-function youtubeId(value){
-  try{
-    const u=new URL(value);
-    let id="";
-    if(u.hostname==="youtu.be")id=u.pathname.slice(1);
-    else if(["youtube.com","www.youtube.com","m.youtube.com"].includes(u.hostname)){
-      id=u.searchParams.get("v")||u.pathname.split("/").pop();
+    // SHARE OPTION IN PRODUCT DETAILS
+
+    info.append(
+
+        button(
+
+            "↗ Share Product",
+
+            "share-button",
+
+            () => shareProduct(p.id)
+
+        )
+
+    );
+
+    layout.append(media,info);
+
+    dialog.append(head,layout);
+
+    if (!dialog.open) {
+
+        dialog.showModal();
+
     }
-    return /^[A-Za-z0-9_-]{11}$/.test(id)?id:"";
-  }catch{return ""}
+
 }
 
-function openProduct(id){
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
+// DIRECT PRODUCT URL
 
-  const dialog=$("product-dialog");
-  dialog.replaceChildren();
+function productURL(id) {
 
-  const head=node("div",undefined,"dialog-head");
-  const close=button("×","close",()=>dialog.close());
-  close.setAttribute("aria-label","Close");
-  head.append(node("h2","Product Details"),close);
+    const url = new URL("/", location.origin);
 
-  const grid=node("div",undefined,"detail-grid");
-  const media=node("div");
-  const list=pictures(p);
-  const main=image(list[0],p.name,"detail-image");
-  media.append(main);
+    url.searchParams.set("product", id);
 
-  const thumbs=node("div",undefined,"thumbs");
-  list.forEach(src=>{
-    const thumb=button("","secondary",()=>{
-      const safe=safeImage(src);
-      if(safe)main.src=safe;
+    return url.href;
+
+}
+
+// SHARE PRODUCT DIALOG
+
+function shareProduct(id) {
+
+    const p = products.find(x => x.id === id);
+
+    if (!p) {
+
+        return notify("Product unavailable.");
+
+    }
+
+    shareSelection = {
+
+        title: p.name,
+
+        text:
+
+            p.name + " — " + money(p.price) +
+
+            "\nAvailable at Anandi Traders",
+
+        url: productURL(p.id)
+
+    };
+
+    $("share-name").textContent =
+
+        p.name + " — " + money(p.price);
+
+    $("share-link").value = shareSelection.url;
+
+    $("native-share").hidden =
+
+        typeof navigator.share !== "function";
+
+    $("share-dialog").showModal();
+
+}
+
+// SHARE PRODUCT ON WHATSAPP
+
+$("share-whatsapp").onclick = () => {
+
+    if (!shareSelection) return;
+
+    const message =
+
+        shareSelection.text +
+
+        "\n\n" +
+
+        shareSelection.url;
+
+    window.open(
+
+        "https://wa.me/?text=" +
+
+            encodeURIComponent(message),
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+};
+
+// SHARE PRODUCT ON FACEBOOK
+
+$("share-facebook").onclick = () => {
+
+    if (!shareSelection) return;
+
+    window.open(
+
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+
+            encodeURIComponent(shareSelection.url),
+
+        "_blank",
+
+        "noopener,noreferrer"
+
+    );
+
+};
+
+// SHARE TO OTHER MOBILE APPS
+
+$("native-share").onclick = async () => {
+
+    if (!shareSelection || !navigator.share) return;
+
+    try {
+
+        await navigator.share(shareSelection);
+
+        notify("Sharing handed over to your device.");
+
+    } catch (error) {
+
+        if (error.name !== "AbortError") {
+
+            notify("Unable to share. Try Copy Product Link.");
+
+        }
+
+    }
+
+};
+
+// COPY PRODUCT LINK
+
+$("copy-link").onclick = async () => {
+
+    if (!shareSelection) return;
+
+    try {
+
+        await navigator.clipboard.writeText(
+
+            shareSelection.url
+
+        );
+
+        notify("Product link copied!");
+
+        $("share-dialog").close();
+
+    } catch {
+
+        $("share-link").select();
+
+        notify("Copy the selected link manually.");
+
+    }
+
+};
+
+// CART MANAGEMENT
+
+function cartLines() {
+
+    return cart.map(item => ({
+
+        ...item,
+
+        product: products.find(
+
+            p => p.id === item.id
+
+        )
+
+    })).filter(item => item.product);
+
+}
+
+function renderCart() {
+
+    $("count").textContent = cart.reduce(
+
+        (sum,item) => sum + item.qty,
+
+        0
+
+    );
+
+    const container = $("cart-items");
+
+    container.replaceChildren();
+
+    const lines = cartLines();
+
+    if (!lines.length) {
+
+        container.append(
+
+            node("p", "Your cart is empty.", "empty")
+
+        );
+
+    }
+
+    lines.forEach(item => {
+
+        const p = item.product;
+
+        const row = node(
+
+            "div",
+
+            undefined,
+
+            "cart-item"
+
+        );
+
+        row.append(
+
+            image(pictures(p)[0], p.name)
+
+        );
+
+        const info = node(
+
+            "div",
+
+            undefined,
+
+            "cart-info"
+
+        );
+
+        info.append(
+
+            node("strong", p.name),
+
+            node("div", money(p.price * item.qty))
+
+        );
+
+        const qty = node("div", undefined, "qty");
+
+        qty.append(
+
+            button("−", "", () =>
+
+                changeQty(item.id,-1)
+
+            ),
+
+            node("span", item.qty),
+
+            button("+", "", () =>
+
+                changeQty(item.id,1)
+
+            )
+
+        );
+
+        info.append(qty);
+
+        row.append(
+
+            info,
+
+            button(
+
+                "Remove",
+
+                "btn secondary",
+
+                () => {
+
+                    cart = cart.filter(
+
+                        x => x.id !== item.id
+
+                    );
+
+                    saveCart();
+
+                    renderCart();
+
+                }
+
+            )
+
+        );
+
+        container.append(row);
+
     });
-    thumb.setAttribute("aria-label","View product image");
-    thumb.append(image(src,p.name));
-    thumbs.append(thumb);
-  });
-  media.append(thumbs);
 
-  const video=youtubeId(p.video||"");
-  if(video){
-    const a=node("a","Watch product video");
-    a.href="https://www.youtube.com/watch?v="+video;
-    a.target="_blank";
-    a.rel="noopener";
-    media.append(a);
-  }
+    const subtotal = lines.reduce(
 
-  const info=node("div");
-  info.append(node("div",p.cat||"","small"));
-  info.append(node("h2",p.name));
-  info.append(node("div",money(p.price),"price"));
-  const desc=node("p",p.desc||"");
-  desc.style.whiteSpace="pre-line";
-  info.append(desc);
+        (sum,item) =>
 
-  const add=button("Add to Cart","btn",()=>addToCart(p.id));
-  const buy=button("Buy Now","btn gold",()=>{
-    changeQty(p.id,1);
-    dialog.close();
+            sum + Number(item.product.price) * item.qty,
+
+        0
+
+    );
+
+    const shipping = lines.length
+
+        ? Number($("shipping").value || 0)
+
+        : 0;
+
+    $("total").textContent =
+
+        money(subtotal + shipping);
+
+}
+
+// CLEAN WHATSAPP NUMBER
+
+function cleanNumber(value) {
+
+    let number = String(value || "").replace(/\D/g,"");
+
+    if (number.length === 10) {
+
+        number = "91" + number;
+
+    }
+
+    return number;
+
+}
+
+// WHATSAPP CHECKOUT
+
+function sendWhatsApp(message) {
+
+    if (!/^[1-9][0-9]{10,14}$/.test(storeWhatsApp)) {
+
+        return notify("Store WhatsApp number not configured.");
+
+    }
+
+    window.location.href =
+
+        "https://wa.me/" +
+
+        storeWhatsApp +
+
+        "?text=" +
+
+        encodeURIComponent(message);
+
+}
+
+$("checkout").onsubmit = event => {
+
+    event.preventDefault();
+
+    const lines = cartLines();
+
+    if (!lines.length) {
+
+        return notify("Your cart is empty.");
+
+    }
+
+    if (!$("shipping").value) {
+
+        return notify("Select delivery location.");
+
+    }
+
+    if (
+
+        lines.some(item =>
+
+            item.product.stock !== undefined &&
+
+            item.qty > Number(item.product.stock)
+
+        )
+
+    ) {
+
+        return notify("Please update product quantities.");
+
+    }
+
+    const subtotal = lines.reduce(
+
+        (sum,item) =>
+
+            sum + Number(item.product.price) * item.qty,
+
+        0
+
+    );
+
+    const shipping = Number($("shipping").value);
+
+    const message = [
+
+        "*New Order Request — Anandi Traders*",
+
+        "",
+
+        "Customer: " + $("customer-name").value.trim(),
+
+        "Phone: " + $("customer-phone").value.trim(),
+
+        "Address: " + $("customer-address").value.trim(),
+
+        "",
+
+        ...lines.map(item =>
+
+            item.product.name +
+
+            " × " + item.qty +
+
+            " — " + money(item.product.price * item.qty)
+
+        ),
+
+        "",
+
+        "Subtotal: " + money(subtotal),
+
+        "Estimated Delivery: " + money(shipping),
+
+        "*Estimated Total: " +
+
+            money(subtotal + shipping) + "*",
+
+        "",
+
+        "Please confirm availability and final price."
+
+    ].join("\n");
+
+    sendWhatsApp(message);
+
+};
+
+// REQUEST QUOTE
+
+$("quote-open").onclick = () => {
+
+    const select = $("q-product");
+
+    select.replaceChildren(
+
+        new Option("General Inquiry","General Inquiry"),
+
+        new Option("Bulk Order","Bulk Order")
+
+    );
+
+    products.forEach(p => {
+
+        select.append(
+
+            new Option(p.name,p.name)
+
+        );
+
+    });
+
+    $("quote-dialog").showModal();
+
+};
+
+$("quote-form").onsubmit = event => {
+
+    event.preventDefault();
+
+    const message = [
+
+        "*New Quotation Request — Anandi Traders*",
+
+        "",
+
+        "Name: " + $("q-name").value.trim(),
+
+        "Phone: " + $("q-phone").value,
+
+        "Product: " + $("q-product").value,
+
+        "Requirements: " + $("q-message").value.trim()
+
+    ].join("\n");
+
+    sendWhatsApp(message);
+
+};
+
+// SOCIAL MEDIA FOOTER LINKS
+
+function renderSocialLinks() {
+
+    const insta = String(
+
+        socialSettings.instagram || ""
+
+    );
+
+    const facebook = String(
+
+        socialSettings.facebook || ""
+
+    );
+
+    const wa = cleanNumber(
+
+        socialSettings.whatsapp || storeWhatsApp
+
+    );
+
+    const instagramLink = $("social-instagram");
+
+    const facebookLink = $("social-facebook");
+
+    const whatsappLink = $("social-whatsapp");
+
+    instagramLink.hidden =
+
+        !/^[a-zA-Z0-9_.]{1,30}$/.test(insta);
+
+    if (!instagramLink.hidden) {
+
+        instagramLink.href =
+
+            "https://www.instagram.com/" +
+
+            encodeURIComponent(insta) + "/";
+
+    }
+
+    facebookLink.hidden =
+
+        !/^[a-zA-Z0-9._-]{1,100}$/.test(facebook);
+
+    if (!facebookLink.hidden) {
+
+        facebookLink.href = /^\d+$/.test(facebook)
+
+            ? "https://www.facebook.com/profile.php?id=" +
+
+                facebook
+
+            : "https://www.facebook.com/" +
+
+                encodeURIComponent(facebook);
+
+    }
+
+    whatsappLink.hidden =
+
+        !/^[1-9][0-9]{10,14}$/.test(wa);
+
+    if (!whatsappLink.hidden) {
+
+        whatsappLink.href = "https://wa.me/" + wa;
+
+    }
+
+}
+
+// BUTTON EVENTS
+
+$("search").oninput = renderProducts;
+
+$("sort").onchange = renderProducts;
+
+$("subcategory").onchange = renderProducts;
+
+$("shipping").onchange = renderCart;
+
+$("cart-open").onclick = () => {
+
     $("cart-dialog").showModal();
-  });
-  add.disabled=buy.disabled=p.stock!==undefined&&Number(p.stock)<=0;
 
-  const actions=node("div",undefined,"actions");
-  actions.append(add,buy);
-  info.append(actions);
-
-  grid.append(media,info);
-  dialog.append(head,grid);
-  dialog.showModal();
-}
-
-function cartLines(){
-  return cart.map(c=>({
-    ...c,
-    product:products.find(p=>p.id===c.id)
-  })).filter(x=>x.product);
-}
-
-function renderCart(){
-  $("count").textContent=cart.reduce((a,x)=>a+x.qty,0);
-  const list=$("cart-items");
-  list.replaceChildren();
-
-  if(!cartLines().length)list.append(node("p","Your cart is empty.","empty"));
-
-  for(const c of cartLines()){
-    const p=c.product;
-    const row=node("div",undefined,"cart-item");
-    row.append(image(pictures(p)[0],p.name));
-    const info=node("div",undefined,"cart-info");
-    info.append(node("strong",p.name));
-    info.append(node("div",money(p.price*c.qty)));
-
-    const qty=node("div",undefined,"qty");
-    qty.append(button("−","",()=>changeQty(c.id,-1)),
-      node("span",c.qty),
-      button("+","",()=>changeQty(c.id,1)));
-    info.append(qty);
-
-    row.append(info,button("Remove","secondary",()=>{
-      cart=cart.filter(x=>x.id!==c.id);
-      saveCart();
-      renderCart();
-    }));
-    list.append(row);
-  }
-
-  const subtotal=cartLines().reduce((sum,c)=>sum+Number(c.product.price)*c.qty,0);
-  $("total").textContent=money(subtotal+(subtotal?Number($("shipping").value||0):0));
-}
-
-function sendWhatsApp(message){
-  if(!/^[1-9][0-9]{10,14}$/.test(storeWhatsApp)){
-    return notify("Store WhatsApp number is not configured.");
-  }
-  window.location.href="https://wa.me/"+storeWhatsApp+
-    "?text="+encodeURIComponent(message);
-}
-
-$("checkout").addEventListener("submit",e=>{
-  e.preventDefault();
-  const lines=cartLines();
-  if(!lines.length)return notify("Your cart is empty.");
-  if(!$("shipping").value)return notify("Select delivery location.");
-
-  if(lines.some(c=>c.product.stock!==undefined&&c.qty>Number(c.product.stock))){
-    return notify("Please update quantities according to available stock.");
-  }
-
-  const subtotal=lines.reduce((sum,c)=>sum+Number(c.product.price)*c.qty,0);
-  const shipping=Number($("shipping").value);
-  const message=[
-    "*New Order Request — Anandi Traders*",
-    "",
-    "Name: "+$("customer-name").value.trim(),
-    "Phone: "+$("customer-phone").value,
-    "Address: "+$("customer-address").value.trim(),
-    "",
-    ...lines.map(c=>`${c.product.name} × ${c.qty} — ${money(c.product.price*c.qty)}`),
-    "",
-    "Subtotal: "+money(subtotal),
-    "Estimated delivery: "+money(shipping),
-    "*Estimated total: "+money(subtotal+shipping)+"*",
-    "Please confirm availability and final price."
-  ].join("\n");
-
-  sendWhatsApp(message);
-});
-
-$("quote-open").onclick=()=>{
-  const select=$("q-product");
-  select.replaceChildren(new Option("General Inquiry","General Inquiry"),
-    new Option("Bulk Order","Bulk Order"));
-  products.forEach(p=>select.append(new Option(p.name,p.name)));
-  $("quote-dialog").showModal();
 };
 
-$("quote-form").onsubmit=e=>{
-  e.preventDefault();
-  sendWhatsApp([
-    "*New Quotation Request*",
-    "Name: "+$("q-name").value.trim(),
-    "Phone: "+$("q-phone").value,
-    "Product: "+$("q-product").value,
-    "Requirements: "+$("q-message").value.trim()
-  ].join("\n"));
+$("explore").onclick = () => {
+
+    $("shop").scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
 };
 
-$("search").oninput=renderProducts;
-$("sort").onchange=renderProducts;
-$("subcategory").onchange=renderProducts;
-$("shipping").onchange=renderCart;
-$("cart-open").onclick=()=>$("cart-dialog").showModal();
-$("explore").onclick=()=>$("shop").scrollIntoView({behavior:"smooth"});
+document.querySelectorAll("[data-close]")
 
-document.querySelectorAll("[data-close]").forEach(b=>{
-  b.onclick=()=>$(b.dataset.close).close();
+    .forEach(button => {
+
+        button.onclick = () => {
+
+            $(button.dataset.close).close();
+
+        };
+
+    });
+
+// LIVE FIREBASE STORE SETTINGS
+
+onValue(ref(db,"publicSettings"),snapshot => {
+
+    const settings = snapshot.val() || {};
+
+    const name = settings.name || "Anandi Traders";
+
+    document.title = name + " | Online Store";
+
+    $("brand").textContent = name;
+
+    $("store-title").textContent = name;
+
+    $("footer-name").textContent = name;
+
+    $("store-desc").textContent =
+
+        settings.desc || "Explore our catalogue.";
+
+    $("about").textContent = settings.about || "";
+
+    $("contact-wa").textContent = settings.wa
+
+        ? "WhatsApp: " + settings.wa
+
+        : "";
+
+    $("contact-email").textContent =
+
+        settings.email || "";
+
+    $("contact-address").textContent =
+
+        settings.addr || "";
+
+    storeWhatsApp = cleanNumber(settings.wa);
+
+    const logo = safeImage(settings.logo);
+
+    $("logo").hidden = !logo;
+
+    if (logo) $("logo").src = logo;
+
+    renderSocialLinks();
+
+},() => {
+
+    notify("Unable to load store settings.");
+
 });
 
-onValue(ref(db,"publicSettings"),snapshot=>{
-  const s=snapshot.val()||{};
-  const name=s.name||"Anandi Traders";
-  document.title=name+" | Online Store";
-  $("brand").textContent=name;
-  $("store-title").textContent=name;
-  $("footer-name").textContent=name;
-  $("store-desc").textContent=s.desc||"Explore our catalogue.";
-  $("about").textContent=s.about||"";
-  $("contact-wa").textContent=s.wa?"WhatsApp: "+s.wa:"";
-  $("contact-email").textContent=s.email||"";
-  $("contact-address").textContent=s.addr||"";
+// LIVE SOCIAL MEDIA SETTINGS
 
-  storeWhatsApp=String(s.wa||"").replace(/\D/g,"");
-  if(storeWhatsApp.length===10)storeWhatsApp="91"+storeWhatsApp;
+onValue(ref(db,"socialLinks"),snapshot => {
 
-  const logo=safeImage(s.logo);
-  $("logo").hidden=!logo;
-  if(logo)$("logo").src=logo;
+    socialSettings = snapshot.val() || {};
+
+    renderSocialLinks();
+
+},() => {
+
+    // Keep the storefront working if social settings
+    // are not configured.
+
 });
 
-onValue(ref(db,"categories"),snapshot=>{
-  categories=Object.values(snapshot.val()||{}).filter(x=>typeof x==="string");
-  renderCategories();
-  renderProducts();
-},()=>notify("Unable to load categories."));
+// LIVE PRODUCT CATEGORIES
 
-onValue(ref(db,"catalog"),snapshot=>{
-  products=Object.entries(snapshot.val()||{})
-    .map(([id,p])=>({...p,id,price:Number(p.price)}))
-    .filter(p=>p.name&&Number.isFinite(p.price)&&p.price>=0);
+onValue(ref(db,"categories"),snapshot => {
 
-  loaded=true;
-  cart=cart.filter(c=>products.some(p=>p.id===c.id));
-  saveCart();
-  renderCategories();
-  renderProducts();
-  renderCart();
-},()=>{
-  $("result-count").textContent="Unable to load products. Check Firebase security rules.";
+    categories = Object.values(
+
+        snapshot.val() || {}
+
+    ).filter(value => typeof value === "string");
+
+    renderCategories();
+
+    renderProducts();
+
+},() => {
+
+    notify("Unable to load categories.");
+
 });
+
+// LIVE PRODUCTS
+
+onValue(ref(db,"catalog"),snapshot => {
+
+    products = Object.entries(
+
+        snapshot.val() || {}
+
+    ).filter(([id,p]) =>
+
+        p && typeof p === "object"
+
+    ).map(([id,p]) => ({
+
+        ...p,
+
+        id,
+
+        price: Number(p.price)
+
+    })).filter(p =>
+
+        p.name &&
+
+        Number.isFinite(p.price) &&
+
+        p.price >= 0
+
+    );
+
+    loaded = true;
+
+    cart = cart.filter(item =>
+
+        products.some(p => p.id === item.id)
+
+    );
+
+    saveCart();
+
+    renderCategories();
+
+    renderProducts();
+
+    renderCart();
+
+    // OPEN SHARED PRODUCT AUTOMATICALLY
+
+    const sharedId = new URLSearchParams(
+
+        window.location.search
+
+    ).get("product");
+
+    if (
+
+        sharedId &&
+
+        !sharedProductOpened &&
+
+        products.some(p => p.id === sharedId)
+
+    ) {
+
+        sharedProductOpened = true;
+
+        openProduct(sharedId);
+
+    }
+
+},() => {
+
+    $("result-count").textContent =
+
+        "Unable to load products. Please try again.";
+
+});
+
+// INITIAL WEBSITE RENDER
 
 renderCategories();
+
 renderProducts();
+
 renderCart();
 
 </script>
+
 </body>
+
 </html>
