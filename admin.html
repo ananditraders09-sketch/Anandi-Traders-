@@ -7,354 +7,433 @@
 <title>Anandi Traders | Admin Panel</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+    --primary:#ea580c;
+    --dark:#18181b;
+    --light:#ffedd5;
+    --border:#e7e5e4;
 }
 
-:root {
-    --primary: #ea580c;
-    --dark: #18181b;
-    --light: #ffedd5;
-    --border: #e7e5e4;
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f8f8f8;
+    color:#292524;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f8f8f8;
-    color: #292524;
+button,input,select,textarea{font:inherit}
+
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin:7px 0 16px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:white;
 }
 
-button, input, select, textarea {
-    font: inherit;
+textarea{
+    min-height:90px;
+    resize:vertical;
 }
 
-button {
-    cursor: pointer;
+label{
+    color:#57534e;
+    font-size:13px;
+    font-weight:bold;
 }
 
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+.btn{
+    border:none;
+    background:var(--primary);
+    color:white;
+    padding:12px 18px;
+    border-radius:8px;
+    font-weight:bold;
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 7px 0 16px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: white;
+.btn:hover{background:#c2410c}
+
+.secondary{
+    background:#ffedd5;
+    color:#9a3412;
 }
 
-textarea {
-    min-height: 90px;
-    resize: vertical;
+.secondary:hover{background:#fed7aa}
+
+.danger{background:#dc2626;color:white}
+.danger:hover{background:#b91c1c}
+
+.login{
+    min-height:100dvh;
+    display:grid;
+    place-items:center;
+    background:#18181b;
+    padding:20px;
 }
 
-label {
-    color: #57534e;
-    font-size: 13px;
-    font-weight: bold;
+.login-card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:35px;
+    border-radius:16px;
+    border-top:6px solid #ea580c;
+    box-shadow:0 10px 50px #0004;
 }
 
-.btn {
-    border: none;
-    background: var(--primary);
-    color: white;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: bold;
+.login-card h1{color:#ea580c}
+
+.app{
+    display:flex;
+    min-height:100dvh;
 }
 
-.btn:hover {
-    background: #c2410c;
+aside{
+    width:250px;
+    flex-shrink:0;
+    background:#18181b;
+    color:white;
+    padding:22px 14px;
 }
 
-.secondary {
-    background: #ffedd5;
-    color: #9a3412;
+aside h2{
+    color:#fb923c;
+    padding:0 10px;
+    margin:8px 0 30px;
 }
 
-.secondary:hover {
-    background: #fed7aa;
+nav{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
 }
 
-.danger {
-    background: #dc2626;
+.nav-btn{
+    display:block;
+    border:none;
+    background:transparent;
+    color:#d4d4d8;
+    text-align:left;
+    text-decoration:none;
+    padding:14px;
+    border-radius:8px;
 }
 
-.danger:hover {
-    background: #b91c1c;
+.nav-btn.active,.nav-btn:hover{
+    background:#ea580c;
+    color:white;
 }
 
-.login {
-    min-height: 100dvh;
-    display: grid;
-    place-items: center;
-    background: #18181b;
-    padding: 20px;
+.promotion-nav{
+    background:#ffffff12;
+    color:#fdba74;
+    font-weight:bold;
 }
 
-.login-card {
-    width: 100%;
-    max-width: 420px;
-    background: white;
-    padding: 35px;
-    border-radius: 16px;
-    border-top: 6px solid #ea580c;
-    box-shadow: 0 10px 50px #0004;
+main{
+    min-width:0;
+    flex:1;
 }
 
-.login-card h1 {
-    color: #ea580c;
+header{
+    background:white;
+    border-bottom:1px solid var(--border);
+    padding:22px 26px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-.app {
-    display: flex;
-    min-height: 100dvh;
+header h2{margin:0}
+
+.secure-label{
+    color:#15803d;
+    font-size:12px;
+    font-weight:bold;
 }
 
-aside {
-    width: 250px;
-    flex-shrink: 0;
-    background: #18181b;
-    color: white;
-    padding: 22px 14px;
+.content{
+    max-width:1400px;
+    margin:auto;
+    padding:25px;
 }
 
-aside h2 {
-    color: #fb923c;
-    padding: 0 10px;
-    margin: 8px 0 30px;
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    margin-bottom:20px;
+    min-width:0;
 }
 
-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+.card h3{margin-top:0}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    margin-bottom:22px;
 }
 
-.nav-btn {
-    display: block;
-    border: none;
-    background: transparent;
-    color: #d4d4d8;
-    text-align: left;
-    text-decoration: none;
-    padding: 14px;
-    border-radius: 8px;
+.stat{
+    background:white;
+    border:1px solid var(--border);
+    border-top:4px solid #ea580c;
+    border-radius:12px;
+    padding:22px;
 }
 
-.nav-btn.active,
-.nav-btn:hover {
-    background: #ea580c;
-    color: white;
+.stat p{
+    font-size:13px;
+    color:#78716c;
 }
 
-.promotion-nav {
-    background: #ffffff12;
-    color: #fdba74;
-    font-weight: bold;
+.stat strong{
+    font-size:27px;
+    color:#c2410c;
+    overflow-wrap:anywhere;
 }
 
-main {
-    min-width: 0;
-    flex: 1;
+.grid2{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:22px;
 }
 
-header {
-    background: white;
-    border-bottom: 1px solid var(--border);
-    padding: 22px 26px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.table-wrap{overflow-x:auto}
+
+table{
+    width:100%;
+    border-collapse:collapse;
 }
 
-header h2 {
-    margin: 0;
+th,td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
 }
 
-.secure-label {
-    color: #15803d;
-    font-size: 12px;
-    font-weight: bold;
+th{
+    background:#fff7ed;
+    color:#9a3412;
 }
 
-.content {
-    max-width: 1400px;
-    margin: auto;
-    padding: 25px;
+td button{margin:3px}
+
+td select{
+    margin:0;
+    min-width:130px;
 }
 
-.card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 20px;
+.preview{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:15px;
 }
 
-.card h3 {
-    margin-top: 0;
+.preview img{
+    width:100px;
+    height:100px;
+    object-fit:contain;
+    border:1px solid var(--border);
+    border-radius:8px;
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 16px;
-    margin-bottom: 22px;
+/* NEW IMAGE UPLOAD AREA */
+
+.drop-zone{
+    background:#fff7ed;
+    border:2px dashed #fdba74;
+    border-radius:14px;
+    padding:22px 14px;
+    text-align:center;
+    margin:10px 0 14px;
+    transition:.2s;
 }
 
-.stat {
-    background: white;
-    border: 1px solid var(--border);
-    border-top: 4px solid #ea580c;
-    border-radius: 12px;
-    padding: 22px;
+.drop-zone.drag-over{
+    background:#ffedd5;
+    border-color:#ea580c;
+    transform:scale(1.01);
 }
 
-.stat p {
-    font-size: 13px;
-    color: #78716c;
+.drop-zone input{
+    background:white;
+    margin-bottom:0;
 }
 
-.stat strong {
-    font-size: 27px;
-    color: #c2410c;
-    overflow-wrap: anywhere;
+.drop-zone h4{
+    margin:0 0 6px;
+    color:#c2410c;
 }
 
-.grid2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
+.image-summary{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    font-size:12px;
+    color:#78716c;
+    margin-bottom:12px;
 }
 
-.table-wrap {
-    overflow-x: auto;
+/* DRAG AND DROP IMAGE GALLERY */
+
+.image-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+    gap:12px;
+    margin:14px 0 20px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.gallery-card{
+    position:relative;
+    min-width:0;
+    background:white;
+    border:2px solid #e7e5e4;
+    border-radius:12px;
+    overflow:hidden;
+    cursor:grab;
+    transition:border-color .15s,opacity .15s;
 }
 
-th, td {
-    padding: 13px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
+.gallery-card.cover{
+    border-color:#ea580c;
 }
 
-th {
-    background: #fff7ed;
-    color: #9a3412;
+.gallery-card.dragging{
+    opacity:.4;
+    cursor:grabbing;
 }
 
-td button {
-    margin: 3px;
+.gallery-card.drop-target{
+    border-color:#ea580c;
+    outline:3px solid #fed7aa;
 }
 
-td select {
-    margin: 0;
-    min-width: 130px;
+.gallery-card img{
+    display:block;
+    width:100%;
+    height:115px;
+    object-fit:contain;
+    background:white;
+    pointer-events:none;
 }
 
-.preview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 15px;
+.image-badge{
+    display:block;
+    background:#f5f5f4;
+    color:#57534e;
+    font-size:11px;
+    font-weight:bold;
+    padding:7px 5px;
+    text-align:center;
 }
 
-.preview img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+.gallery-card.cover .image-badge{
+    background:#ea580c;
+    color:white;
 }
 
-.row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px;
-    border-bottom: 1px solid var(--border);
+.gallery-controls{
+    display:flex;
+    justify-content:center;
+    gap:4px;
+    padding:7px;
 }
 
-.small {
-    font-size: 13px;
-    color: #78716c;
-    line-height: 1.6;
+.gallery-controls button{
+    flex:1;
+    border:0;
+    border-radius:5px;
+    background:#ffedd5;
+    color:#9a3412;
+    padding:7px 3px;
+    font-size:12px;
+    font-weight:bold;
 }
 
-#notice {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    max-width: calc(100% - 40px);
-    padding: 15px 22px;
-    background: #18181b;
-    color: white;
-    border-radius: 9px;
-    z-index: 100;
+.gallery-controls .remove-image{
+    background:#fee2e2;
+    color:#b91c1c;
 }
 
-[hidden] {
-    display: none !important;
+.gallery-empty{
+    grid-column:1/-1;
+    border:1px dashed #e7e5e4;
+    border-radius:10px;
+    padding:24px 12px;
+    color:#78716c;
+    font-size:13px;
+    text-align:center;
 }
 
-@media(max-width:1000px) {
-    .stats {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+.row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px;
+    border-bottom:1px solid var(--border);
+}
+
+.small{
+    font-size:13px;
+    color:#78716c;
+    line-height:1.6;
+}
+
+#notice{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    max-width:calc(100% - 40px);
+    padding:15px 22px;
+    background:#18181b;
+    color:white;
+    border-radius:9px;
+    z-index:100;
+}
+
+[hidden]{display:none!important}
+
+@media(max-width:1000px){
+    .stats{
+        grid-template-columns:repeat(2,minmax(0,1fr));
     }
 }
 
-@media(max-width:700px) {
-    .app {
-        display: block;
+@media(max-width:700px){
+    .app{display:block}
+    aside{width:100%}
+    aside h2{margin:10px}
+
+    nav{
+        flex-direction:row;
+        overflow-x:auto;
     }
 
-    aside {
-        width: 100%;
-    }
+    .nav-btn{white-space:nowrap}
 
-    aside h2 {
-        margin: 10px;
-    }
+    .grid2{grid-template-columns:1fr}
 
-    nav {
-        flex-direction: row;
-        overflow-x: auto;
-    }
-
-    .nav-btn {
-        white-space: nowrap;
-    }
-
-    .grid2 {
-        grid-template-columns: 1fr;
-    }
-
-    .content {
-        padding: 12px;
-    }
-
-    .card {
-        padding: 16px;
-    }
-
-    header {
-        padding: 16px;
-    }
+    .content{padding:12px}
+    .card{padding:16px}
+    header{padding:16px}
 }
 </style>
-</head>
 
+</head>
 <body>
 
 <!-- LOGIN SCREEN -->
@@ -368,12 +447,14 @@ td select {
         <p class="small">Secure Administrator Login</p>
 
         <label for="email">Email Address</label>
+
         <input id="email"
                type="email"
                autocomplete="username"
                required>
 
         <label for="password">Password</label>
+
         <input id="password"
                type="password"
                autocomplete="current-password"
@@ -404,40 +485,32 @@ td select {
 
         <nav>
 
-            <button class="nav-btn active"
-                    data-view="dashboard">
+            <button class="nav-btn active" data-view="dashboard">
                 Dashboard
             </button>
 
-            <button class="nav-btn"
-                    data-view="inventory">
+            <button class="nav-btn" data-view="inventory">
                 Inventory
             </button>
 
-            <button class="nav-btn"
-                    data-view="product">
+            <button class="nav-btn" data-view="product">
                 Add Product
             </button>
 
-            <button class="nav-btn"
-                    data-view="categories">
+            <button class="nav-btn" data-view="categories">
                 Categories
             </button>
 
-            <button class="nav-btn"
-                    data-view="orders">
+            <button class="nav-btn" data-view="orders">
                 Orders
             </button>
-
-            <!-- PROMOTION CENTER -->
 
             <a class="nav-btn promotion-nav"
                href="promotion.html">
                 Promotion Center
             </a>
 
-            <button class="nav-btn"
-                    data-view="settings">
+            <button class="nav-btn" data-view="settings">
                 Website Settings
             </button>
 
@@ -458,15 +531,11 @@ td select {
 
     <main>
 
-        <!-- EMAIL REMOVED FROM HEADER -->
-
         <header>
 
             <h2 id="page-title">Dashboard</h2>
 
-            <span class="secure-label">
-                ● Administrator
-            </span>
+            <span class="secure-label">● Administrator</span>
 
         </header>
 
@@ -508,19 +577,15 @@ td select {
             + Add Product
         </button>
 
-        <button class="btn secondary"
-                id="quick-promotion">
+        <button class="btn secondary" id="quick-promotion">
             Promote Products
         </button>
 
     </div>
 
     <div class="card">
-
         <h3>Low-stock Products</h3>
-
         <div id="low-stock"></div>
-
     </div>
 
     <div class="card">
@@ -579,7 +644,7 @@ td select {
 
 </section>
 
-<!-- ADD PRODUCT -->
+<!-- ADD AND EDIT PRODUCT -->
 
 <section id="view-product" hidden>
 
@@ -644,14 +709,41 @@ td select {
                        step="1"
                        placeholder="Leave blank if not tracked">
 
-                <label>Product Images (Maximum 3)</label>
+                <!-- NEW MULTIPLE IMAGE UPLOAD -->
 
-                <input id="p-images"
-                       type="file"
-                       accept="image/jpeg,image/png,image/webp"
-                       multiple>
+                <label for="p-images">Product Images</label>
 
-                <div class="preview"
+                <div class="drop-zone" id="image-drop-zone">
+
+                    <h4>+ Add Product Images</h4>
+
+                    <p class="small">
+                        Drag and drop images here or select
+                        multiple files.
+                    </p>
+
+                    <input id="p-images"
+                           type="file"
+                           accept="image/jpeg,image/png,image/webp"
+                           multiple>
+
+                </div>
+
+                <div class="image-summary">
+
+                    <span id="image-count">0 images added</span>
+
+                    <span id="image-size">0 MB</span>
+
+                </div>
+
+                <p class="small">
+                    Drag images to rearrange them.
+                    Image 1 will be the main product photo.
+                    Use arrow buttons on mobile.
+                </p>
+
+                <div class="image-gallery"
                      id="image-preview"></div>
 
             </div>
@@ -672,7 +764,7 @@ td select {
 
 </section>
 
-<!-- CATEGORY MANAGEMENT -->
+<!-- CATEGORIES -->
 
 <section id="view-categories" hidden>
 
@@ -700,7 +792,7 @@ td select {
 
 </section>
 
-<!-- ORDER MANAGEMENT -->
+<!-- ORDERS -->
 
 <section id="view-orders" hidden>
 
@@ -723,7 +815,6 @@ td select {
                        required>
 
                 <label>Items and Quantities</label>
-
                 <textarea id="o-items" required></textarea>
 
             </div>
@@ -753,9 +844,7 @@ td select {
 
         </div>
 
-        <button class="btn">
-            Record Order
-        </button>
+        <button class="btn">Record Order</button>
 
     </form>
 
@@ -800,11 +889,9 @@ td select {
                        maxlength="100">
 
                 <label>Homepage Description</label>
-
                 <textarea id="store-desc"></textarea>
 
                 <label>About Us</label>
-
                 <textarea id="store-about"></textarea>
 
             </div>
@@ -833,11 +920,7 @@ td select {
                        accept="image/jpeg,image/png,image/webp">
 
                 <div class="preview">
-
-                    <img id="logo-preview"
-                         alt="Store logo"
-                         hidden>
-
+                    <img id="logo-preview" alt="Store logo" hidden>
                 </div>
 
             </div>
@@ -845,9 +928,7 @@ td select {
         </div>
 
         <button class="btn">
-
             Save Website Settings
-
         </button>
 
     </form>
@@ -857,8 +938,7 @@ td select {
         <h3>Social Media Promotion</h3>
 
         <p class="small">
-            Manage Instagram, Facebook and WhatsApp
-            promotions and social profile settings.
+            Manage Instagram, Facebook and WhatsApp promotions.
         </p>
 
         <button class="btn" id="settings-promotion">
@@ -872,8 +952,8 @@ td select {
         <h3>Account Security</h3>
 
         <p class="small">
-            Automatic logout is enabled. Your administrator
-            email is not displayed on the dashboard.
+            Automatic logout is enabled.
+            Administrator email is hidden from the dashboard.
         </p>
 
         <button class="btn" id="reset-password">
@@ -885,7 +965,6 @@ td select {
 </section>
 
         </div>
-
     </main>
 
 </div>
@@ -925,79 +1004,60 @@ import {
 // FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-
     apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
-
     authDomain: "anandi-store.firebaseapp.com",
-
-    databaseURL:
-        "https://anandi-store-default-rtdb.firebaseio.com",
-
+    databaseURL: "https://anandi-store-default-rtdb.firebaseio.com",
     projectId: "anandi-store",
-
-    storageBucket:
-        "anandi-store.firebasestorage.app",
-
+    storageBucket: "anandi-store.firebasestorage.app",
     messagingSenderId: "425386150717",
-
-    appId:
-        "1:425386150717:web:b045c9ca40b82f79a1d354"
-
+    appId: "1:425386150717:web:b045c9ca40b82f79a1d354"
 };
 
 const app = initializeApp(firebaseConfig);
-
 const db = getDatabase(app);
-
 const auth = getAuth(app);
 
 const $ = id => document.getElementById(id);
 
-// VARIABLES
-
 let authorised = false;
-
 let authReady = false;
+let authGeneration = 0;
 
 let products = {};
-
 let categories = {};
-
 let costs = {};
-
 let orders = {};
-
 let settings = {};
 
 let images = [];
-
 let logo = "";
-
 let editId = null;
 
 let subscriptions = [];
-
-let imageTask = Promise.resolve();
-
-let logoTask = Promise.resolve();
+let toastTimer;
 
 let imageGeneration = 0;
+let imageTask = Promise.resolve();
+let logoTask = Promise.resolve();
 
-let toastTimer;
+let imageBusy = false;
+let savingProduct = false;
+let draggedImageIndex = null;
+
+// NO FIXED NUMBER OF IMAGES.
+// BYTE LIMIT FOR FIREBASE DATABASE WRITES.
+
+const MAX_GALLERY_BYTES = 12 * 1024 * 1024;
+const MAX_WRITE_BYTES = 14 * 1024 * 1024;
 
 // AUTOMATIC LOGOUT
 
 try {
 
     await setPersistence(
-
         auth,
-
         browserSessionPersistence
-
     );
-
-    // Logout every time admin.html loads.
 
     await signOut(auth);
 
@@ -1006,75 +1066,50 @@ try {
 } catch (error) {
 
     $("login-message").textContent =
-
         "Secure login initialization failed: " +
-
         error.message;
 
 }
 
-// Handle browser back navigation.
-
-window.addEventListener("pageshow", event => {
+window.addEventListener("pageshow",event => {
 
     if (event.persisted) {
-
         location.reload();
-
     }
 
 });
 
-// HELPER FUNCTIONS
+// HELPERS
 
 function money(value) {
-
-    return new Intl.NumberFormat("en-IN", {
-
-        style: "currency",
-
-        currency: "INR"
-
+    return new Intl.NumberFormat("en-IN",{
+        style:"currency",
+        currency:"INR"
     }).format(Number(value) || 0);
-
 }
 
-function el(tag, text, cls) {
-
+function el(tag,text,cls) {
     const element = document.createElement(tag);
 
     if (text !== undefined) {
-
         element.textContent = String(text);
-
     }
 
-    if (cls) {
-
-        element.className = cls;
-
-    }
+    if (cls) element.className = cls;
 
     return element;
-
 }
 
-function btn(text, cls, action) {
-
-    const b = el("button", text, cls);
+function btn(text,cls,action) {
+    const b = el("button",text,cls);
 
     b.type = "button";
-
     b.onclick = action;
 
     return b;
-
 }
 
-// NOTIFICATIONS
-
 function notify(message) {
-
     $("notice").textContent = message;
 
     $("notice").hidden = false;
@@ -1082,19 +1117,15 @@ function notify(message) {
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
-
         $("notice").hidden = true;
-
-    }, 4000);
-
+    },4000);
 }
 
-// SIDE MENU NAVIGATION
+// NAVIGATION
 
 function showView(name) {
 
     document.querySelectorAll("section[id^='view-']")
-
         .forEach(section => {
 
             section.hidden =
@@ -1103,58 +1134,44 @@ function showView(name) {
         });
 
     document.querySelectorAll("[data-view]")
-
         .forEach(button => {
 
             button.classList.toggle(
-
                 "active",
-
                 button.dataset.view === name
-
             );
 
         });
 
     const titles = {
-
-        dashboard: "Dashboard",
-
-        inventory: "Inventory",
-
-        product: "Product Editor",
-
-        categories: "Categories",
-
-        orders: "Order Management",
-
-        settings: "Website Settings"
-
+        dashboard:"Dashboard",
+        inventory:"Inventory",
+        product:"Product Editor",
+        categories:"Categories",
+        orders:"Order Management",
+        settings:"Website Settings"
     };
 
     $("page-title").textContent = titles[name];
-
 }
 
 document.querySelectorAll("[data-view]")
-
     .forEach(button => {
 
         button.onclick = () => {
 
+            if (savingProduct) {
+                return notify("Please wait for the product to save.");
+            }
+
             if (button.dataset.view === "product") {
-
                 resetProduct();
-
             }
 
             showView(button.dataset.view);
-
         };
 
     });
-
-// PROMOTION CENTER NAVIGATION
 
 function openPromotion() {
 
@@ -1165,58 +1182,48 @@ function openPromotion() {
 }
 
 $("quick-promotion").onclick = openPromotion;
-
 $("settings-promotion").onclick = openPromotion;
 
 // DATABASE LISTENERS
 
-function watch(path, callback) {
+function watch(path,callback) {
 
     subscriptions.push(
 
         onValue(
-
-            ref(db, path),
+            ref(db,path),
 
             snapshot => {
-
                 callback(snapshot.val() || {});
-
             },
 
             error => notify(error.message)
-
         )
-
     );
-
 }
 
 function disconnect() {
 
     subscriptions.forEach(fn => fn());
-
     subscriptions = [];
 
     authorised = false;
 
     products = {};
-
     categories = {};
-
     costs = {};
-
     orders = {};
-
     settings = {};
 
     images = [];
-
     logo = "";
-
     editId = null;
 
     imageGeneration++;
+    imageBusy = false;
+    savingProduct = false;
+    draggedImageIndex = null;
+    imageTask = Promise.resolve();
 
 }
 
@@ -1227,9 +1234,7 @@ $("login-form").onsubmit = async event => {
     event.preventDefault();
 
     if (!authReady) {
-
         return notify("Authentication unavailable.");
-
     }
 
     const submit = event.target.querySelector("button");
@@ -1241,13 +1246,9 @@ $("login-form").onsubmit = async event => {
     try {
 
         await signInWithEmailAndPassword(
-
             auth,
-
             $("email").value.trim(),
-
             $("password").value
-
         );
 
         $("password").value = "";
@@ -1257,7 +1258,6 @@ $("login-form").onsubmit = async event => {
     } catch {
 
         $("login-message").textContent =
-
             "Unable to sign in. Check email and password.";
 
     } finally {
@@ -1265,17 +1265,15 @@ $("login-form").onsubmit = async event => {
         submit.disabled = false;
 
     }
-
 };
 
-// AUTHENTICATION AND ADMIN PERMISSION
+onAuthStateChanged(auth,async user => {
 
-onAuthStateChanged(auth, async user => {
+    const currentAuth = ++authGeneration;
 
     disconnect();
 
     $("admin-app").hidden = true;
-
     $("login-screen").hidden = false;
 
     if (!user || !authReady) return;
@@ -1283,50 +1281,43 @@ onAuthStateChanged(auth, async user => {
     try {
 
         const permission = await get(
-
-            ref(db, "admins/" + user.uid)
-
+            ref(db,"admins/" + user.uid)
         );
 
-        if (auth.currentUser?.uid !== user.uid) {
-
-            return;
-
-        }
+        if (
+            currentAuth !== authGeneration ||
+            auth.currentUser?.uid !== user.uid
+        ) return;
 
         if (permission.val() !== true) {
 
             await signOut(auth);
 
             $("login-message").textContent =
-
                 "Administrator access denied.";
 
             return;
-
         }
 
         authorised = true;
 
         $("login-screen").hidden = true;
-
         $("admin-app").hidden = false;
 
-        // Administrator email is NOT displayed.
+        resetProduct();
 
         showView("dashboard");
 
-        watch("catalog", data => {
+        watch("catalog",data => {
 
             products = data;
 
             renderInventory();
-
             renderDashboard();
 
         });
 
-        watch("categories", data => {
+        watch("categories",data => {
 
             categories = data;
 
@@ -1334,7 +1325,7 @@ onAuthStateChanged(auth, async user => {
 
         });
 
-        watch("productCosts", data => {
+        watch("productCosts",data => {
 
             costs = data;
 
@@ -1342,17 +1333,16 @@ onAuthStateChanged(auth, async user => {
 
         });
 
-        watch("orders", data => {
+        watch("orders",data => {
 
             orders = data;
 
             renderOrders();
-
             renderDashboard();
 
         });
 
-        watch("publicSettings", data => {
+        watch("publicSettings",data => {
 
             settings = data;
 
@@ -1362,35 +1352,26 @@ onAuthStateChanged(auth, async user => {
 
     } catch {
 
+        if (currentAuth !== authGeneration) return;
+
         await signOut(auth);
 
         $("login-message").textContent =
-
             "Unable to verify administrator access.";
 
     }
-
 });
-
-// LOGOUT
 
 $("logout").onclick = async () => {
 
     try {
-
         await signOut(auth);
-
         location.reload();
 
     } catch (error) {
-
         notify(error.message);
-
     }
-
 };
-
-// PASSWORD RESET
 
 $("reset-password").onclick = async () => {
 
@@ -1399,11 +1380,8 @@ $("reset-password").onclick = async () => {
     try {
 
         await sendPasswordResetEmail(
-
             auth,
-
             auth.currentUser.email
-
         );
 
         notify("Password reset email sent.");
@@ -1416,25 +1394,23 @@ $("reset-password").onclick = async () => {
 
 };
 
-// HANDLE FORMS
+// FORM HANDLER
 
-function run(form, action) {
+function run(form,action) {
 
     form.onsubmit = async event => {
 
         event.preventDefault();
 
         if (!authorised) {
-
             return notify("Not authorised.");
-
         }
 
         const submit = form.querySelector(
-
             "button:not([type='button'])"
-
         );
+
+        if (submit?.disabled) return;
 
         if (submit) submit.disabled = true;
 
@@ -1450,10 +1426,13 @@ function run(form, action) {
 
             if (submit) submit.disabled = false;
 
+            if (form.id === "product-form") {
+                syncImageControls();
+            }
+
         }
 
     };
-
 }
 
 // IMAGE VALIDATION
@@ -1463,9 +1442,7 @@ function safeImage(src) {
     if (typeof src !== "string") return false;
 
     if (/^data:image\/(jpeg|png|webp|gif);base64,/i.test(src)) {
-
         return true;
-
     }
 
     try {
@@ -1477,59 +1454,43 @@ function safeImage(src) {
         return false;
 
     }
-
 }
 
-// IMAGE COMPRESSION
+// COMPRESS IMAGES AUTOMATICALLY
 
-async function compress(file, maxSize = 900) {
+async function compress(file,maxSize = 900) {
 
     if (![
-
         "image/jpeg",
-
         "image/png",
-
         "image/webp"
-
     ].includes(file.type)) {
 
         throw Error("Select JPEG, PNG or WebP images.");
-
     }
 
     if (file.size > 10 * 1024 * 1024) {
 
-        throw Error("Each image must be under 10 MB.");
-
+        throw Error("Each original image must be under 10 MB.");
     }
 
     const bitmap = await createImageBitmap(file);
 
     const scale = Math.min(
-
         1,
-
-        maxSize / Math.max(bitmap.width, bitmap.height)
-
+        maxSize / Math.max(bitmap.width,bitmap.height)
     );
 
     const canvas = document.createElement("canvas");
 
     canvas.width = Math.max(
-
         1,
-
-        Math.round(bitmap.width * scale)
-
+        Math.round(bitmap.width*scale)
     );
 
     canvas.height = Math.max(
-
         1,
-
-        Math.round(bitmap.height * scale)
-
+        Math.round(bitmap.height*scale)
     );
 
     const ctx = canvas.getContext("2d");
@@ -1539,138 +1500,506 @@ async function compress(file, maxSize = 900) {
     ctx.fillRect(0,0,canvas.width,canvas.height);
 
     ctx.drawImage(
-
         bitmap,
-
         0,
-
         0,
-
         canvas.width,
-
         canvas.height
-
     );
 
     bitmap.close();
 
     let quality = .8;
 
-    let output = canvas.toDataURL(
-
-        "image/jpeg",
-
-        quality
-
-    );
+    let output = canvas.toDataURL("image/jpeg",quality);
 
     while (output.length > 300000 && quality > .35) {
 
         quality -= .1;
 
         output = canvas.toDataURL(
-
             "image/jpeg",
-
             quality
-
         );
-
     }
 
     if (output.length > 350000) {
 
         throw Error("Compressed image is too large.");
-
     }
 
     return output;
+}
+
+// IMAGE GALLERY SIZE
+
+function bytesOf(value) {
+
+    return new Blob([
+        JSON.stringify(value)
+    ]).size;
 
 }
 
-// PRODUCT IMAGE PREVIEW
+function syncImageControls() {
+
+    $("p-images").disabled =
+        !authorised || imageBusy || savingProduct;
+
+    $("save-product").disabled =
+        !authorised || imageBusy || savingProduct;
+
+    $("cancel-edit").disabled = savingProduct;
+
+}
+
+// REORDER IMAGE POSITIONS
+
+function moveImage(from,to) {
+
+    if (
+        !authorised ||
+        imageBusy ||
+        savingProduct
+    ) return;
+
+    if (
+        !Number.isInteger(from) ||
+        !Number.isInteger(to) ||
+        from < 0 ||
+        to < 0 ||
+        from >= images.length ||
+        to >= images.length ||
+        from === to
+    ) return;
+
+    const moved = images.splice(from,1)[0];
+
+    images.splice(to,0,moved);
+
+    draggedImageIndex = null;
+
+    previewImages();
+}
+
+// DELETE INDIVIDUAL IMAGE
+
+function removeImage(index) {
+
+    if (
+        !authorised ||
+        imageBusy ||
+        savingProduct
+    ) return;
+
+    if (index < 0 || index >= images.length) return;
+
+    images.splice(index,1);
+
+    draggedImageIndex = null;
+
+    previewImages();
+
+}
+
+// REMOVE DRAG HIGHLIGHTS
+
+function clearDragState() {
+
+    draggedImageIndex = null;
+
+    document.querySelectorAll(".gallery-card")
+        .forEach(card => {
+            card.classList.remove("dragging","drop-target");
+        });
+
+}
+
+// RENDER DRAGGABLE IMAGE GALLERY
 
 function previewImages() {
 
-    $("image-preview").replaceChildren();
+    const container = $("image-preview");
 
-    images.forEach(src => {
+    container.replaceChildren();
+
+    const size = bytesOf(images);
+
+    $("image-count").textContent =
+        images.length +
+        (images.length === 1 ? " image added" : " images added");
+
+    $("image-size").textContent =
+        (size / (1024*1024)).toFixed(2) + " MB";
+
+    if (!images.length) {
+
+        container.append(
+            el(
+                "div",
+                "No product images added.",
+                "gallery-empty"
+            )
+        );
+
+        syncImageControls();
+
+        return;
+    }
+
+    images.forEach((src,index) => {
 
         if (!safeImage(src)) return;
+
+        const card = el(
+            "div",
+            undefined,
+            "gallery-card" + (index === 0 ? " cover" : "")
+        );
+
+        card.draggable =
+            !imageBusy && !savingProduct && authorised;
+
+        card.dataset.index = index;
 
         const img = el("img");
 
         img.src = src;
 
-        img.alt = "Product image";
+        img.alt = "Product image " + (index+1);
 
-        $("image-preview").append(img);
+        img.draggable = false;
+
+        const badge = el(
+            "div",
+
+            index === 0
+                ? "1 — Main Image"
+                : "Image " + (index+1),
+
+            "image-badge"
+        );
+
+        const controls = el(
+            "div",
+            undefined,
+            "gallery-controls"
+        );
+
+        // MOVE LEFT
+
+        const left = btn(
+            "←",
+            "",
+            () => moveImage(index,index-1)
+        );
+
+        left.title = "Move image left";
+        left.setAttribute("aria-label","Move image left");
+
+        left.disabled =
+            index === 0 || imageBusy || savingProduct;
+
+        // MOVE RIGHT
+
+        const right = btn(
+            "→",
+            "",
+            () => moveImage(index,index+1)
+        );
+
+        right.title = "Move image right";
+        right.setAttribute("aria-label","Move image right");
+
+        right.disabled =
+            index === images.length-1 ||
+            imageBusy ||
+            savingProduct;
+
+        // MAKE MAIN IMAGE
+
+        const cover = btn(
+            "★",
+            "",
+            () => moveImage(index,0)
+        );
+
+        cover.title = "Set as main image";
+        cover.setAttribute("aria-label","Set as main image");
+
+        cover.disabled =
+            index === 0 || imageBusy || savingProduct;
+
+        // REMOVE IMAGE
+
+        const removeButton = btn(
+            "×",
+            "remove-image",
+            () => removeImage(index)
+        );
+
+        removeButton.title = "Remove image";
+        removeButton.setAttribute("aria-label","Remove image");
+
+        removeButton.disabled = imageBusy || savingProduct;
+
+        controls.append(
+            left,
+            right,
+            cover,
+            removeButton
+        );
+
+        card.append(
+            img,
+            badge,
+            controls
+        );
+
+        // DRAG START
+
+        card.addEventListener("dragstart",event => {
+
+            if (
+                !authorised ||
+                imageBusy ||
+                savingProduct
+            ) {
+
+                event.preventDefault();
+
+                return;
+            }
+
+            draggedImageIndex = index;
+
+            event.dataTransfer.effectAllowed = "move";
+
+            event.dataTransfer.setData(
+                "text/plain",
+                String(index)
+            );
+
+            card.classList.add("dragging");
+        });
+
+        // DRAG OVER ANOTHER IMAGE
+
+        card.addEventListener("dragover",event => {
+
+            if (
+                draggedImageIndex === null ||
+                draggedImageIndex === index ||
+                imageBusy ||
+                savingProduct
+            ) return;
+
+            event.preventDefault();
+
+            event.dataTransfer.dropEffect = "move";
+
+            card.classList.add("drop-target");
+
+        });
+
+        card.addEventListener("dragleave",() => {
+
+            card.classList.remove("drop-target");
+
+        });
+
+        // DROP TO CHANGE SEQUENCE
+
+        card.addEventListener("drop",event => {
+
+            if (draggedImageIndex === null) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const from = draggedImageIndex;
+
+            clearDragState();
+
+            moveImage(from,index);
+        });
+
+        card.addEventListener("dragend",clearDragState);
+
+        container.append(card);
 
     });
 
+    syncImageControls();
 }
 
-$("p-images").onchange = () => {
+// ADD MULTIPLE IMAGES WITHOUT REPLACING EXISTING ONES
 
-    const files = Array.from(
+function addFiles(fileList) {
 
-        $("p-images").files
-
-    );
+    const files = Array.from(fileList || []);
 
     if (!files.length) return;
 
-    if (files.length > 3) {
+    if (!authorised) return;
 
-        $("p-images").value = "";
+    if (imageBusy || savingProduct) {
 
-        return notify("Maximum three images allowed.");
-
+        return notify("Please wait for the current upload.");
     }
 
-    const token = ++imageGeneration;
+    const token = imageGeneration;
 
-    $("save-product").disabled = true;
+    imageBusy = true;
 
-    imageTask = Promise.all(
+    previewImages();
 
-        files.map(file => compress(file))
+    syncImageControls();
 
-    ).then(result => {
+    imageTask = (async () => {
+
+        let added = 0;
+        let failed = 0;
+        let limitReached = false;
+
+        for (const file of files) {
+
+            if (
+                token !== imageGeneration ||
+                !authorised
+            ) return;
+
+            try {
+
+                const result = await compress(file);
+
+                if (
+                    token !== imageGeneration ||
+                    !authorised
+                ) return;
+
+                // CHECK TOTAL SIZE, NOT IMAGE COUNT
+
+                if (
+                    bytesOf([...images,result]) >
+                    MAX_GALLERY_BYTES
+                ) {
+
+                    limitReached = true;
+
+                    break;
+                }
+
+                // APPEND, DO NOT REPLACE OLD IMAGES
+
+                images.push(result);
+
+                added++;
+
+            } catch {
+
+                failed++;
+
+            }
+
+        }
+
+        if (
+            token !== imageGeneration ||
+            !authorised
+        ) return;
+
+        let message = added + " new image(s) added.";
+
+        if (failed) {
+            message += " " + failed + " file(s) could not be added.";
+        }
+
+        if (limitReached) {
+            message += " Gallery storage limit reached.";
+        }
+
+        notify(message);
+
+    })().finally(() => {
 
         if (token !== imageGeneration) return;
 
-        images = result;
+        imageBusy = false;
+
+        $("p-images").value = "";
 
         previewImages();
 
-    }).catch(error => {
-
-        if (token === imageGeneration) {
-
-            $("p-images").value = "";
-
-            notify(error.message);
-
-        }
-
-    }).finally(() => {
-
-        if (token === imageGeneration) {
-
-            $("save-product").disabled = false;
-
-        }
+        syncImageControls();
 
     });
+}
 
+// FILE PICKER
+
+$("p-images").onchange = event => {
+
+    const files = Array.from(event.target.files);
+
+    event.target.value = "";
+
+    addFiles(files);
 };
+
+// FILE DRAG AND DROP UPLOAD
+
+const dropZone = $("image-drop-zone");
+
+dropZone.addEventListener("dragover",event => {
+
+    if (!Array.from(event.dataTransfer.types).includes("Files")) {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (
+        !authorised ||
+        imageBusy ||
+        savingProduct
+    ) return;
+
+    event.dataTransfer.dropEffect = "copy";
+
+    dropZone.classList.add("drag-over");
+});
+
+dropZone.addEventListener("dragleave",() => {
+
+    dropZone.classList.remove("drag-over");
+
+});
+
+dropZone.addEventListener("drop",event => {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    dropZone.classList.remove("drag-over");
+
+    if (event.dataTransfer.files.length) {
+
+        addFiles(event.dataTransfer.files);
+
+    }
+
+});
 
 // RESET PRODUCT FORM
 
 function resetProduct() {
 
     imageGeneration++;
+
+    imageBusy = false;
+
+    draggedImageIndex = null;
 
     editId = null;
 
@@ -1680,22 +2009,20 @@ function resetProduct() {
 
     $("product-form").reset();
 
-    $("image-preview").replaceChildren();
+    $("product-heading").textContent = "Add Product";
 
-    $("product-heading").textContent =
+    previewImages();
 
-        "Add Product";
-
-    $("save-product").disabled = false;
-
+    syncImageControls();
 }
 
 function newProduct() {
 
+    if (savingProduct) return;
+
     resetProduct();
 
     showView("product");
-
 }
 
 $("new-product").onclick = newProduct;
@@ -1704,15 +2031,18 @@ $("quick-add").onclick = newProduct;
 
 $("cancel-edit").onclick = () => {
 
+    if (savingProduct) return;
+
     resetProduct();
 
     showView("inventory");
-
 };
 
 // EDIT EXISTING PRODUCT
 
 function editProduct(id) {
+
+    if (savingProduct) return;
 
     const p = products[id];
 
@@ -1725,172 +2055,190 @@ function editProduct(id) {
     $("product-heading").textContent = "Edit Product";
 
     $("p-name").value = p.name || "";
-
     $("p-category").value = p.cat || "";
-
     $("p-subcategory").value = p.subCat || "";
-
     $("p-sku").value = p.sku || "";
-
     $("p-price").value = p.price ?? "";
-
     $("p-cost").value = costs[id] ?? "";
-
     $("p-mrp").value = p.mrp ?? "";
-
     $("p-stock").value = p.stock ?? "";
-
     $("p-description").value = p.desc || "";
-
     $("p-video").value = p.video || "";
 
+    // LOAD ALL EXISTING IMAGES IN SAVED ORDER
+
     images = Object.values(
-
         p.images || {}
-
     ).filter(safeImage);
+
+    if (!images.length && safeImage(p.image)) {
+        images.push(p.image);
+    }
 
     previewImages();
 
     showView("product");
-
 }
 
-// SAVE PRODUCT
+// SAVE PRODUCT WITH EXACT IMAGE ORDER
 
-run($("product-form"), async () => {
+run($("product-form"),async () => {
 
-    await imageTask;
+    if (savingProduct) return;
 
-    const name = $("p-name").value.trim();
+    const token = imageGeneration;
 
-    const category = $("p-category").value;
+    savingProduct = true;
 
-    const price = Number($("p-price").value);
+    previewImages();
 
-    const cost = Number($("p-cost").value);
+    syncImageControls();
 
-    const mrp = $("p-mrp").value === ""
+    try {
 
-        ? null
+        await imageTask;
 
-        : Number($("p-mrp").value);
+        if (
+            token !== imageGeneration ||
+            !authorised
+        ) return;
 
-    const stock = $("p-stock").value === ""
+        const name = $("p-name").value.trim();
 
-        ? null
+        const category = $("p-category").value;
 
-        : Number($("p-stock").value);
+        const price = Number($("p-price").value);
 
-    if (
+        const cost = Number($("p-cost").value);
 
-        !name ||
+        const mrp = $("p-mrp").value === ""
+            ? null
+            : Number($("p-mrp").value);
 
-        !Object.values(categories).includes(category)
+        const stock = $("p-stock").value === ""
+            ? null
+            : Number($("p-stock").value);
 
-    ) {
+        if (
+            !name ||
+            !Object.values(categories).includes(category)
+        ) {
 
-        throw Error("Enter product name and valid category.");
+            throw Error("Enter product name and valid category.");
+        }
+
+        if (
+            !Number.isFinite(price) ||
+            !Number.isFinite(cost) ||
+            price < 0 ||
+            cost < 0
+        ) {
+
+            throw Error("Invalid product price.");
+        }
+
+        if (
+            mrp !== null &&
+            (!Number.isFinite(mrp) || mrp < price)
+        ) {
+
+            throw Error("MRP cannot be below selling price.");
+        }
+
+        if (
+            stock !== null &&
+            (!Number.isInteger(stock) || stock < 0)
+        ) {
+
+            throw Error("Invalid stock quantity.");
+        }
+
+        if (!images.length) {
+
+            throw Error("Upload at least one product image.");
+        }
+
+        if (bytesOf(images) > MAX_GALLERY_BYTES) {
+
+            throw Error("Gallery is too large. Remove some images.");
+        }
+
+        const wasEditing = Boolean(editId);
+
+        const id = editId ||
+            push(ref(db,"catalog")).key;
+
+        const product = {
+
+            name,
+
+            price,
+
+            cat:category,
+
+            subCat:$("p-subcategory").value.trim(),
+
+            sku:$("p-sku").value.trim(),
+
+            desc:$("p-description").value.trim(),
+
+            video:$("p-video").value.trim(),
+
+            // IMAGE 1 IS MAIN IMAGE.
+            // ALL OTHER IMAGES FOLLOW THE NEW SEQUENCE.
+
+            images:[...images],
+
+            createdAt:
+                products[id]?.createdAt || Date.now(),
+
+            updatedAt:serverTimestamp()
+
+        };
+
+        if (mrp !== null) product.mrp = mrp;
+
+        if (stock !== null) product.stock = stock;
+
+        const changes = {
+
+            ["catalog/" + id]:product,
+
+            ["productCosts/" + id]:cost
+
+        };
+
+        if (bytesOf(changes) > MAX_WRITE_BYTES) {
+
+            throw Error("Product data exceeds the safe upload size.");
+        }
+
+        await update(ref(db),changes);
+
+        if (
+            token !== imageGeneration ||
+            !authorised
+        ) return;
+
+        notify(
+            wasEditing
+                ? "Product updated successfully."
+                : "Product added successfully."
+        );
+
+        resetProduct();
+
+        showView("inventory");
+
+    } finally {
+
+        savingProduct = false;
+
+        previewImages();
+
+        syncImageControls();
 
     }
-
-    if (
-
-        !Number.isFinite(price) ||
-
-        !Number.isFinite(cost) ||
-
-        price < 0 ||
-
-        cost < 0
-
-    ) {
-
-        throw Error("Invalid product price.");
-
-    }
-
-    if (
-
-        mrp !== null &&
-
-        (!Number.isFinite(mrp) || mrp < price)
-
-    ) {
-
-        throw Error("MRP cannot be below selling price.");
-
-    }
-
-    if (
-
-        stock !== null &&
-
-        (!Number.isInteger(stock) || stock < 0)
-
-    ) {
-
-        throw Error("Invalid stock quantity.");
-
-    }
-
-    if (!images.length) {
-
-        throw Error("Upload at least one product image.");
-
-    }
-
-    const id = editId || push(ref(db,"catalog")).key;
-
-    const product = {
-
-        name,
-
-        price,
-
-        cat: category,
-
-        subCat: $("p-subcategory").value.trim(),
-
-        sku: $("p-sku").value.trim(),
-
-        desc: $("p-description").value.trim(),
-
-        video: $("p-video").value.trim(),
-
-        images: [...images],
-
-        createdAt: products[id]?.createdAt || Date.now(),
-
-        updatedAt: serverTimestamp()
-
-    };
-
-    if (mrp !== null) product.mrp = mrp;
-
-    if (stock !== null) product.stock = stock;
-
-    await update(ref(db), {
-
-        ["catalog/" + id]: product,
-
-        ["productCosts/" + id]: cost
-
-    });
-
-    notify(
-
-        editId
-
-            ? "Product updated successfully."
-
-            : "Product added successfully."
-
-    );
-
-    resetProduct();
-
-    showView("inventory");
 
 });
 
@@ -1903,35 +2251,25 @@ function renderInventory() {
     tbody.replaceChildren();
 
     const query = $("inventory-search")
-
         .value.toLowerCase().trim();
 
     Object.entries(products).forEach(([id,p]) => {
 
         if (
-
             !`${p.name} ${p.cat || ""} ${p.sku || ""}`
-
                 .toLowerCase()
-
                 .includes(query)
-
         ) return;
 
         const row = el("tr");
 
         [
-
             p.name,
-
             p.cat || "—",
-
             money(p.price),
 
             costs[id] === undefined
-
                 ? "—"
-
                 : money(costs[id]),
 
             p.stock ?? "Not tracked"
@@ -1946,48 +2284,54 @@ function renderInventory() {
 
         actions.append(
 
-            btn("Edit","btn secondary",() => {
+            btn(
+                "Edit",
+                "btn secondary",
+                () => editProduct(id)
+            ),
 
-                editProduct(id);
+            btn(
+                "Promote",
+                "btn",
+                openPromotion
+            ),
 
-            }),
+            btn(
+                "Delete",
+                "btn danger",
 
-            btn("Promote","btn",openPromotion),
+                async () => {
 
-            btn("Delete","btn danger",async () => {
+                    if (!authorised) return;
 
-                if (!confirm("Delete " + p.name + "?")) {
+                    if (!confirm("Delete " + p.name + "?")) {
+                        return;
+                    }
 
-                    return;
+                    try {
 
+                        await update(ref(db),{
+
+                            ["catalog/" + id]:null,
+
+                            ["productCosts/" + id]:null
+
+                        });
+
+                        notify("Product deleted.");
+
+                    } catch (error) {
+
+                        notify(error.message);
+
+                    }
                 }
-
-                try {
-
-                    await update(ref(db),{
-
-                        ["catalog/" + id]: null,
-
-                        ["productCosts/" + id]: null
-
-                    });
-
-                    notify("Product deleted.");
-
-                } catch (error) {
-
-                    notify(error.message);
-
-                }
-
-            })
-
+            )
         );
 
         row.append(actions);
 
         tbody.append(row);
-
     });
 
     if (!tbody.children.length) {
@@ -2001,9 +2345,7 @@ function renderInventory() {
         row.append(td);
 
         tbody.append(row);
-
     }
-
 }
 
 $("inventory-search").oninput = renderInventory;
@@ -2021,9 +2363,7 @@ function renderCategories() {
     list.replaceChildren();
 
     select.replaceChildren(
-
         new Option("Select category","")
-
     );
 
     Object.entries(categories).forEach(([id,name]) => {
@@ -2036,48 +2376,44 @@ function renderCategories() {
 
         row.append(
 
-            btn("Delete","btn danger",async () => {
+            btn(
+                "Delete",
+                "btn danger",
 
-                if (
+                async () => {
 
-                    Object.values(products)
+                    if (!authorised) return;
 
-                        .some(p => p.cat === name)
+                    if (
+                        Object.values(products)
+                            .some(p => p.cat === name)
+                    ) {
 
-                ) {
+                        return notify(
+                            "Move products out of this category first."
+                        );
+                    }
 
-                    return notify(
+                    if (!confirm("Delete category?")) return;
 
-                        "Move products out of this category first."
+                    try {
 
-                    );
+                        await remove(
+                            ref(db,"categories/" + id)
+                        );
 
+                        notify("Category deleted.");
+
+                    } catch (error) {
+
+                        notify(error.message);
+
+                    }
                 }
-
-                if (!confirm("Delete category?")) return;
-
-                try {
-
-                    await remove(
-
-                        ref(db,"categories/" + id)
-
-                    );
-
-                    notify("Category deleted.");
-
-                } catch (error) {
-
-                    notify(error.message);
-
-                }
-
-            })
-
+            )
         );
 
         list.append(row);
-
     });
 
     if (Object.values(categories).includes(old)) {
@@ -2085,7 +2421,6 @@ function renderCategories() {
         select.value = old;
 
     }
-
 }
 
 run($("category-form"),async () => {
@@ -2093,25 +2428,18 @@ run($("category-form"),async () => {
     const name = $("category-name").value.trim();
 
     if (!name) {
-
         throw Error("Enter category name.");
-
     }
 
     if (
-
         Object.values(categories).some(
-
-            value => String(value).toLowerCase() ===
-
+            value =>
+                String(value).toLowerCase() ===
                 name.toLowerCase()
-
         )
-
     ) {
 
         throw Error("Category already exists.");
-
     }
 
     await push(ref(db,"categories"),name);
@@ -2119,7 +2447,6 @@ run($("category-form"),async () => {
     $("category-name").value = "";
 
     notify("Category added.");
-
 });
 
 // WEBSITE SETTINGS
@@ -2127,17 +2454,12 @@ run($("category-form"),async () => {
 function fillSettings() {
 
     $("store-name").value =
-
         settings.name || "Anandi Traders";
 
     $("store-desc").value = settings.desc || "";
-
     $("store-about").value = settings.about || "";
-
     $("store-wa").value = settings.wa || "";
-
     $("store-email").value = settings.email || "";
-
     $("store-address").value = settings.addr || "";
 
     logo = settings.logo || "";
@@ -2149,18 +2471,26 @@ function fillSettings() {
         $("logo-preview").src = logo;
 
     }
-
 }
 
 $("store-logo").onchange = () => {
+
+    if (!authorised) return;
 
     const file = $("store-logo").files[0];
 
     if (!file) return;
 
+    const selectedAuth = authGeneration;
+
     logoTask = compress(file,400)
 
         .then(result => {
+
+            if (
+                selectedAuth !== authGeneration ||
+                !authorised
+            ) return;
 
             logo = result;
 
@@ -2178,40 +2508,39 @@ run($("settings-form"),async () => {
 
     await logoTask;
 
+    if (!authorised) return;
+
     let wa = $("store-wa").value.replace(/\D/g,"");
 
     if (wa.length === 10) {
 
         wa = "91" + wa;
-
     }
 
     if (!/^[1-9][0-9]{10,14}$/.test(wa)) {
 
         throw Error("Invalid WhatsApp number.");
-
     }
 
     await set(ref(db,"publicSettings"),{
 
-        name: $("store-name").value.trim(),
+        name:$("store-name").value.trim(),
 
-        desc: $("store-desc").value.trim(),
+        desc:$("store-desc").value.trim(),
 
-        about: $("store-about").value.trim(),
+        about:$("store-about").value.trim(),
 
         wa,
 
-        email: $("store-email").value.trim(),
+        email:$("store-email").value.trim(),
 
-        addr: $("store-address").value.trim(),
+        addr:$("store-address").value.trim(),
 
         logo
 
     });
 
     notify("Website settings saved successfully.");
-
 });
 
 // RECORD ORDER
@@ -2235,36 +2564,34 @@ run($("order-form"),async () => {
     ) {
 
         throw Error("Invalid order amount.");
-
     }
 
     await push(ref(db,"orders"),{
 
-        customer: $("o-name").value.trim(),
+        customer:$("o-name").value.trim(),
 
-        phone: $("o-phone").value.trim(),
+        phone:$("o-phone").value.trim(),
 
-        address: $("o-address").value.trim(),
+        address:$("o-address").value.trim(),
 
-        items: $("o-items").value.trim(),
+        items:$("o-items").value.trim(),
 
         total,
 
         cost,
 
-        status: "Confirmed",
+        status:"Confirmed",
 
-        createdAt: serverTimestamp()
+        createdAt:serverTimestamp()
 
     });
 
     $("order-form").reset();
 
     notify("Order recorded successfully.");
-
 });
 
-// ORDER LIST
+// ORDERS
 
 function renderOrders() {
 
@@ -2275,11 +2602,8 @@ function renderOrders() {
     Object.entries(orders)
 
         .sort((a,b) =>
-
             (b[1].createdAt || 0) -
-
             (a[1].createdAt || 0)
-
         )
 
         .forEach(([id,order]) => {
@@ -2293,9 +2617,7 @@ function renderOrders() {
                 order.customer || "—",
 
                 typeof order.items === "string"
-
                     ? order.items
-
                     : JSON.stringify(order.items || {}),
 
                 money(order.total)
@@ -2311,15 +2633,10 @@ function renderOrders() {
             const select = el("select");
 
             [
-
                 "Confirmed",
-
                 "Processing",
-
                 "Shipped",
-
                 "Completed",
-
                 "Cancelled"
 
             ].forEach(status => {
@@ -2331,6 +2648,8 @@ function renderOrders() {
             select.value = order.status || "Confirmed";
 
             select.onchange = async () => {
+
+                if (!authorised) return;
 
                 select.disabled = true;
 
@@ -2349,7 +2668,6 @@ function renderOrders() {
                 } catch (error) {
 
                     select.value =
-
                         order.status || "Confirmed";
 
                     notify(error.message);
@@ -2369,10 +2687,9 @@ function renderOrders() {
             tbody.append(row);
 
         });
-
 }
 
-// DASHBOARD STATISTICS
+// DASHBOARD
 
 function renderDashboard() {
 
@@ -2381,29 +2698,19 @@ function renderDashboard() {
     const allOrders = Object.values(orders);
 
     const completed = allOrders.filter(
-
         order => order.status === "Completed"
-
     );
 
-    $("stat-products").textContent =
+    $("stat-products").textContent = allProducts.length;
 
-        allProducts.length;
-
-    $("stat-orders").textContent =
-
-        allOrders.length;
+    $("stat-orders").textContent = allOrders.length;
 
     $("stat-revenue").textContent = money(
 
         completed.reduce(
-
             (sum,order) =>
-
-                sum + (Number(order.total) || 0),
-
+                sum+(Number(order.total) || 0),
             0
-
         )
 
     );
@@ -2423,10 +2730,7 @@ function renderDashboard() {
         ? money(completed.reduce(
 
             (sum,order) =>
-
-                sum + Number(order.total) -
-
-                Number(order.cost),
+                sum+Number(order.total)-Number(order.cost),
 
             0
 
@@ -2439,23 +2743,16 @@ function renderDashboard() {
     lowStock.replaceChildren();
 
     const low = allProducts.filter(
-
         p =>
-
             p.stock !== undefined &&
-
             Number(p.stock) <= 5
-
     );
 
     if (!low.length) {
 
         lowStock.append(
-
             el("p","No tracked low-stock products.","small")
-
         );
-
     }
 
     low.forEach(p => {
@@ -2471,21 +2768,17 @@ function renderDashboard() {
         );
 
         lowStock.append(row);
-
     });
-
 }
 
-// IMPORT OLD PRODUCTS
+// IMPORT EXISTING WEBSITE DATA
 
 $("migrate").onclick = async () => {
 
     if (!authorised) return;
 
     if (!confirm("Import existing products and settings?")) {
-
         return;
-
     }
 
     $("migrate").disabled = true;
@@ -2493,13 +2786,9 @@ $("migrate").onclick = async () => {
     try {
 
         const [
-
             oldProducts,
-
             oldSettings,
-
             newProducts,
-
             newSettings
 
         ] = await Promise.all([
@@ -2514,14 +2803,12 @@ $("migrate").onclick = async () => {
 
         ]);
 
-        const changes = {};
-
         const existing = newProducts.val() || {};
 
+        const changes = {};
+
         for (const [id,p] of Object.entries(
-
             oldProducts.val() || {}
-
         )) {
 
             if (existing[id]) continue;
@@ -2529,38 +2816,36 @@ $("migrate").onclick = async () => {
             const price = Number(p.price);
 
             if (
-
                 !p.name ||
-
                 !Number.isFinite(price) ||
-
                 price < 0
-
             ) continue;
 
             const product = {
 
-                name: String(p.name).slice(0,150),
+                name:String(p.name).slice(0,150),
 
-                cat: String(p.cat || "Default"),
+                cat:String(p.cat || "Default"),
 
-                subCat: String(p.subCat || ""),
+                subCat:String(p.subCat || ""),
 
-                desc: String(p.desc || ""),
+                desc:String(p.desc || ""),
 
-                video: String(p.video || ""),
+                video:String(p.video || ""),
+
+                sku:String(p.sku || ""),
 
                 price,
 
-                createdAt: Date.now()
+                createdAt:Date.now()
 
             };
 
+            // IMPORT ALL EXISTING IMAGES WITHOUT TRUNCATION
+
             const oldImages = Object.values(
-
                 p.images || {}
-
-            ).filter(safeImage).slice(0,3);
+            ).filter(safeImage);
 
             if (!oldImages.length && safeImage(p.image)) {
 
@@ -2587,7 +2872,6 @@ $("migrate").onclick = async () => {
             ) {
 
                 product.mrp = Number(p.mrp);
-
             }
 
             changes["catalog/" + id] = product;
@@ -2603,11 +2887,8 @@ $("migrate").onclick = async () => {
             ) {
 
                 changes["productCosts/" + id] =
-
                     Number(p.cp);
-
             }
-
         }
 
         if (!newSettings.exists()) {
@@ -2616,25 +2897,28 @@ $("migrate").onclick = async () => {
 
             changes.publicSettings = {
 
-                name: String(s.name || "Anandi Traders"),
+                name:String(s.name || "Anandi Traders"),
 
-                desc: String(s.desc || ""),
+                desc:String(s.desc || ""),
 
-                about: String(s.about || ""),
+                about:String(s.about || ""),
 
-                wa: String(s.wa || ""),
+                wa:String(s.wa || ""),
 
-                email: String(s.email || ""),
+                email:String(s.email || ""),
 
-                addr: String(s.addr || ""),
+                addr:String(s.addr || ""),
 
-                logo: safeImage(s.logo) ? s.logo : ""
+                logo:safeImage(s.logo) ? s.logo : ""
 
             };
-
         }
 
         if (Object.keys(changes).length) {
+
+            if (bytesOf(changes) > MAX_WRITE_BYTES) {
+                throw Error("Import exceeds the safe upload size.");
+            }
 
             await update(ref(db),changes);
 
@@ -2655,8 +2939,9 @@ $("migrate").onclick = async () => {
         $("migrate").disabled = false;
 
     }
-
 };
+
+previewImages();
 
 </script>
 
