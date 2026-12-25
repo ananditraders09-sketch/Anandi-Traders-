@@ -1,4 +1,4 @@
-import {parseMarketplaceLink,parseCatalog,exampleRecord,normalizeRecord,parseImageURLs} from "./marketplace-import.js?v=3";
+import {parseMarketplaceLink,parseCatalog,exampleRecord,normalizeRecord,parseImageURLs} from "./marketplace-import.js?v=4";
 import {config,initializeApp,getDatabase,ref,get,set,update,onValue,remove,push,getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,setPersistence,browserSessionPersistence,$,el,btn,obj,entries,money,photos,pic,safeImage,pinRate,discount,statuses,printPage} from "./shared.js";
 const app=initializeApp(config),db=getDatabase(app),auth=getAuth(app);let allowed=false,user=null,stops=[],active="dashboard",catalog={},costs={},extras={},cats={},settings={},storefront={},orders={},oldOrders={},requests={},submissions={},published={},activity={},social={},editing=null,editingImages=[],sortable=null,busy=false,toastTimer,epoch=0;
 const state={};
@@ -47,6 +47,55 @@ function marketplace(root){
  source.append(el("p","Upload your own seller catalog once (CSV or JSON). Matching links will auto-fill name, category, description, prices and all authorized image URLs in their original order where supplied. Stock is never copied from another marketplace.","small"),consent[0],upload,count,message);
  upload.onchange=async()=>{const file=upload.files[0];if(!file)return;try{if(!consent[1].checked)throw Error("Confirm that you have permission to use these product details.");if(file.size>5*1024*1024)throw Error("Choose a catalog under 5 MB.");const result=parseCatalog(await file.text(),file.name);if(!allowed||!root.isConnected||active!=="marketplace")return;for(const r of result.records)records.set(r.platform+":"+r.id,r);message.textContent=result.records.length+" loaded. "+(result.errors.length?result.errors.length+" skipped: "+result.errors.slice(0,3).join("; "):"Ready to import.");save()}catch(e){message.textContent=e.message}finally{upload.value=""}};
  source.append(btn("Download CSV template",()=>download("marketplace-catalog-template.csv","platform,id,name,cat,subCat,sku,desc,price,mrp,images\nflipkart,ERGGNCWWEMEKJPKE,36-Pair Stud Earrings in Heart-Shaped Box,Jewellery,Stud Earrings,,Assorted stud earrings,,,assets/heart-earrings.webp\n","text/csv"),"secondary"),btn("Clear saved catalog",()=>{if(confirm("Remove the saved import records from this browser? Existing store products are unchanged.")){records.clear();message.textContent="Catalog cleared.";save()}},"ghost"));refresh();
+ const bulk=panel("Bulk import products"),bulkState=el("p","","notice"),bulkProgress=el("p","","small");
+ const bulkConsent=check("I have permission to reuse the supplied catalog content and understand products will be hidden drafts.");
+ function bulkSummary(){
+   const rows=[...records.values()];
+   const matches=rows.filter(r=>r.images?.length).length;
+   bulkState.textContent=rows.length+" catalog products • "+matches+" with supplied images • "+(rows.length-matches)+" missing images";
+ }
+ const oldRefresh=refresh;refresh=()=>{oldRefresh();bulkSummary()};
+ bulkSummary();
+ bulk.append(el("p","Create new hidden drafts in your store. Existing SKUs and marketplace IDs are skipped. Stock starts at zero; review prices and images before publishing.","small"),bulkState,bulkConsent[0]);
+ const bulkButton=btn("Import All as Hidden Drafts",async()=>{
+   if(!allowed||busy)return;
+   if(!bulkConsent[1].checked)return notify("Confirm your permission and draft status.");
+   if(!records.size)return notify("Upload a product catalog first.");
+   if(!confirm("Create hidden drafts for up to "+records.size+" catalog records? Existing products will not be changed."))return;
+   busy=true;bulkButton.disabled=true;
+   const actor=auth.currentUser?.uid;
+   let created=0,skipped=0,failed=0;
+   try{
+     // Refresh both paths immediately to avoid using stale inventory state.
+     const [c,e]=await Promise.all([get(ref(db,"catalog")),get(ref(db,"productExtras"))]);
+     const existing=obj(c.val()),extra=obj(e.val()),seen=new Set();
+     const skus=new Set();
+     for(const [id,p] of Object.entries(existing)){
+       if(extra[id]?.marketplaceKey)seen.add(extra[id].marketplaceKey);
+       if(p.sku)skus.add(String(p.sku).trim().toUpperCase());
+     }
+     for(const r of records.values()){
+       if(!allowed||auth.currentUser?.uid!==actor)break;
+       const mk=r.platform+":"+r.id,sku=r.sku||r.id,sk=String(sku).trim().toUpperCase();
+       if(seen.has(mk)||skus.has(sk)||skus.has(r.id)||!Number.isFinite(r.price)){skipped++;continue}
+       const images=(r.images||[]).filter(safeImage);
+       if(images.join("").length>12*1024*1024){failed++;continue}
+       const id=push(ref(db,"catalog")).key,now=Date.now();
+       const data={name:r.name,price:r.price,cat:r.cat||"",subCat:r.subCat||"",sku,desc:r.desc||"",video:"",images,stock:0,createdAt:now,updatedAt:now};
+       if(Number.isFinite(r.mrp))data.mrp=r.mrp;
+       const ex={hidden:true,bestSeller:false,trending:false,deal:false,dealUntil:0,marketplaceKey:mk};
+       try{
+         await update(ref(db),{["catalog/"+id]:data,["productExtras/"+id]:ex});
+         seen.add(mk);skus.add(sk);created++;
+       }catch(err){failed++;if(failed>=3){bulkProgress.textContent="Stopped after repeated save errors. Check Firebase permissions.";break}}
+       bulkProgress.textContent=created+" created • "+skipped+" skipped • "+failed+" failed";
+     }
+     await log("Bulk marketplace drafts",String(created));
+     bulkProgress.textContent=created+" created • "+skipped+" skipped • "+failed+" failed. Review Inventory before publishing.";
+   }catch(err){bulkProgress.textContent="Import stopped: "+(err.message||"database access failed")}
+   finally{busy=false;bulkButton.disabled=false}
+ });
+ bulk.append(bulkButton,bulkProgress);
  const form=el("form"),[w,input]=field("Product link","","url",true),status=el("p","","notice"),preview=el("div");
  input.placeholder="https://www.flipkart.com/... or https://www.amazon.in/dp/...";
  form.append(w,btn("Use earrings example",()=>{input.value="https://www.flipkart.com/anandi-jewels-stud-combo-36-pair-heart-shape-box-alloy-earring/p/itmeee5660f5a06b?pid=ERGGNCWWEMEKJPKE";preview.replaceChildren();status.textContent=""},"ghost"));
@@ -82,7 +131,7 @@ function marketplace(root){
   go("product");editingImages=[...orderedImages];$("page-title").textContent="Review Imported Product";product($("page"),draft,{hidden:true},null,info)
  }));renderImages();preview.append(summary);
  }catch(e){status.textContent=e.message}};
- b.append(form);root.append(b,source);
+ b.append(form);root.append(b,source,bulk);
 }
 function product(root,copy=null,copyExtra=null,copyCost=null,importInfo=null){root.replaceChildren();const p=copy||catalog[editing]||{},ex=copyExtra||extras[editing]||{},f=el("form"),b=panel(editing?"Edit product":"Add product"),fields={};const [nameWrap,name]=field("Product name",p.name,"text",true);f.append(nameWrap);if(importInfo){const status=el("p","Imported draft • verify all details, enter your own selling price and stock, then uncheck Hide from store when ready.","notice");f.append(status)}const row=el("div",undefined,"form-grid");for(const [k,label,type,v,req] of [["cat","Category","text",p.cat,false],["subCat","Subcategory","text",p.subCat,false],["sku","SKU","text",importInfo?p.sku:copy?"":p.sku,false],["price","Selling price ₹","number",p.price,true],["mrp","MRP ₹","number",p.mrp,false],["stock","Stock quantity","number",p.stock,false],["cost","Cost price ₹","number",copyCost??costs[editing],false],["video","YouTube URL","url",p.video,false]]){const [w,e]=field(label,v,type,req);if(type==="number"){e.min=0;e.step=k==="stock"?"1":"0.01"}if(k==="cat"){const dl=el("datalist");dl.id="cat-list";Object.values(cats).forEach(v=>dl.append(new Option(v,v)));e.setAttribute("list","cat-list");w.append(dl)}fields[k]=e;row.append(w)}f.append(row,btn("Generate SKU",()=>fields.sku.value="AT-"+Date.now().toString(36).toUpperCase(),"ghost"));const [dw,desc]=field("Description",p.desc,"textarea"),[vw,v]=field("Variants (one per line, same price and shared stock)",Object.values(obj(ex.variants)).join("\n"),"textarea");f.append(dw,vw);const flags={};["hidden","bestSeller","trending","deal"].forEach(k=>{const [w,e]=check(({hidden:"Hide from store",bestSeller:"Best Seller",trending:"Trending",deal:"Deal of the Day"})[k],ex[k]);flags[k]=e;f.append(w)});const [ew,expiry]=field("Deal end date (optional)",ex.dealUntil?new Date(ex.dealUntil).toISOString().slice(0,10):"","date");f.append(ew);const input=el("input");input.type="file";input.accept="image/*";input.multiple=true;const dz=el("div",undefined,"dropzone");dz.append(el("p","Drop images here or choose files"),input);const g=el("div",undefined,"gallery"),count=el("p","","small"),redraw=galleryWidget(g,editingImages,()=>count.textContent=editingImages.length+" images · first image is cover");count.textContent=editingImages.length+" images · drag to reorder";async function addFiles(files){if(busy)return;busy=true;try{for(const file of files){const src=await compress(file);if(editingImages.join("").length+src.length>12*1024*1024)throw Error("Gallery size limit reached.");editingImages.push(src)}redraw();count.textContent=editingImages.length+" images · first image is cover"}catch(e){notify(e.message);redraw()}finally{busy=false;input.value=""}}input.onchange=()=>addFiles(input.files);dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files)};const [urlWrap,urlField]=field("Add original image URLs (one per line)","","textarea");urlField.rows=3;
  const permission=check("I have permission to reuse these original images.");
