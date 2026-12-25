@@ -1,0 +1,43 @@
+ANANDI TRADERS — PRODUCT LINK IMPORT UPDATE
+
+Upload the contents of this folder into the existing GitHub repository root:
+  admin.html
+  admin.js
+  marketplace-import.js (new)
+  assets/heart-earrings.webp (your original uploaded photo; same as existing banner)
+No Firebase rules, Firebase configuration, index.html, shared.js, or store.js changes.
+Commit to main, allow Vercel deployment, then reload /admin.html.
+
+Admin > Import Product Link:
+1. Paste a full Flipkart or Amazon product URL. Short links must be opened first.
+2. Click Import Product.
+3. If the ID matches your authorized catalog, its information populates the preview.
+4. Review & Edit Draft opens the standard product editor with your images and name,
+   description/category/price where supplied. Your own stock starts at zero and
+   the draft is hidden by default; enter the correct price and stock before publishing.
+5. Save Product. Uncheck Hide from store when ready to publish.
+
+Use earrings example demonstrates the exact provided Flipkart ID. It uses your
+original heart-shaped earrings image; price and MRP are intentionally blank.
+This is an example of the link-matching workflow, not a retrieved live listing.
+
+For additional products upload your own CSV or JSON catalog once on the same
+browser, using Download CSV template. Match by marketplace and product ID.
+CSV supported headers:
+platform,id,name,cat,subCat,sku,desc,price,mrp,images
+Use | between image URLs or use a JSON images array. Use only images and text
+you own or have permission to reuse. Use HTTPS URLs or existing assets filenames.
+You may use URL instead of platform/id, ASIN for Amazon, FSN/PID for Flipkart.
+Seller export layouts vary; rename columns to the template where needed.
+The imported data stays in local browser storage scoped to the admin UID. The
+saved product is written through your existing admin-protected Firebase editor.
+Clear saved catalog removes only local import records, not actual products.
+
+Limits: This free feature does not fetch live content from Amazon/Flipkart, copy
+marketplace reviews or automatically update marketplace prices. On unknown links
+it pre-fills ID and any title present in the URL; other details must be supplied.
+True link-only live import requires an authorized data source that permits reuse
+in your own store and a server-side API integration. No keys are required here.
+Existing Firebase rules and permissions must already allow saving products.
+Tested parser with sample URL, Amazon IDs, CSV/JSON, and invalid domains.
+Not tested with your live admin login or Firebase account.
