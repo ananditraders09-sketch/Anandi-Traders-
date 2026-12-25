@@ -609,7 +609,7 @@ onAuthStateChanged(auth,async user=>{
     authorised=true;
     $("login-screen").hidden=true;
     $("admin-app").hidden=false;
-    $("admin-email").textContent=user.email||"Administrator";
+    $("admin-email").textContent = "Administrator";
     showView("dashboard");
 
     watch("catalog",data=>{
