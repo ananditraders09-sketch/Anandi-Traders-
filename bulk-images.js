@@ -1,4 +1,4 @@
-import {parseCSV,orderedGallery} from "./marketplace-import.js?v=5";
+import {parseCSV,orderedGallery} from "./marketplace-import.js?v=6";
 const norm=x=>String(x??"").trim().toUpperCase();
 export function matchProduct(catalog,extras,identifier){
  const key=norm(identifier);
@@ -11,9 +11,16 @@ export function matchProduct(catalog,extras,identifier){
 export function groupImageFiles(files){
  const groups=new Map(),errors=[];
  for(const file of files){
+  const path=String(file.webkitRelativePath||"").split("/").filter(Boolean);
+  const parent=path.length>1?path[path.length-2]:"";
+  const folder=parent.match(/^([A-Z0-9]{8,32})__.+$/i);
+  const numbered=file.name.match(/^(\d+)\.(jpe?g|png|webp|gif)$/i);
   const match=file.name.match(/^(.+?)[_-](\d+)\.(jpe?g|png|webp|gif)$/i);
-  if(!match||Number(match[2])<1){errors.push(file.name+": use SKU_1.webp, SKU_2.webp, etc.");continue}
-  const key=norm(match[1]),order=Number(match[2]);
+  let key,order;
+  if(folder&&numbered){key=norm(folder[1]);order=Number(numbered[1])}
+  else if(match){key=norm(match[1]);order=Number(match[2])}
+  else{if(/\.(jpe?g|png|webp|gif)$/i.test(file.name))errors.push(file.name+": use SKU_1.webp or a numbered photo inside an FSN__Product name folder");continue}
+  if(!Number.isSafeInteger(order)||order<1){errors.push(file.name+": invalid image number");continue}
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push({order,file});
  }

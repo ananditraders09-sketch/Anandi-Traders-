@@ -2,11 +2,12 @@
 ======================== admin.html ========================
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anandi Traders — Admin</title><link rel="stylesheet" href="style.css"><script defer src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script></head><body>
 <section id="login" class="panel login-box"><h1>Anandi Traders</h1><p>Administrator sign in</p><form id="login-form"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><p id="login-msg" class="notice"></p><button class="btn" type="submit">Login</button> <button type="button" id="reset" class="secondary">Reset password</button></form></section>
-<div id="admin" class="admin-shell" hidden><aside class="sidebar"><h2>Anandi Traders</h2><button data-page="dashboard" class="active">Dashboard</button><button data-page="inventory">Inventory</button><button data-page="product">Add Product</button><button data-page="marketplace">Import Product Link</button><button data-page="categories">Categories</button><button data-page="orders">Orders</button><button data-page="reviews">Review Moderation</button><button data-page="banners">Banners</button><button data-page="offers">Offers & Delivery</button><button data-page="settings">Website Settings</button><button data-page="backup">Backup & Activity</button><a href="promotion.html">Promotion Center</a><a href="./" target="_blank" rel="noopener">View Store</a><button id="logout">Logout</button></aside><main class="admin-main"><div class="toolbar"><h1 id="page-title">Dashboard</h1><span class="small">Admin Panel</span></div><div id="page"></div></main></div><div id="toast" class="toast" hidden></div><script type="module" src="admin.js?v=4"></script></body></html>
+<div id="admin" class="admin-shell" hidden><aside class="sidebar"><h2>Anandi Traders</h2><button data-page="dashboard" class="active">Dashboard</button><button data-page="inventory">Inventory</button><button data-page="product">Add Product</button><button data-page="marketplace">Import Product Link</button><button data-page="bulkImages">Bulk Images</button><button data-page="categories">Categories</button><button data-page="orders">Orders</button><button data-page="reviews">Review Moderation</button><button data-page="banners">Banners</button><button data-page="offers">Offers & Delivery</button><button data-page="settings">Website Settings</button><button data-page="backup">Backup & Activity</button><a href="promotion.html">Promotion Center</a><a href="./" target="_blank" rel="noopener">View Store</a><button id="logout">Logout</button></aside><main class="admin-main"><div class="toolbar"><h1 id="page-title">Dashboard</h1><span class="small">Admin Panel</span></div><div id="page"></div></main></div><div id="toast" class="toast" hidden></div><script type="module" src="admin.js?v=6"></script></body></html>
 
 
 ======================== admin.js ========================
-import {parseMarketplaceLink,parseCatalog,exampleRecord,normalizeRecord,parseImageURLs} from "./marketplace-import.js?v=4";
+import {matchProduct,groupImageFiles,parseGalleryCatalog,originalDataURL} from "./bulk-images.js?v=6";
+import {parseMarketplaceLink,parseCatalog,exampleRecord,normalizeRecord,parseImageURLs} from "./marketplace-import.js?v=6";
 import {config,initializeApp,getDatabase,ref,get,set,update,onValue,remove,push,getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,setPersistence,browserSessionPersistence,$,el,btn,obj,entries,money,photos,pic,safeImage,pinRate,discount,statuses,printPage} from "./shared.js";
 const app=initializeApp(config),db=getDatabase(app),auth=getAuth(app);let allowed=false,user=null,stops=[],active="dashboard",catalog={},costs={},extras={},cats={},settings={},storefront={},orders={},oldOrders={},requests={},submissions={},published={},activity={},social={},editing=null,editingImages=[],sortable=null,busy=false,toastTimer,epoch=0;
 const state={};
@@ -26,8 +27,8 @@ $("login-form").onsubmit=async e=>{e.preventDefault();$("login-msg").textContent
 $("reset").onclick=async()=>{try{await sendPasswordResetEmail(auth,$("email").value);notify("If registered, reset instructions will be sent.")}catch{notify("Enter a valid email.")}};
 $("logout").onclick=()=>signOut(auth);
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
-function go(page){if(!allowed)return;active=page;if(page==="product"){editing=null;editingImages=[]}document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("page-title").textContent=({dashboard:"Dashboard",inventory:"Inventory",product:"Add Product",marketplace:"Import Product Link",categories:"Categories",orders:"Orders",reviews:"Review Moderation",banners:"Homepage & Category Banners",offers:"Offers & Delivery",settings:"Website Settings",backup:"Backup & Activity"})[page];render()}
-function render(){if(!allowed)return;const root=$("page");if(sortable){sortable.destroy();sortable=null}root.replaceChildren();({dashboard,inventory,product,marketplace,categories,ordersPage,reviewsPage,banners,offers,settingsPage,backup})[({orders:"ordersPage",reviews:"reviewsPage",settings:"settingsPage"})[active]||active]?.(root)}
+function go(page){if(!allowed)return;active=page;if(page==="product"){editing=null;editingImages=[]}document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("page-title").textContent=({dashboard:"Dashboard",inventory:"Inventory",product:"Add Product",marketplace:"Import Product Link",bulkImages:"Bulk Images",categories:"Categories",orders:"Orders",reviews:"Review Moderation",banners:"Homepage & Category Banners",offers:"Offers & Delivery",settings:"Website Settings",backup:"Backup & Activity"})[page];render()}
+function render(){if(!allowed)return;const root=$("page");if(sortable){sortable.destroy();sortable=null}root.replaceChildren();({dashboard,inventory,product,marketplace,bulkImages,categories,ordersPage,reviewsPage,banners,offers,settingsPage,backup})[({orders:"ordersPage",reviews:"reviewsPage",settings:"settingsPage"})[active]||active]?.(root)}
 function orderList(){return entries(orders).flatMap(([uid,list])=>entries(list).map(([id,o])=>({...o,id,uid})))}
 function paidStatus(o){return ["Delivered","Completed","completed","delivered"].includes(o.status)}
 function sales(){return [...orderList(),...entries(oldOrders).map(([id,o])=>({...o,id}))].filter(o=>paidStatus(o)&&Number.isFinite(Number(o.total)))}
@@ -36,7 +37,70 @@ function dashboard(root){const complete=sales(),rev=complete.reduce((n,o)=>n+Num
 function table(headers){const sc=el("div",undefined,"scroll"),t=el("table",undefined,"table"),head=el("tr");headers.forEach(x=>head.append(el("th",x)));t.append(head);sc.append(t);return [sc,t]}
 function tr(t,values){const row=el("tr");values.forEach(v=>{const td=el("td");if(v instanceof Node)td.append(v);else td.textContent=String(v??"");row.append(td)});t.append(row);return row}
 const csvCell=v=>'"'+String(v??"").replace(/"/g,'""').replace(/^[=+@-]/,"'$&")+'"';
-function inventory(root){const b=panel("Product inventory"),search=el("input");search.placeholder="Search name or SKU";const checked=new Set(),[sc,t]=table(["Select","Image","Product","SKU","Selling","Cost","Stock","Visibility","Actions"]);const list=el("div");function draw(){while(t.rows.length>1)t.deleteRow(1);entries(catalog).filter(([id,p])=>[p.name,p.sku,p.cat].join(" ").toLowerCase().includes(search.value.toLowerCase())).forEach(([id,p])=>{const cb=el("input");cb.type="checkbox";cb.checked=checked.has(id);cb.onchange=()=>cb.checked?checked.add(id):checked.delete(id);const a=el("div",undefined,"actions");a.append(btn("Edit",()=>{go("product");editing=id;editingImages=photos(p);$("page-title").textContent="Edit Product";render()},"secondary"),btn("Duplicate",()=>{go("product");editing=null;editingImages=photos(p);product($("page"),p,extras[id],costs[id])},"ghost"),btn("Barcode",()=>barcode(p,id),"ghost"),btn("Delete",async()=>{if(!confirm("Delete "+p.name+"?"))return;try{await update(ref(db),{["catalog/"+id]:null,["productCosts/"+id]:null,["productExtras/"+id]:null});await log("Delete product",id);notify("Deleted")}catch{notify("Delete failed")}},"danger"));tr(t,[cb,pic(photos(p)[0],p.name),p.name,p.sku||"—",money(p.price),money(costs[id]),p.stock??"Untracked",extras[id]?.hidden?"Hidden":"Visible",a])})}search.oninput=draw;const tools=el("div",undefined,"actions");tools.append(btn("Select all",()=>{entries(catalog).forEach(([id,p])=>{if([p.name,p.sku,p.cat].join(" ").toLowerCase().includes(search.value.toLowerCase()))checked.add(id)});draw()},"ghost"),btn("Bulk price",async()=>{if(!checked.size)return notify("Select products");const v=prompt("New selling price in ₹");if(v===null||v.trim()===""||!Number.isFinite(Number(v))||Number(v)<0)return;const u={};checked.forEach(id=>u["catalog/"+id+"/price"]=Number(v));try{await update(ref(db),u);await log("Bulk price update",String(checked.size));notify("Prices updated")}catch{notify("Update failed")}},"secondary"),btn("Hide selected",()=>bulkVisibility(true),"ghost"),btn("Show selected",()=>bulkVisibility(false),"ghost"),btn("Export CSV",()=>download("products.csv",["name,cat,subCat,sku,desc,price,mrp,stock,cost,video,image",...entries(catalog).map(([id,p])=>[p.name,p.cat,p.subCat,p.sku,p.desc,p.price,p.mrp,p.stock,costs[id],p.video,photos(p)[0]?.startsWith("https:")?photos(p)[0]:""].map(csvCell).join(","))].join("\n"),"text/csv"),"secondary"));async function bulkVisibility(value){if(!checked.size)return notify("Select products");const u={};checked.forEach(id=>u["productExtras/"+id+"/hidden"]=value);try{await update(ref(db),u);notify("Visibility updated");await log("Bulk visibility",String(checked.size))}catch{notify("Update failed")}}b.append(search,tools,sc);root.append(b);draw();const imp=panel("Bulk import from Excel / CSV"),f=el("input");f.type="file";f.accept=".csv,text/csv";imp.append(el("p","Export your Excel sheet as CSV. Required column headers: name, price. Optional: cat, subCat, sku, desc, mrp, stock, cost, video, image (HTTPS URL). Imports create new products.","small"),btn("Download CSV template",()=>download("product-template.csv","name,cat,subCat,sku,desc,price,mrp,stock,cost,video,image\n","text/csv"),"ghost"),f,btn("Import CSV",async()=>{if(!f.files[0])return notify("Choose a CSV file");try{const rows=parseCSV(await f.files[0].text());const headers=rows.shift().map(s=>s.trim());if(!headers.includes("name")||!headers.includes("price"))throw Error("CSV must have name and price headers.");if(rows.length>200)throw Error("Import up to 200 rows at a time.");const u={};for(const [i,row] of rows.entries()){if(!row.some(Boolean))continue;const x=Object.fromEntries(headers.map((h,i)=>[h,row[i]||""]));if(!x.name.trim()||x.price.trim()===""||!Number.isFinite(Number(x.price))||Number(x.price)<0)throw Error("Invalid name or price in row "+(i+2));const id=push(ref(db,"catalog")).key,p={name:x.name.trim(),price:Number(x.price),cat:x.cat||"",subCat:x.subCat||"",sku:x.sku||"",desc:x.desc||"",video:x.video||"",createdAt:Date.now(),updatedAt:Date.now(),images:safeImage(x.image)?[x.image]:[]};for(const k of ["mrp","stock"])if(x[k]!==undefined&&x[k]!==""){if(!Number.isFinite(Number(x[k]))||Number(x[k])<0||(k==="stock"&&!Number.isInteger(Number(x[k]))))throw Error("Invalid "+k+" row "+(i+2));p[k]=Number(x[k])}u["catalog/"+id]=p;if(x.cost!==undefined&&x.cost!==""){if(!Number.isFinite(Number(x.cost))||Number(x.cost)<0)throw Error("Invalid cost row "+(i+2));u["productCosts/"+id]=Number(x.cost)}}if(!Object.keys(u).length)return notify("No product rows.");if(!confirm("Import new products?"))return;await update(ref(db),u);await log("CSV import",String(rows.length));notify("Import complete.")}catch(e){notify(e.message)}}));root.append(imp)}
+function inventoryPhoto(src,name){
+ const b=el("div");b.style.cssText="width:72px;height:72px;flex:0 0 72px;display:grid;place-items:center;background:#f4f3f1;border-radius:8px;overflow:hidden";
+ const missing=()=>{b.replaceChildren(el("span","No image","small"))};
+ if(!safeImage(src)){missing();return b}
+ const img=pic(src,name);img.style.cssText="width:100%;height:100%;object-fit:contain";img.onerror=missing;b.append(img);return b;
+}
+function bulkImages(root){
+ const b=panel("Bulk image update"),message=el("p","","notice"),summary=el("p","","small"),preview=el("div");
+ const permission=check("I own these photos or have permission to use them.");
+ const replace=check("Replace existing image galleries (otherwise fill missing galleries only).");
+ const files=el("input");files.type="file";files.multiple=true;files.accept=".webp,.jpg,.jpeg,.png,.gif";
+ const folderFiles=el("input");folderFiles.type="file";folderFiles.multiple=true;folderFiles.setAttribute("webkitdirectory","");folderFiles.setAttribute("directory","");const sheet=el("input");sheet.type="file";sheet.accept=".csv,.json";
+ let groups=new Map(),errors=[],loading=false;
+ const alive=()=>allowed&&active==="bulkImages"&&root.isConnected;
+ function draw(){
+  preview.replaceChildren();let matched=0,unknown=0,duplicate=0,total=0;
+  const seen=new Set(),[sc,t]=table(["SKU / FSN","Product","Images","Status"]);
+  for(const [key,images] of groups){
+   const ids=matchProduct(catalog,extras,key);let label=ids.length===1?(catalog[ids[0]]?.name||""):"—";
+   let state=ids.length===0?"Not found":ids.length>1?"Ambiguous":seen.has(ids[0])?"Duplicate target":"Matched";
+   if(state==="Matched"){matched++;seen.add(ids[0]);total+=images.length}
+   else if(state==="Not found")unknown++;else duplicate++;
+   tr(t,[key,label,images.length,state]);
+  }
+  summary.textContent=matched+" matched products • "+total+" supplied images • "+unknown+" not found • "+duplicate+" ambiguous/duplicates • "+errors.length+" invalid rows/files";
+  preview.append(sc);if(errors.length)preview.append(el("p",errors.slice(0,8).join(" | "),"small"));
+ }
+ function startLoad(){if(!allowed||busy||loading||!permission[1].checked){message.textContent="Confirm image permission before selecting files.";return false}loading=true;message.textContent="Reading images…";return true}
+ async function loadPhotoFiles(control){if(!startLoad()){control.value="";return}try{
+  const result=groupImageFiles([...control.files]);const next=new Map();errors=result.errors;
+  for(const [key,items] of result.groups){try{
+    const urls=[];let bytes=0;
+    for(const {file} of items){if(!alive())return;const data=await originalDataURL(file);bytes+=data.length;if(bytes>12*1024*1024)throw Error("Gallery size limit reached");urls.push(data)}
+    next.set(key,urls);
+  }catch(e){errors.push(key+": "+e.message)}}
+  if(!alive())return;groups=next;message.textContent="Original file bytes retained. Preview matches before saving.";draw();
+ }finally{loading=false;control.value=""}}
+ files.onchange=()=>loadPhotoFiles(files);folderFiles.onchange=()=>loadPhotoFiles(folderFiles);
+ sheet.onchange=async()=>{const file=sheet.files[0];if(!file||!startLoad()){sheet.value="";return}try{
+  if(file.size>5*1024*1024)throw Error("Use a file under 5 MB.");
+  const r=parseGalleryCatalog(await file.text(),file.name);if(!alive())return;groups=r.groups;errors=r.errors;message.textContent="Image URL order retained. Preview matches before saving.";draw();
+ }catch(e){message.textContent=e.message}finally{loading=false;sheet.value=""}};
+ const apply=btn("Apply Bulk Images",async()=>{
+  if(!allowed||busy||loading||!groups.size||!permission[1].checked)return notify("Load authorized images first.");
+  const canReplace=replace[1].checked;
+  if(!confirm(canReplace?"Replace matched product galleries? Existing images for those products will be replaced.":"Fill empty galleries for matched products? Existing galleries will be kept."))return;
+  busy=true;apply.disabled=true;const actor=auth.currentUser?.uid;let done=0,skipped=0,failed=0;
+  try{
+   const [c,e]=await Promise.all([get(ref(db,"catalog")),get(ref(db,"productExtras"))]);
+   const current=obj(c.val()),extra=obj(e.val()),seen=new Set();
+   for(const [key,images] of groups){
+    if(!allowed||auth.currentUser?.uid!==actor)break;
+    const ids=matchProduct(current,extra,key);
+    if(ids.length!==1||seen.has(ids[0])||(!canReplace&&photos(current[ids[0]]).length)){skipped++;continue}
+    const id=ids[0];seen.add(id);
+    try{await update(ref(db),{["catalog/"+id+"/images"]:images,["catalog/"+id+"/image"]:null,["catalog/"+id+"/updatedAt"]:Date.now()});done++}catch(e){failed++;if(failed>=3)break}
+    message.textContent=done+" updated • "+skipped+" skipped • "+failed+" failed";
+   }
+   await log("Bulk image update",String(done));message.textContent=done+" updated • "+skipped+" skipped • "+failed+" failed. Product visibility, prices and stock unchanged.";
+  }catch(e){message.textContent=e.message||"Firebase read failed."}finally{busy=false;apply.disabled=false}
+ });
+ b.append(el("p","Match your authorized photo files or image URL catalog to existing products by exact SKU or marketplace FSN. Images are saved in order; products remain hidden if currently hidden.","small"),permission[0],el("h3","Option A · original image files"),el("p","Name files SKU_1.webp, SKU_2.webp, etc. Original bytes retained up to 449 KB per file; larger files require an authorized HTTPS image URL.","small"),files,el("h3","Choose the entire Product-Image-Folders directory"),el("p","Folders use FSN__Product name and photos use 01.webp, 02.webp, 03.webp. Empty folders have no images to import.","small"),folderFiles,el("h3","Option B · CSV or JSON image URLs"),el("p","Columns: sku, image1, image2, image3 (or FSN and an ordered images array).","small"),sheet,btn("Download image CSV template",()=>download("bulk-images-template.csv","sku,image1,image2,image3\nAJUJSC001,,,\n","text/csv"),"secondary"),replace[0],summary,preview,message,apply);root.append(b);draw();
+}
+function inventory(root){const b=panel("Product inventory"),search=el("input");search.placeholder="Search name or SKU";const checked=new Set(),[sc,t]=table(["Select","Image","Product","SKU","Selling","Cost","Stock","Visibility","Actions"]);const list=el("div");function draw(){while(t.rows.length>1)t.deleteRow(1);entries(catalog).filter(([id,p])=>[p.name,p.sku,p.cat].join(" ").toLowerCase().includes(search.value.toLowerCase())).forEach(([id,p])=>{const cb=el("input");cb.type="checkbox";cb.checked=checked.has(id);cb.onchange=()=>cb.checked?checked.add(id):checked.delete(id);const a=el("div",undefined,"actions");a.append(btn("Edit",()=>{go("product");editing=id;editingImages=photos(p);$("page-title").textContent="Edit Product";render()},"secondary"),btn("Duplicate",()=>{go("product");editing=null;editingImages=photos(p);product($("page"),p,extras[id],costs[id])},"ghost"),btn("Barcode",()=>barcode(p,id),"ghost"),btn("Delete",async()=>{if(!confirm("Delete "+p.name+"?"))return;try{await update(ref(db),{["catalog/"+id]:null,["productCosts/"+id]:null,["productExtras/"+id]:null});await log("Delete product",id);notify("Deleted")}catch{notify("Delete failed")}},"danger"));tr(t,[cb,inventoryPhoto(photos(p)[0],p.name),p.name,p.sku||"—",money(p.price),money(costs[id]),p.stock??"Untracked",extras[id]?.hidden?"Hidden":"Visible",a])})}search.oninput=draw;const tools=el("div",undefined,"actions");tools.append(btn("Select all",()=>{entries(catalog).forEach(([id,p])=>{if([p.name,p.sku,p.cat].join(" ").toLowerCase().includes(search.value.toLowerCase()))checked.add(id)});draw()},"ghost"),btn("Bulk price",async()=>{if(!checked.size)return notify("Select products");const v=prompt("New selling price in ₹");if(v===null||v.trim()===""||!Number.isFinite(Number(v))||Number(v)<0)return;const u={};checked.forEach(id=>u["catalog/"+id+"/price"]=Number(v));try{await update(ref(db),u);await log("Bulk price update",String(checked.size));notify("Prices updated")}catch{notify("Update failed")}},"secondary"),btn("Hide selected",()=>bulkVisibility(true),"ghost"),btn("Show selected",()=>bulkVisibility(false),"ghost"),btn("Export CSV",()=>download("products.csv",["name,cat,subCat,sku,desc,price,mrp,stock,cost,video,image",...entries(catalog).map(([id,p])=>[p.name,p.cat,p.subCat,p.sku,p.desc,p.price,p.mrp,p.stock,costs[id],p.video,photos(p)[0]?.startsWith("https:")?photos(p)[0]:""].map(csvCell).join(","))].join("\n"),"text/csv"),"secondary"));async function bulkVisibility(value){if(!checked.size)return notify("Select products");const u={};checked.forEach(id=>u["productExtras/"+id+"/hidden"]=value);try{await update(ref(db),u);notify("Visibility updated");await log("Bulk visibility",String(checked.size))}catch{notify("Update failed")}}b.append(search,tools,sc);root.append(b);draw();const imp=panel("Bulk import from Excel / CSV"),f=el("input");f.type="file";f.accept=".csv,text/csv";imp.append(el("p","Export your Excel sheet as CSV. Required column headers: name, price. Optional: cat, subCat, sku, desc, mrp, stock, cost, video, image (HTTPS URL). Imports create new products.","small"),btn("Download CSV template",()=>download("product-template.csv","name,cat,subCat,sku,desc,price,mrp,stock,cost,video,image\n","text/csv"),"ghost"),f,btn("Import CSV",async()=>{if(!f.files[0])return notify("Choose a CSV file");try{const rows=parseCSV(await f.files[0].text());const headers=rows.shift().map(s=>s.trim());if(!headers.includes("name")||!headers.includes("price"))throw Error("CSV must have name and price headers.");if(rows.length>200)throw Error("Import up to 200 rows at a time.");const u={};for(const [i,row] of rows.entries()){if(!row.some(Boolean))continue;const x=Object.fromEntries(headers.map((h,i)=>[h,row[i]||""]));if(!x.name.trim()||x.price.trim()===""||!Number.isFinite(Number(x.price))||Number(x.price)<0)throw Error("Invalid name or price in row "+(i+2));const id=push(ref(db,"catalog")).key,p={name:x.name.trim(),price:Number(x.price),cat:x.cat||"",subCat:x.subCat||"",sku:x.sku||"",desc:x.desc||"",video:x.video||"",createdAt:Date.now(),updatedAt:Date.now(),images:safeImage(x.image)?[x.image]:[]};for(const k of ["mrp","stock"])if(x[k]!==undefined&&x[k]!==""){if(!Number.isFinite(Number(x[k]))||Number(x[k])<0||(k==="stock"&&!Number.isInteger(Number(x[k]))))throw Error("Invalid "+k+" row "+(i+2));p[k]=Number(x[k])}u["catalog/"+id]=p;if(x.cost!==undefined&&x.cost!==""){if(!Number.isFinite(Number(x.cost))||Number(x.cost)<0)throw Error("Invalid cost row "+(i+2));u["productCosts/"+id]=Number(x.cost)}}if(!Object.keys(u).length)return notify("No product rows.");if(!confirm("Import new products?"))return;await update(ref(db),u);await log("CSV import",String(rows.length));notify("Import complete.")}catch(e){notify(e.message)}}));root.append(imp)}
 function parseCSV(text){const rows=[];let row=[],v="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++}else quoted=!quoted}else if(!quoted&&c===","){row.push(v);v=""}else if(!quoted&&(c==="\n"||c==="\r")){if(c==="\r"&&text[i+1]==="\n")i++;row.push(v);rows.push(row);row=[];v=""}else v+=c}if(quoted)throw Error("Unclosed quoted CSV field");if(v||row.length){row.push(v);rows.push(row)}return rows}
 function barcode(p,id){const code=p.sku||id,w=window.open("","_blank","width=500,height=400");if(!w)return notify("Allow pop-ups");w.document.title="Product barcode";const h=w.document.createElement("h2");h.textContent=p.name;const svg=w.document.createElementNS("http://www.w3.org/2000/svg","svg");w.document.body.append(h,svg);if(window.JsBarcode)try{window.JsBarcode(svg,code,{format:"CODE128",height:70,displayValue:true})}catch{svg.remove();w.document.body.append(w.document.createTextNode(code))}else w.document.body.append(w.document.createTextNode("SKU: "+code+" (barcode library unavailable)"));const b=w.document.createElement("button");b.textContent="Print";b.onclick=()=>w.print();w.document.body.append(b)}
 async function compress(file){if(!file.type.startsWith("image/")||file.size>12*1024*1024)throw Error("Choose an image smaller than 12 MiB.");const url=URL.createObjectURL(file);try{const i=new Image();i.src=url;await i.decode();const scale=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*scale);c.height=Math.round(i.height*scale);const ctx=c.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(i,0,0,c.width,c.height);let result=c.toDataURL("image/jpeg",.83);if(result.length>400000)result=c.toDataURL("image/jpeg",.62);if(result.length>600000)throw Error("Image is too large after compression.");return result}finally{URL.revokeObjectURL(url)}}
@@ -238,5 +302,76 @@ export function parseCatalog(contents,filename){
  const records=[],errors=[];
  rows.forEach((r,i)=>{try{records.push(normalizeRecord(r))}catch(e){errors.push("Row "+(i+1)+": "+e.message)}});
  return {records,errors};
+}
+
+
+======================== bulk-images.js ========================
+import {parseCSV,orderedGallery} from "./marketplace-import.js?v=6";
+const norm=x=>String(x??"").trim().toUpperCase();
+export function matchProduct(catalog,extras,identifier){
+ const key=norm(identifier);
+ if(!key)return [];
+ return Object.entries(catalog||{}).filter(([id,p])=>{
+  const market=String(extras?.[id]?.marketplaceKey||"").split(":").pop();
+  return norm(p?.sku)===key||norm(market)===key;
+ }).map(([id])=>id);
+}
+export function groupImageFiles(files){
+ const groups=new Map(),errors=[];
+ for(const file of files){
+  const path=String(file.webkitRelativePath||"").split("/").filter(Boolean);
+  const parent=path.length>1?path[path.length-2]:"";
+  const folder=parent.match(/^([A-Z0-9]{8,32})__.+$/i);
+  const numbered=file.name.match(/^(\d+)\.(jpe?g|png|webp|gif)$/i);
+  const match=file.name.match(/^(.+?)[_-](\d+)\.(jpe?g|png|webp|gif)$/i);
+  let key,order;
+  if(folder&&numbered){key=norm(folder[1]);order=Number(numbered[1])}
+  else if(match){key=norm(match[1]);order=Number(match[2])}
+  else{if(/\.(jpe?g|png|webp|gif)$/i.test(file.name))errors.push(file.name+": use SKU_1.webp or a numbered photo inside an FSN__Product name folder");continue}
+  if(!Number.isSafeInteger(order)||order<1){errors.push(file.name+": invalid image number");continue}
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({order,file});
+ }
+ for(const [key,items] of groups){
+  items.sort((a,b)=>a.order-b.order);
+  if(items.some((x,i)=>x.order!==i+1)){errors.push(key+": image numbers must be consecutive from 1");groups.delete(key)}
+ }
+ return {groups,errors};
+}
+export function parseGalleryCatalog(text,filename){
+ const data=filename.toLowerCase().endsWith(".csv")?parseCSV(text):JSON.parse(text.replace(/^\uFEFF/,""));
+ const list=Array.isArray(data)?data:data?.products;
+ if(!Array.isArray(list))throw Error("Expected an array of products or a CSV file.");
+ const groups=new Map(),errors=[];
+ for(const [i,row] of list.entries()){
+  try{
+   if(!row||typeof row!=="object")throw Error("Invalid row");
+   const r=Object.fromEntries(Object.entries(row).map(([k,v])=>[k.toLowerCase().replace(/[ _-]+/g,""),v]));
+   const key=norm(r.sku||r.sellerskuid||r.fsn||r.pid||r.asin||r.id||r.flipkartserialnumber);
+   if(!key)throw Error("SKU or FSN missing");
+   const images=orderedGallery(r);
+   if(!images.length)throw Error("No image URLs");
+   if(groups.has(key))throw Error("Duplicate image record: "+key);
+   if(images.join("").length>12*1024*1024)throw Error("Gallery too large");
+   groups.set(key,images);
+  }catch(e){errors.push("Row "+(i+1)+": "+e.message)}
+ }
+ return {groups,errors};
+}
+export async function originalDataURL(file){
+ if(file.size>449000)throw Error(file.name+": original is too large for current Firebase rule; use a permitted HTTPS image URL instead.");
+ const b=new Uint8Array(await file.arrayBuffer());
+ const at=(...seq)=>seq.every((n,i)=>b[i]===n);
+ let mime;
+ if(at(255,216,255))mime="image/jpeg";
+ else if(at(137,80,78,71,13,10,26,10))mime="image/png";
+ else if(at(71,73,70,56))mime="image/gif";
+ else if(at(82,73,70,70)&&b[8]===87&&b[9]===69&&b[10]===66&&b[11]===80)mime="image/webp";
+ else throw Error(file.name+": unsupported image format.");
+ let binary="";
+ for(let i=0;i<b.length;i+=8192)binary+=String.fromCharCode(...b.subarray(i,i+8192));
+ const url="data:"+mime+";base64,"+btoa(binary);
+ if(url.length>600000)throw Error("Image exceeds current database rule.");
+ return url;
 }
 
