@@ -1,6 +1,6 @@
 // Import your own, authorized marketplace product data. No scraping or account credentials.
 const text=(v,max=500)=>String(v??"").trim().slice(0,max);
-const hosts={flipkart:new Set(["flipkart.com","www.flipkart.com","m.flipkart.com"]),amazon:new Set(["amazon.in","www.amazon.in","m.amazon.in","amazon.com","www.amazon.com","m.amazon.com"])};
+const hosts={flipkart:new Set(["flipkart.com","www.flipkart.com","m.flipkart.com","dl.flipkart.com"]),amazon:new Set(["amazon.in","www.amazon.in","m.amazon.in","amazon.com","www.amazon.com","m.amazon.com"])};
 export function parseMarketplaceLink(value){
   let u;try{u=new URL(String(value).trim())}catch{throw Error("Paste a complete Amazon or Flipkart product URL.")}
   if(u.protocol!=="https:"||u.username||u.password||u.port)throw Error("Use an HTTPS marketplace product URL.");
@@ -16,7 +16,7 @@ export function parseMarketplaceLink(value){
     id=(parts[i+1]||"").toUpperCase();
     if(i<0||!/^[A-Z0-9]{10}$/.test(id))throw Error("Use a full Amazon product URL containing /dp/ASIN or /gp/product/ASIN.");
     slug=i>0&&parts[0]!=="gp"?parts[i-1]:"";url="https://www."+host.replace(/^(www\.|m\.)/,"")+"/dp/"+id;
-  }else throw Error("Only full Amazon.in, Amazon.com and Flipkart links are supported. Open short links first.");
+  }else throw Error("Paste a full Amazon.in, Amazon.com or Flipkart product link (including dl.flipkart.com). If it is a short link, open it first and copy the product page URL.");
   let title="";try{title=decodeURIComponent(slug).replace(/[-_]+/g," ").replace(/\s+/g," ").trim().slice(0,500)}catch{}
   if(title)title=title[0].toUpperCase()+title.slice(1);
   return {platform,id,key:platform+":"+id,url,title};
@@ -37,6 +37,26 @@ export function parseCSV(s){
 }
 function numeric(value,max,integer=false){if(value===null||value===undefined||String(value).trim()==="")return undefined;const n=Number(String(value).replace(/[,₹]/g,""));return Number.isFinite(n)&&n>=0&&n<=max&&(!integer||Number.isInteger(n))?n:undefined}
 function imageAllowed(s){if(/^assets\/[a-z0-9._-]+$/i.test(s))return true;try{const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password&&!u.port}catch{return false}}
+// Preserve the URL and sequence as supplied by an authorized catalog; no resizing.
+export function parseImageURLs(value){
+ const list=Array.isArray(value)?value:String(value??"").split(/\s*\|\s*|\r?\n/);
+ return list.map(v=>{
+   if(typeof v!=="string")throw Error("Image entries must be URLs or local assets filenames.");
+   const url=v.trim();if(!url)return "";
+   if(url.length>600000||!imageAllowed(url))throw Error("Invalid image URL. Use HTTPS or a local assets filename.");
+   return url;
+ }).filter(Boolean);
+}
+export function orderedGallery(r){
+ const explicit=r.images??r.imageurls??r.gallery;
+ if(explicit!==undefined&&parseImageURLs(explicit).length)return [...new Set(parseImageURLs(explicit))];
+ const leading=r.mainimageurl||r.mainimage||r.primaryimageurl||r.primaryimage||r.imageurl||r.image||"";
+ const columns=Object.entries(r).map(([k,v],index)=>{
+   const m=k.match(/^(?:otherimage(?:url)?|additionalimage(?:url)?|image(?:url)?|alternativeimage(?:url)?|altimage(?:url)?)(\d+)$/)||k.match(/^(?:otherimage|additionalimage|image|alternativeimage|altimage)(\d+)url$/);
+   return m?{n:Number(m[1]),index,v}:null;
+ }).filter(Boolean).sort((a,b)=>a.n-b.n||a.index-b.index);
+ return [...new Set([...parseImageURLs(leading),...columns.flatMap(x=>parseImageURLs(x.v)),...parseImageURLs(r.otherimageurls??r.additionalimages??"")])];
+}
 export function normalizeRecord(row){
  if(!row||typeof row!=="object"||Array.isArray(row))throw Error("Invalid catalog row.");
  const r=Object.fromEntries(Object.entries(row).map(([k,v])=>[k.toLowerCase().replace(/[ _-]+/g,""),v]));
@@ -47,8 +67,7 @@ export function normalizeRecord(row){
  if(!((platform==="amazon"&&/^[A-Z0-9]{10}$/.test(id))||(platform==="flipkart"&&/^[A-Z0-9]{8,32}$/.test(id))))throw Error("Catalog row needs a valid marketplace and product ID.");
  const name=text(r.name||r.title||r.productname||r.producttitle);
  if(!name)throw Error("Catalog row needs a product name.");
- const img=r.images||r.imageurls||r.image||r.imageurl||r.mainimageurl||"";
- const images=[...new Set((Array.isArray(img)?img:String(img).split(/\s*\|\s*|\n/)).map(v=>text(v,3000)).filter(imageAllowed))].slice(0,100);
+ const images=orderedGallery(r);
  const out={platform,id,name,cat:text(r.cat||r.category),subCat:text(r.subcat||r.subcategory),sku:text(r.sku,150),desc:text(r.desc||r.description,12000),images};
  for(const [k,value,max,integer] of [["price",r.price??r.sellingprice,100000000,false],["mrp",r.mrp??r.listprice,100000000,false]]){const n=numeric(value,max,integer);if(n!==undefined)out[k]=n}
  return out;

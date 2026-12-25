@@ -41,3 +41,20 @@ in your own store and a server-side API integration. No keys are required here.
 Existing Firebase rules and permissions must already allow saving products.
 Tested parser with sample URL, Amazon IDs, CSV/JSON, and invalid domains.
 Not tested with your live admin login or Firebase account.
+
+ORDERED GALLERY UPDATE
+The importer reads an explicit ordered images array or pipe/newline-separated
+images column first. Alternatively it reads the main image followed by numbered
+other/additional image columns in numerical order. Identical URLs are removed
+without changing the first occurrence order. No image URL resizing or rewriting.
+There is no fixed image-count cap, but the existing 12 MiB gallery data limit
+and Firebase rules apply. The preview indicates broken/unavailable linked images.
+You can paste your own authorized original image URLs in the preview or in the
+main product editor, one per line, then apply/add in order. Drag-and-drop remains.
+Remote URLs are references, not downloaded files: the host must permit embedding,
+and they can stop working later. Use your own stable image hosting for reliability.
+Existing local file upload still compresses images as before.
+No live marketplace gallery access is implemented. An authorized catalog with
+all its image URLs, in their actual order, is needed to import the entire gallery.
+
+LINK FIX: dl.flipkart.com/dl/.../p/...?...pid=... now accepted and normalized to www.flipkart.com. Full link including pid is required. No marketplace live download.
