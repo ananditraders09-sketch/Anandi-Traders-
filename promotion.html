@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,7 +67,7 @@ h2 {
 
 .grid {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 22px;
 }
 
@@ -147,7 +146,7 @@ button:disabled {
 
 .buttons {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
     margin-top: 18px;
 }
@@ -161,29 +160,31 @@ button:disabled {
 }
 
 canvas {
-    display: block;
     max-width: 100%;
     max-height: 680px;
+    object-fit: contain;
     width: auto;
     height: auto;
-    object-fit: contain;
     border-radius: 10px;
+}
+
+.format-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.format-controls select { margin-bottom: 12px; }
+.preview canvas { max-width: 100%; height: auto; }
+#format-details { margin: 12px 0 0; font-weight: bold; }
+@media(max-width: 480px) {
+    .format-controls { grid-template-columns: 1fr; gap: 0; }
 }
 
 .small {
     color: #78716c;
     font-size: 13px;
     line-height: 1.6;
-}
-
-.format-details {
-    text-align: center;
-    font-weight: bold;
-    background: #ffedd5;
-    color: #9a3412;
-    border-radius: 8px;
-    padding: 12px;
-    margin-top: 15px;
 }
 
 dialog {
@@ -268,7 +269,7 @@ dialog::backdrop {
 }
 
 @media(max-width: 700px) {
-    .grid, .buttons {
+    .grid {
         grid-template-columns: 1fr;
     }
 
@@ -280,11 +281,12 @@ dialog::backdrop {
         padding: 16px;
     }
 
-    header h1 {
-        font-size: 20px;
+    .buttons {
+        grid-template-columns: 1fr;
     }
 }
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 </head>
 
 <body>
@@ -298,32 +300,43 @@ dialog::backdrop {
 
 <main id="app" hidden>
 
+    <!-- SOCIAL MEDIA SETTINGS -->
+
     <div class="card">
         <h2>Social Media Settings</h2>
 
         <form id="social-form">
-            <div class="grid">
-                <div>
-                    <label for="instagram-id">Instagram Username</label>
-                    <input id="instagram-id" placeholder="@ananditraders">
 
-                    <label for="facebook-id">Facebook Page Username or ID</label>
-                    <input id="facebook-id" placeholder="Facebook username or page ID">
+            <div class="grid">
+
+                <div>
+                    <label>Instagram Username</label>
+                    <input id="instagram-id"
+                           placeholder="@ananditraders">
+
+                    <label>Facebook Page Username or ID</label>
+                    <input id="facebook-id"
+                           placeholder="ananditraders">
                 </div>
 
                 <div>
-                    <label for="whatsapp-id">WhatsApp Business Number</label>
-                    <input id="whatsapp-id" type="tel" placeholder="91XXXXXXXXXX">
+                    <label>WhatsApp Business Number</label>
+                    <input id="whatsapp-id"
+                           type="tel"
+                           placeholder="91XXXXXXXXXX">
 
-                    <label for="tagline">Promotion Tagline</label>
-                    <input id="tagline" maxlength="100"
+                    <label>Promotion Tagline</label>
+                    <input id="tagline"
+                           maxlength="100"
                            placeholder="Contact us for exciting offers">
                 </div>
+
             </div>
 
             <button type="submit" class="orange" id="save-social">
                 Save Social Media Settings
             </button>
+
         </form>
 
         <div class="buttons">
@@ -335,65 +348,84 @@ dialog::backdrop {
                 Open Facebook Page
             </button>
         </div>
+
     </div>
+
+    <!-- PRODUCT PROMOTION -->
 
     <div class="grid">
 
         <div class="card">
+
             <h2>Promote Your Product</h2>
 
-            <label for="product-select">Select Product</label>
+            <label>Select Product</label>
 
             <select id="product-select">
                 <option value="">Select a product</option>
             </select>
 
-            <label for="caption">Promotional Caption</label>
+            <label>Extra Products for Collage (optional, Ctrl-click to select)</label>
+<select id="collage-products" multiple size="4" style="height:auto"></select>
+<label>Poster Template</label>
+<select id="festival"><option value="">Classic</option><option>Festive Offers</option><option>Diwali Specials</option><option>New Year Collection</option><option>Weekend Specials</option><option>New Arrivals</option></select>
+<label>Poster Background Colour</label><input id="poster-background" type="color" value="#fdba74">
+<label><input id="poster-qr" type="checkbox" checked> Include product / store QR code</label>
+<label>Promotional Caption</label>
 
-            <textarea id="caption" rows="8"
+            <textarea id="caption"
+                      rows="8"
                       placeholder="Caption will appear here"></textarea>
 
-            <label for="product-link">Product Link</label>
+            <label>Product Link</label>
+
             <input id="product-link" readonly>
 
             <button class="orange" id="generate">
-                Generate Promotional Posters
+                Generate Promotional Poster
             </button>
 
-            <button class="all-platforms" id="share-all" disabled>
+            <!-- PROMOTE ON ALL PLATFORMS -->
+
+            <button class="all-platforms"
+                    id="share-all"
+                    disabled>
                 Promote on All Platforms
             </button>
 
             <div class="buttons">
 
-                <button class="instagram" id="instagram-post" disabled>
+                <button class="instagram" id="instagram-post-share" disabled>
                     Instagram Post
                 </button>
 
-                <button class="instagram" id="instagram-story" disabled>
+                <button class="instagram"
+                        id="instagram-share"
+                        disabled>
                     Instagram Story
                 </button>
 
-                <button class="facebook" id="facebook-post" disabled>
-                    Facebook Post
-                </button>
-
-                <button class="facebook" id="facebook-story" disabled>
-                    Facebook Story
-                </button>
-
-                <button class="whatsapp" id="whatsapp-status" disabled>
+                <button class="whatsapp"
+                        id="whatsapp-share"
+                        disabled>
                     WhatsApp Status
                 </button>
 
-                <button class="facebook" id="facebook-link" disabled>
-                    Share Product Link
+                <button class="facebook"
+                        id="facebook-share"
+                        disabled>
+                    Facebook Post
                 </button>
 
+                <button class="facebook" id="facebook-story-share" disabled>
+                    Facebook Story
+                </button>
+                <button class="light" id="facebook-link-share" disabled>
+                    Share Product Link to Facebook
+                </button>
                 <button class="dark" id="download-post" disabled>
                     Download Post
                 </button>
-
                 <button class="dark" id="download-story" disabled>
                     Download Story / Status
                 </button>
@@ -409,64 +441,61 @@ dialog::backdrop {
             </div>
 
             <p class="small">
-                Select the sharing application on your device
-                and confirm publishing. If file sharing is
-                unavailable, the poster will be downloaded.
+                Share your product using the available applications
+                on your device. Confirm publishing in each app.
             </p>
+
         </div>
+
+        <!-- POSTER PREVIEW -->
 
         <div class="card">
+
             <h2>Live Poster Preview</h2>
 
-            <label for="post-format">Post Aspect Ratio</label>
-
-            <select id="post-format">
-                <option value="portrait">
-                    4:5 — Portrait Post (1080 × 1350)
-                </option>
-
-                <option value="square">
-                    1:1 — Square Post (1080 × 1080)
-                </option>
-
-                <option value="landscape">
-                    16:9 — Landscape Post (1920 × 1080)
-                </option>
-            </select>
-
-            <label for="preview-format">Preview Type</label>
-
-            <select id="preview-format">
-                <option value="post">Instagram / Facebook Post</option>
-                <option value="story">Story / WhatsApp Status</option>
-            </select>
-
-            <div class="preview">
-                <canvas id="poster" width="1080" height="1350"></canvas>
+            <div class="format-controls">
+                <div>
+                    <label for="post-format">Post aspect ratio</label>
+                    <select id="post-format">
+                        <option value="portrait">4:5 — Portrait post</option>
+                        <option value="square">1:1 — Square post</option>
+                        <option value="landscape">16:9 — Landscape post</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="preview-format">Preview</label>
+                    <select id="preview-format">
+                        <option value="post">Instagram / Facebook Post</option>
+                        <option value="story">Story / WhatsApp Status</option>
+                    </select>
+                </div>
             </div>
-
-            <div class="format-details" id="format-details"></div>
-
-            <p class="small">
-                Posts use the selected aspect ratio.
-                Stories and WhatsApp Status always use 9:16.
-                Product images are fitted without cropping.
-            </p>
+            <div class="preview">
+                <canvas id="poster" width="1080" height="1350"
+                        aria-label="Product promotion poster preview"></canvas>
+            </div>
+            <p class="small" id="format-details" aria-live="polite"></p>
+            <p class="small">Posts use the selected post ratio. Stories and Status always use 9:16. Product photos fit inside the poster without being cropped.</p>
 
         </div>
+
     </div>
+
 </main>
+
+<!-- ALL PLATFORMS DIALOG -->
 
 <dialog id="all-dialog">
 
     <div class="dialog-header">
         <h2>Promote Everywhere</h2>
+
         <button class="light" id="close-dialog">×</button>
     </div>
 
     <p class="small">
-        Share each poster with the correct aspect ratio.
-        Mark each placement complete after publishing.
+        Share the correct poster for each placement. Mark each one complete after publishing.
+        Your device may show a share menu or download the image instead.
     </p>
 
     <strong id="progress-label">0 of 5 placements completed</strong>
@@ -476,38 +505,58 @@ dialog::backdrop {
     </div>
 
     <div class="platform-row">
+
         <button class="instagram" id="all-instagram-post">
-            Instagram Post
+            Share to Instagram Post
         </button>
         <label class="check-row">
             <input type="checkbox" class="completed">
             Instagram Post published
         </label>
-    </div>
 
+    </div>
     <div class="platform-row">
-        <button class="instagram" id="all-instagram-story">
-            Instagram Story
+
+        <button class="instagram" id="all-instagram">
+            Share to Instagram Story
         </button>
+
         <label class="check-row">
             <input type="checkbox" class="completed">
             Instagram Story published
         </label>
+
     </div>
 
     <div class="platform-row">
-        <button class="facebook" id="all-facebook-post">
-            Facebook Post
+
+        <button class="whatsapp" id="all-whatsapp">
+            Share to WhatsApp Status
         </button>
+
+        <label class="check-row">
+            <input type="checkbox" class="completed">
+            Published on WhatsApp
+        </label>
+
+    </div>
+
+    <div class="platform-row">
+
+        <button class="facebook" id="all-facebook">
+            Share to Facebook Post
+        </button>
+
         <label class="check-row">
             <input type="checkbox" class="completed">
             Facebook Post published
         </label>
+
     </div>
 
     <div class="platform-row">
         <button class="facebook" id="all-facebook-story">
-            Facebook Story
+            Share to Facebook Story
         </button>
         <label class="check-row">
             <input type="checkbox" class="completed">
@@ -515,21 +564,10 @@ dialog::backdrop {
         </label>
     </div>
 
-    <div class="platform-row">
-        <button class="whatsapp" id="all-whatsapp">
-            WhatsApp Status
-        </button>
-        <label class="check-row">
-            <input type="checkbox" class="completed">
-            WhatsApp Status published
-        </label>
-    </div>
-
     <div class="buttons">
         <button class="dark" id="all-download-post">
             Download Post
         </button>
-
         <button class="dark" id="all-download-story">
             Download Story
         </button>
@@ -539,7 +577,9 @@ dialog::backdrop {
         </button>
     </div>
 
-    <p id="all-success" style="color:#15803d;font-weight:bold" hidden>
+    <p id="all-success"
+       style="color:#15803d;font-weight:bold"
+       hidden>
         All five placements marked complete!
     </p>
 
@@ -548,6 +588,8 @@ dialog::backdrop {
 <div id="notice" role="status" hidden></div>
 
 <script type="module">
+
+// FIREBASE IMPORTS
 
 import {
     initializeApp
@@ -565,6 +607,8 @@ import {
     getAuth,
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
     apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
@@ -585,56 +629,29 @@ const $ = id => document.getElementById(id);
 let products = {};
 let store = {};
 let social = {};
+let posterFiles = {};
+let posterCanvases = {};
+const FORMATS = {
+    portrait: { width: 1080, height: 1350, ratio: "4:5", label: "Portrait Post" },
+    square: { width: 1080, height: 1080, ratio: "1:1", label: "Square Post" },
+    landscape: { width: 1920, height: 1080, ratio: "16:9", label: "Landscape Post" },
+    story: { width: 1080, height: 1920, ratio: "9:16", label: "Story / Status" }
+};
+const postFormat = () => $("post-format").value;
+const previewFormat = () => $("preview-format").value === "story" ? "story" : postFormat();
+let posterProductId = "";
 let authorised = false;
 let subscriptions = [];
 let generation = 0;
-let authGeneration = 0;
-let posterProductId = "";
-let posterFiles = {};
-let posterCanvases = {};
 let toastTimer;
 
 const canvas = $("poster");
 const ctx = canvas.getContext("2d");
 
-const FORMATS = {
-    portrait: {
-        width: 1080,
-        height: 1350,
-        ratio: "4:5",
-        label: "Portrait Post"
-    },
-
-    square: {
-        width: 1080,
-        height: 1080,
-        ratio: "1:1",
-        label: "Square Post"
-    },
-
-    landscape: {
-        width: 1920,
-        height: 1080,
-        ratio: "16:9",
-        label: "Landscape Post"
-    },
-
-    story: {
-        width: 1080,
-        height: 1920,
-        ratio: "9:16",
-        label: "Story / Status"
-    }
-};
-
-const postFormat = () => $("post-format").value;
-
-const previewFormat = () =>
-    $("preview-format").value === "story"
-        ? "story"
-        : postFormat();
+// NOTIFICATIONS
 
 function notify(message) {
+
     $("notice").textContent = message;
     $("notice").hidden = false;
 
@@ -643,22 +660,36 @@ function notify(message) {
     toastTimer = setTimeout(() => {
         $("notice").hidden = true;
     }, 4500);
+
 }
 
+// CURRENCY
+
 function money(value) {
+
     return new Intl.NumberFormat("en-IN", {
         style: "currency",
         currency: "INR"
     }).format(Number(value) || 0);
+
 }
+
+// PRODUCT LINK
 
 function productURL(id) {
+
     const url = new URL("/", location.origin);
+
     url.searchParams.set("product", id);
+
     return url.href;
+
 }
 
+// AUTHENTICATION
+
 function watch(path, callback) {
+
     subscriptions.push(
         onValue(
             ref(db, path),
@@ -666,10 +697,10 @@ function watch(path, callback) {
             error => notify(error.message)
         )
     );
+
 }
 
 onAuthStateChanged(auth, async user => {
-    const check = ++authGeneration;
 
     subscriptions.forEach(fn => fn());
     subscriptions = [];
@@ -678,7 +709,6 @@ onAuthStateChanged(auth, async user => {
 
     $("app").hidden = true;
     $("message").hidden = false;
-    $("message").textContent = "Checking administrator access...";
 
     if ($("all-dialog").open) {
         $("all-dialog").close();
@@ -687,21 +717,25 @@ onAuthStateChanged(auth, async user => {
     invalidatePoster();
 
     if (!user) {
+
         location.replace("admin.html");
+
         return;
     }
 
     try {
+
         const permission = await get(
             ref(db, "admins/" + user.uid)
         );
 
-        if (check !== authGeneration) return;
         if (auth.currentUser?.uid !== user.uid) return;
 
         if (permission.val() !== true) {
+
             $("message").textContent =
                 "Administrator access denied.";
+
             return;
         }
 
@@ -711,43 +745,48 @@ onAuthStateChanged(auth, async user => {
         $("message").hidden = true;
 
         watch("catalog", data => {
+
             products = data;
+
             loadProducts();
+
         });
 
         watch("publicSettings", data => {
+
             store = data;
 
             if (!$("whatsapp-id").value) {
                 $("whatsapp-id").value = store.wa || "";
             }
+            if (selectedProduct()) generatePoster();
 
-            if (selectedProduct()) {
-                generatePoster(false);
-            } else {
-                updatePreview();
-            }
         });
 
         watch("socialLinks", data => {
-            social = data;
-            loadSocialSettings();
 
-            if (selectedProduct()) {
-                generatePoster(false);
-            }
+            social = data;
+
+            loadSocialSettings();
+            if (selectedProduct()) generatePoster();
+
         });
 
     } catch (error) {
-        if (check === authGeneration) {
-            $("message").textContent =
-                "Access error: " + error.message;
-        }
+
+        $("message").textContent =
+            "Access error: " + error.message;
+
     }
+
 });
 
+// LOAD SOCIAL MEDIA SETTINGS
+
 function loadSocialSettings() {
+
     $("instagram-id").value = social.instagram || "";
+
     $("facebook-id").value = social.facebook || "";
 
     $("whatsapp-id").value =
@@ -755,21 +794,24 @@ function loadSocialSettings() {
 
     $("tagline").value =
         social.tagline || "Contact us for the latest offers";
+
 }
 
+// SAVE SETTINGS
+
 $("social-form").onsubmit = async event => {
+
     event.preventDefault();
 
     if (!authorised) return;
 
-    const instagram =
-        $("instagram-id").value.trim().replace(/^@/, "");
+    const instagram = $("instagram-id")
+        .value.trim().replace(/^@/, "");
 
-    const facebook =
-        $("facebook-id").value.trim();
+    const facebook = $("facebook-id").value.trim();
 
-    let whatsapp =
-        $("whatsapp-id").value.replace(/\D/g, "");
+    let whatsapp = $("whatsapp-id")
+        .value.replace(/\D/g, "");
 
     if (whatsapp.length === 10) {
         whatsapp = "91" + whatsapp;
@@ -777,42 +819,58 @@ $("social-form").onsubmit = async event => {
 
     const tagline = $("tagline").value.trim();
 
-    if (instagram &&
-        !/^[a-zA-Z0-9_.]{1,30}$/.test(instagram)) {
+    if (
+        instagram &&
+        !/^[a-zA-Z0-9_.]{1,30}$/.test(instagram)
+    ) {
         return notify("Invalid Instagram username.");
     }
 
-    if (facebook &&
-        !/^[a-zA-Z0-9._-]{1,100}$/.test(facebook)) {
+    if (
+        facebook &&
+        !/^[a-zA-Z0-9._-]{1,100}$/.test(facebook)
+    ) {
         return notify("Invalid Facebook page username or ID.");
     }
 
-    if (whatsapp &&
-        !/^[1-9][0-9]{10,14}$/.test(whatsapp)) {
+    if (
+        whatsapp &&
+        !/^[1-9][0-9]{10,14}$/.test(whatsapp)
+    ) {
         return notify("Invalid WhatsApp number.");
     }
 
     $("save-social").disabled = true;
 
     try {
+
         await set(ref(db, "socialLinks"), {
+
             instagram,
             facebook,
             whatsapp,
             tagline
+
         });
 
         notify("Social media settings saved!");
 
     } catch (error) {
+
         notify("Error: " + error.message);
 
     } finally {
+
         $("save-social").disabled = false;
+
     }
+
 };
 
+// OPEN SOCIAL MEDIA PAGES
+
 $("open-instagram").onclick = () => {
+
     if (!social.instagram) {
         return notify("Save Instagram username first.");
     }
@@ -823,9 +881,11 @@ $("open-instagram").onclick = () => {
         "_blank",
         "noopener,noreferrer"
     );
+
 };
 
 $("open-facebook").onclick = () => {
+
     if (!social.facebook) {
         return notify("Save Facebook page ID first.");
     }
@@ -837,18 +897,28 @@ $("open-facebook").onclick = () => {
           encodeURIComponent(social.facebook);
 
     window.open(url, "_blank", "noopener,noreferrer");
+
 };
 
+// LOAD PRODUCTS
+
 function loadProducts() {
+
     const select = $("product-select");
+
     const current = select.value;
 
     select.replaceChildren(
         new Option("Select a product", "")
     );
 
-    Object.entries(products).forEach(([id, p]) => {
-        if (!p || typeof p !== "object") return;
+    const collage = $("collage-products");
+const selected = [...collage.selectedOptions].map(o => o.value);
+collage.replaceChildren();
+Object.entries(products).forEach(([id, p]) => {
+    const option = new Option(p.name, id);
+    option.selected = selected.includes(id);
+    collage.append(option);
 
         select.append(
             new Option(
@@ -856,48 +926,66 @@ function loadProducts() {
                 id
             )
         );
+
     });
 
     if (products[current]) {
+
         select.value = current;
-        generatePoster(false);
+
+        generatePoster();
 
     } else {
+
         invalidatePoster();
+
         $("caption").value = "";
         $("product-link").value = "";
-        updatePreview();
+
+        defaultPoster();
+
     }
+
 }
 
 function selectedProduct() {
+
     const id = $("product-select").value;
 
-    if (!id || !products[id]) return null;
+    if (!products[id]) return null;
 
     return {
         ...products[id],
         id
     };
+
 }
 
+// ENABLE AND DISABLE BUTTONS
+
 function setPosterButtons(enabled) {
+
     [
         "share-all",
-        "instagram-post",
-        "instagram-story",
-        "facebook-post",
-        "facebook-story",
-        "facebook-link",
-        "whatsapp-status",
+        "instagram-share",
+        "instagram-post-share",
+        "whatsapp-share",
+        "facebook-share",
+        "facebook-story-share",
+        "facebook-link-share",
         "download-post",
         "download-story"
+
     ].forEach(id => {
+
         $(id).disabled = !enabled;
+
     });
+
 }
 
 function invalidatePoster() {
+
     generation++;
 
     posterFiles = {};
@@ -907,74 +995,57 @@ function invalidatePoster() {
     $("generate").disabled = false;
 
     setPosterButtons(false);
+
 }
+
+// DEFAULT POSTER
 
 function updatePreview() {
     const key = previewFormat();
-    const format = FORMATS[key];
-
-    canvas.width = format.width;
-    canvas.height = format.height;
-
+    const f = FORMATS[key];
+    canvas.width = f.width;
+    canvas.height = f.height;
     $("format-details").textContent =
-        format.label + " — " +
-        format.ratio + " | " +
-        format.width + " × " +
-        format.height + " px";
-
+        f.label + " — " + f.ratio + " · " + f.width + " × " + f.height + " px";
     if (posterCanvases[key]) {
         ctx.drawImage(posterCanvases[key], 0, 0);
         return;
     }
-
     ctx.fillStyle = "#ffedd5";
-
-    ctx.fillRect(
-        0, 0,
-        canvas.width,
-        canvas.height
-    );
-
+    ctx.fillRect(0, 0, f.width, f.height);
     ctx.textAlign = "center";
     ctx.fillStyle = "#9a3412";
     ctx.font = "bold 58px Arial";
-
-    ctx.fillText(
-        store.name || "Anandi Traders",
-        canvas.width / 2,
-        canvas.height / 2 - 30,
-        canvas.width - 100
-    );
-
+    ctx.fillText(store.name || "Anandi Traders", f.width / 2, f.height / 2 - 28, f.width - 100);
     ctx.font = "36px Arial";
-
-    ctx.fillText(
-        selectedProduct()
-            ? "Generating poster..."
-            : "Select a product to promote",
-        canvas.width / 2,
-        canvas.height / 2 + 45,
-        canvas.width - 100
-    );
+    ctx.fillText(selectedProduct() ? "Generating poster…" : "Select a product to promote",
+        f.width / 2, f.height / 2 + 42, f.width - 100);
 }
+
+function defaultPoster() { updatePreview(); }
 
 $("post-format").onchange = () => {
     $("preview-format").value = "post";
     updatePreview();
     resetProgress();
 };
-
 $("preview-format").onchange = updatePreview;
 
+// SAFE PRODUCT IMAGE
+
 function safeImage(src) {
+
     return typeof src === "string" && (
         /^data:image\/(jpeg|png|webp|gif);base64,/i.test(src) ||
         /^https:\/\//i.test(src)
     );
+
 }
 
 function loadImage(src) {
+
     return new Promise((resolve, reject) => {
+
         if (!safeImage(src)) {
             reject(new Error("Invalid image"));
             return;
@@ -991,724 +1062,341 @@ function loadImage(src) {
         }, 10000);
 
         img.onload = () => {
+
             clearTimeout(timeout);
+
             resolve(img);
+
         };
 
         img.onerror = () => {
+
             clearTimeout(timeout);
+
             reject(new Error("Image unavailable"));
+
         };
 
         img.src = src;
+
     });
+
 }
 
+// GENERATE AUTOMATIC CAPTION
+
 function makeCaption(p) {
+
     const lines = [
+
         p.name,
+
         "Price: " + money(p.price)
+
     ];
 
     if (Number(p.mrp) > Number(p.price)) {
+
         const discount = Math.round(
             (1 - p.price / p.mrp) * 100
         );
 
-        lines.push("Save " + discount + "%");
+        lines.push(
+            "Save " + discount + "%"
+        );
+
     }
 
     if (p.desc) {
+
         lines.push(
             "",
             String(p.desc).slice(0, 300)
         );
+
     }
 
     lines.push(
+
         "",
+
         social.tagline ||
             "Contact us for the latest offers.",
+
         "",
+
         "Buy here: " + productURL(p.id)
+
     );
 
     const wa = social.whatsapp || store.wa;
 
     if (wa) {
-        lines.push(
-            "WhatsApp: +" +
-            String(wa).replace(/\D/g, "")
-        );
+        lines.push("WhatsApp: +" + wa);
     }
 
     lines.push("", "#AnandiTraders");
 
     return lines.join("\n");
+
 }
 
-function drawText(
-    c,
-    value,
-    box,
-    size,
-    color,
-    weight = "",
-    maxLines = 1
-) {
+// FORMAT-AWARE POSTER RENDERING
+// Fit text in the assigned rectangle. No product-photo cropping.
+function drawText(c, value, box, size, color, weight = "", linesMax = 1) {
     const [x, y, w, h] = box;
-
     const valueText = String(value ?? "").trim();
-
     if (!valueText) return;
-
     let lines = [];
-    let fontSize = size;
-
     const words = valueText.split(/\s+/);
-
+    let fontSize = size;
     for (; fontSize >= 20; fontSize -= 2) {
-        c.font =
-            (weight ? weight + " " : "") +
-            fontSize + "px Arial";
-
+        c.font = (weight ? weight + " " : "") + fontSize + "px Arial";
         lines = [];
-
         let line = "";
-
         for (const word of words) {
-            const next = line
-                ? line + " " + word
-                : word;
-
-            if (
-                line &&
-                c.measureText(next).width > w
-            ) {
+            const next = line ? line + " " + word : word;
+            if (line && c.measureText(next).width > w) {
                 lines.push(line);
                 line = word;
-            } else {
-                line = next;
-            }
+            } else line = next;
         }
-
         if (line) lines.push(line);
-
-        if (
-            lines.length <= maxLines &&
-            lines.length * fontSize * 1.2 <= h &&
-            lines.every(
-                line => c.measureText(line).width <= w
-            )
-        ) {
-            break;
-        }
+        if (lines.length <= linesMax && lines.length * fontSize * 1.2 <= h &&
+            lines.every(line => c.measureText(line).width <= w)) break;
     }
-
-    if (lines.length > maxLines) {
-        lines = lines.slice(0, maxLines);
+    if (lines.length > linesMax) {
+        lines = lines.slice(0, linesMax);
         lines[lines.length - 1] += "…";
     }
-
     c.textAlign = "center";
     c.textBaseline = "middle";
     c.fillStyle = color;
-
     const lineHeight = fontSize * 1.2;
-
-    lines.forEach((line, i) => {
-        c.fillText(
-            line,
-            x + w / 2,
-            y + h / 2 +
-                (i - (lines.length - 1) / 2) * lineHeight,
-            w
-        );
-    });
+    lines.forEach((line, i) => c.fillText(line, x + w / 2,
+        y + h / 2 + (i - (lines.length - 1) / 2) * lineHeight, w));
 }
 
 function roundBox(c, x, y, w, h, radius, fill) {
     c.fillStyle = fill;
     c.beginPath();
-
-    if (typeof c.roundRect === "function") {
-        c.roundRect(x, y, w, h, radius);
-    } else {
-        c.rect(x, y, w, h);
-    }
-
+    c.roundRect(x, y, w, h, radius);
     c.fill();
 }
 
-// SEPARATE POSTER DESIGN FOR EACH ASPECT RATIO
-
-function renderPoster(key, p, image) {
-    const format = FORMATS[key];
-
+function renderPoster(key, p, image, collageImages = [], qr = null) {
+    const f = FORMATS[key];
     const out = document.createElement("canvas");
-
-    out.width = format.width;
-    out.height = format.height;
-
+    out.width = f.width;
+    out.height = f.height;
     const c = out.getContext("2d");
-
-    const W = out.width;
-    const H = out.height;
-
-    const gradient = c.createLinearGradient(
-        0, 0, W, H
-    );
-
+    const W = f.width, H = f.height;
+    const gradient = c.createLinearGradient(0, 0, W, H);
     gradient.addColorStop(0, "#fff7ed");
-    gradient.addColorStop(1, "#fdba74");
-
+    gradient.addColorStop(1, $("poster-background").value);
     c.fillStyle = gradient;
     c.fillRect(0, 0, W, H);
 
-    let header;
-    let photo;
-    let title;
-    let price;
-    let discount;
-    let tagline;
-    let footer;
-
-    // LANDSCAPE POST — 16:9
-
+    // Story content stays inside generous top/bottom safe margins.
+    let header, photo, title, price, discount, tagline, footer;
     if (key === "landscape") {
-        header = [64,44,1792,128];
-        photo = [64,214,850,650];
-        title = [974,220,870,210];
-        price = [974,440,870,126];
-        discount = [974,575,870,76];
-        tagline = [974,665,870,154];
-        footer = [64,908,1792,108];
-    }
-
-    // STORY / STATUS — 9:16
-
-    else if (key === "story") {
-        header = [64,220,952,124];
-        photo = [64,382,952,654];
-        title = [90,1060,900,170];
-        price = [90,1240,900,126];
-        discount = [90,1370,900,64];
-        tagline = [100,1444,880,104];
-        footer = [64,1570,952,104];
-    }
-
-    // SQUARE POST — 1:1
-
-    else if (key === "square") {
-        header = [48,30,984,92];
-        photo = [48,146,984,414];
-        title = [64,574,952,120];
-        price = [64,698,952,92];
-        discount = [64,792,952,50];
-        tagline = [72,850,936,75];
-        footer = [48,950,984,90];
-    }
-
-    // PORTRAIT INSTAGRAM POST — 4:5
-
-    else {
-        header = [48,36,984,112];
-        photo = [48,178,984,542];
-        title = [68,732,944,140];
-        price = [68,880,944,102];
-        discount = [68,986,944,56];
-        tagline = [76,1052,928,108];
-        footer = [48,1190,984,110];
-    }
-
-    // STORE NAME
-
-    roundBox(
-        c,
-        ...header,
-        28,
-        "#9a3412"
-    );
-
-    drawText(
-        c,
-        store.name || "Anandi Traders",
-        [
-            header[0] + 22,
-            header[1],
-            header[2] - 44,
-            header[3]
-        ],
-        58,
-        "#ffffff",
-        "bold"
-    );
-
-    // PRODUCT IMAGE WITHOUT CROPPING
-
-    roundBox(
-        c,
-        ...photo,
-        28,
-        "#ffffff"
-    );
-
-    if (image) {
-        const [x,y,w,h] = photo;
-
-        const scale = Math.min(
-            (w - 48) / image.naturalWidth,
-            (h - 48) / image.naturalHeight
-        );
-
-        const iw = image.naturalWidth * scale;
-        const ih = image.naturalHeight * scale;
-
-        c.drawImage(
-            image,
-            x + (w - iw) / 2,
-            y + (h - ih) / 2,
-            iw,
-            ih
-        );
-
+        header = [64, 44, 1792, 128];
+        photo = [64, 214, 850, 650];
+        title = [974, 220, 870, 210];
+        price = [974, 440, 870, 126];
+        discount = [974, 575, 870, 76];
+        tagline = [974, 665, 870, 154];
+        footer = [64, 908, 1792, 108];
+    } else if (key === "story") {
+        header = [64, 220, 952, 124];
+        photo = [64, 382, 952, 654];
+        title = [90, 1060, 900, 170];
+        price = [90, 1240, 900, 126];
+        discount = [90, 1370, 900, 64];
+        tagline = [100, 1444, 880, 104];
+        footer = [64, 1570, 952, 104];
+    } else if (key === "square") {
+        header = [48, 30, 984, 92];
+        photo = [48, 146, 984, 414];
+        title = [64, 574, 952, 120];
+        price = [64, 698, 952, 92];
+        discount = [64, 792, 952, 50];
+        tagline = [72, 850, 936, 75];
+        footer = [48, 950, 984, 90];
     } else {
-        drawText(
-            c,
-            "Product image unavailable",
-            photo,
-            36,
-            "#78716c",
-            "",
-            2
-        );
+        header = [48, 36, 984, 112];
+        photo = [48, 178, 984, 542];
+        title = [68, 732, 944, 140];
+        price = [68, 880, 944, 102];
+        discount = [68, 986, 944, 56];
+        tagline = [76, 1052, 928, 108];
+        footer = [48, 1190, 984, 110];
     }
 
-    // PRODUCT NAME
-
-    drawText(
-        c,
-        p.name || "Product",
-        title,
-        64,
-        "#292524",
-        "bold",
-        2
-    );
-
-    // PRODUCT PRICE
-
-    drawText(
-        c,
-        money(p.price),
-        price,
-        92,
-        "#9a3412",
-        "bold"
-    );
-
-    // DISCOUNT
-
-    if (Number(p.mrp) > Number(p.price)) {
-        const amount = Math.round(
-            (1 - p.price / p.mrp) * 100
-        );
-
-        if (amount > 0) {
-            drawText(
-                c,
-                amount + "% OFF",
-                discount,
-                42,
-                "#9a3412",
-                "bold"
-            );
-        }
+    roundBox(c, ...header, 28, "#9a3412");
+    drawText(c, (store.name || "Anandi Traders") + ($("festival").value ? " · "+$("festival").value : ""),
+        [header[0]+22, header[1], header[2]-44, header[3]], 58, "#ffffff", "bold");
+    roundBox(c, ...photo, 28, "#ffffff");
+    if (collageImages.length > 1) {
+        const [x,y,w,h]=photo, cols=2, rows=Math.ceil(collageImages.length/cols), cw=w/cols, ch=h/rows;
+        collageImages.forEach((im,i)=>{if(!im)return;const scale=Math.min((cw-30)/im.naturalWidth,(ch-30)/im.naturalHeight),iw=im.naturalWidth*scale,ih=im.naturalHeight*scale;c.drawImage(im,x+(i%cols)*cw+(cw-iw)/2,y+Math.floor(i/cols)*ch+(ch-ih)/2,iw,ih)});
+    } else if (image) {
+        const [x,y,w,h] = photo;
+        const scale = Math.min((w - 48) / image.naturalWidth, (h - 48) / image.naturalHeight);
+        const iw = image.naturalWidth * scale, ih = image.naturalHeight * scale;
+        c.drawImage(image, x + (w-iw)/2, y + (h-ih)/2, iw, ih);
+    } else {
+        drawText(c, "Product image unavailable", photo, 36, "#78716c", "", 2);
     }
-
-    // PROMOTION TAGLINE
-
-    drawText(
-        c,
-        social.tagline ||
-            "Contact us for the latest offers",
-        tagline,
-        39,
-        "#7c2d12",
-        "",
-        2
-    );
-
-    // WEBSITE ADDRESS
-
-    roundBox(
-        c,
-        ...footer,
-        24,
-        "#9a3412"
-    );
-
-    drawText(
-        c,
-        location.hostname,
-        [
-            footer[0] + 24,
-            footer[1],
-            footer[2] - 48,
-            footer[3]
-        ],
-        40,
-        "#ffffff",
-        "bold"
-    );
-
+    drawText(c, collageImages.length>1?"Featured Products":p.name || "Product", title, 64, "#292524", "bold", 2);
+    drawText(c, collageImages.length>1?"Explore the collection":money(p.price), price, collageImages.length>1?54:92, "#9a3412", "bold");
+    if (collageImages.length<=1 && Number(p.mrp) > Number(p.price)) {
+        const amount = Math.round((1 - p.price / p.mrp) * 100);
+        if (amount > 0) drawText(c, amount + "% OFF", discount, 42, "#9a3412", "bold");
+    }
+    drawText(c, social.tagline || "Contact us for the latest offers", tagline, 39, "#7c2d12", "", 2);
+    roundBox(c, ...footer, 24, "#9a3412");
+    drawText(c, location.hostname,
+        [footer[0]+24, footer[1], footer[2]-(qr?170:48), footer[3]], 40, "#ffffff", "bold");
+    if(qr){const size=Math.min(footer[3]-12,110);c.fillStyle="#fff";c.fillRect(footer[0]+footer[2]-size-10,footer[1]+6,size,size);c.drawImage(qr,footer[0]+footer[2]-size-6,footer[1]+10,size-8,size-8);}
     return out;
 }
 
-// GENERATE ALL POST AND STORY FORMATS
-
-async function generatePoster(refreshCaption = true) {
+async function generatePoster() {
     const p = selectedProduct();
-
-    if (!p || !authorised) {
-        return notify("Please select a product.");
-    }
-
-    const previousId = posterProductId;
-
+    if (!p || !authorised) return notify("Please select a product.");
     invalidatePoster();
-
     const currentGeneration = generation;
-
     $("generate").disabled = true;
-
-    if (
-        refreshCaption ||
-        previousId !== p.id ||
-        !$("caption").value
-    ) {
-        $("caption").value = makeCaption(p);
-    }
-
-    $("product-link").value = productURL(p.id);
-
+    const ids=[p.id,...[...$("collage-products").selectedOptions].map(o=>o.value).filter(id=>id!==p.id)].slice(0,6);
+    const selection=ids.map(id=>products[id]);
+    const link=ids.length>1?new URL("./",location.href).href:productURL(p.id);
+    $("caption").value = ($("festival").value?$("festival").value+"\n\n":"")+(ids.length>1?selection.map(x=>x.name+" — "+money(x.price)).join("\n")+"\n\n"+link:makeCaption(p));
+    $("product-link").value = link;
+    let qr=null;
+    if ($("poster-qr").checked && window.QRCode) {try{const temp=document.createElement("div");new window.QRCode(temp,{text:link,width:180,height:180,correctLevel:window.QRCode.CorrectLevel.M});qr=temp.querySelector("canvas");}catch{}}
+    const collageImages=ids.length>1?await Promise.all(selection.map(async x=>{try{return await loadImage(Object.values(x.images||{})[0]||x.image)}catch{return null}})):[];
     updatePreview();
-
     let image = null;
-
     try {
-        const images = Object.values(p.images || {});
-
-        image = await loadImage(
-            images[0] || p.image
-        );
-
+        image = await loadImage(Object.values(p.images || {})[0] || p.image);
     } catch {}
-
-    if (
-        currentGeneration !== generation ||
-        !authorised
-    ) return;
-
+    if (currentGeneration !== generation) return;
     try {
-        const results = await Promise.all(
-            Object.keys(FORMATS).map(async key => {
-                const rendered =
-                    renderPoster(key, p, image);
-
-                const blob = await new Promise(resolve => {
-                    rendered.toBlob(resolve, "image/png");
-                });
-
-                if (!blob) {
-                    throw new Error("Poster generation failed.");
-                }
-
-                return {
-                    key,
-                    rendered,
-                    file: new File(
-                        [blob],
-                        "anandi-" +
-                        key + "-" +
-                        FORMATS[key].width + "x" +
-                        FORMATS[key].height + ".png",
-                        {
-                            type: "image/png"
-                        }
-                    )
-                };
-            })
-        );
-
-        if (
-            currentGeneration !== generation ||
-            !authorised
-        ) return;
-
-        for (const result of results) {
-            posterCanvases[result.key] =
-                result.rendered;
-
-            posterFiles[result.key] =
-                result.file;
+        const results = await Promise.all(Object.keys(FORMATS).map(async key => {
+            const rendered = renderPoster(key, p, image, collageImages, qr);
+            const blob = await new Promise(resolve => rendered.toBlob(resolve, "image/png"));
+            if (!blob) throw new Error("Poster generation failed.");
+            return { key, rendered, file: new File([blob],
+                "anandi-" + key + "-" + FORMATS[key].width + "x" + FORMATS[key].height + ".png",
+                {type: "image/png"}) };
+        }));
+        if (currentGeneration !== generation) return;
+        for (const {key, rendered, file} of results) {
+            posterCanvases[key] = rendered;
+            posterFiles[key] = file;
         }
-
         posterProductId = p.id;
-
         updatePreview();
-
         setPosterButtons(true);
-
         resetProgress();
-
-        notify(
-            image
-                ? "Post and Story posters ready!"
-                : "Posters ready without product image."
-        );
-
+        notify(image ? "Post and Story posters ready!" : "Posters ready without product image.");
     } catch (error) {
-        if (currentGeneration === generation) {
-            notify(error.message);
-        }
-
+        if (currentGeneration === generation) notify(error.message);
     } finally {
-        if (currentGeneration === generation) {
-            $("generate").disabled = false;
-        }
+        if (currentGeneration === generation) $("generate").disabled = false;
     }
 }
 
 $("product-select").onchange = () => {
+
     if (selectedProduct()) {
-        generatePoster(true);
+
+        generatePoster();
 
     } else {
+
         invalidatePoster();
+
         $("caption").value = "";
         $("product-link").value = "";
-        updatePreview();
+
+        defaultPoster();
+
     }
+
 };
 
-$("generate").onclick = () => generatePoster(true);
+$("generate").onclick = generatePoster;
+["collage-products","festival","poster-background","poster-qr"].forEach(id=>$(id).onchange=()=>{if(selectedProduct())generatePoster();});
 
+// SHARING: use a prepared image so the browser can invoke the share menu immediately.
 function validFile(key) {
-    const p = selectedProduct();
-
-    if (
-        !authorised ||
-        !p ||
-        p.id !== posterProductId
-    ) {
-        return null;
-    }
-
-    return posterFiles[key] || null;
+    return authorised && selectedProduct()?.id === posterProductId ? posterFiles[key] : null;
 }
-
-// DOWNLOAD CORRECT POSTER FORMAT
-
-function downloadPoster(key) {
-    const file = validFile(key);
-
-    if (!file) {
-        return notify("Generate promotional posters first.");
-    }
-
-    const url = URL.createObjectURL(file);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = file.name;
-
-    document.body.append(link);
-
-    link.click();
-    link.remove();
-
-    setTimeout(() => {
-        URL.revokeObjectURL(url);
-    }, 1500);
-}
-
-// SHARE GENERATED IMAGE
 
 async function sharePoster(platform, key) {
     const file = validFile(key);
-
-    if (!file) {
-        return notify("Generate promotional posters first.");
-    }
-
+    if (!file) return notify("Generate promotional posters first.");
     const files = [file];
-
-    if (
-        navigator.share &&
-        navigator.canShare &&
-        navigator.canShare({files})
-    ) {
+    if (navigator.share && navigator.canShare && navigator.canShare({files})) {
         try {
-            await navigator.share({
-                files,
-                title: store.name || "Anandi Traders",
-                text: $("caption").value
-            });
-
-            notify(
-                "Sharing handed to your device."
-            );
-
+            await navigator.share({files, title: store.name || "Anandi Traders", text: $("caption").value});
+            notify("Share handed to your device. Confirm the correct app and placement.");
         } catch (error) {
             if (error.name !== "AbortError") {
-                notify(
-                    "Sharing unavailable. Use Download Poster."
-                );
+                downloadPoster(key);
+                notify("Poster downloaded. Upload it manually to " + platform + ".");
             }
         }
-
     } else {
         downloadPoster(key);
-
-        notify(
-            "Poster downloaded. Upload it to " +
-            platform + "."
-        );
+        notify("Poster downloaded. Upload it manually to " + platform + ".");
     }
 }
-
-// FACEBOOK PRODUCT LINK
 
 function shareFacebookLink() {
     const p = selectedProduct();
-
-    if (!authorised || !p) {
-        return notify("Select a product first.");
-    }
-
-    window.open(
-        "https://www.facebook.com/sharer/sharer.php?u=" +
-        encodeURIComponent(productURL(p.id)),
-        "_blank",
-        "noopener,noreferrer"
-    );
+    if (!authorised || !p) return notify("Select a product.");
+    window.open("https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent($("product-link").value || productURL(p.id)), "_blank", "noopener,noreferrer");
 }
 
-// INSTAGRAM BUTTONS
-
-$("instagram-post").onclick = () => {
-    sharePoster(
-        "Instagram Post",
-        postFormat()
-    );
-};
-
-$("instagram-story").onclick = () => {
-    sharePoster(
-        "Instagram Story",
-        "story"
-    );
-};
-
-// FACEBOOK BUTTONS
-
-$("facebook-post").onclick = () => {
-    sharePoster(
-        "Facebook Post",
-        postFormat()
-    );
-};
-
-$("facebook-story").onclick = () => {
-    sharePoster(
-        "Facebook Story",
-        "story"
-    );
-};
-
-$("facebook-link").onclick =
-    shareFacebookLink;
-
-// WHATSAPP STATUS
-
-$("whatsapp-status").onclick = () => {
-    sharePoster(
-        "WhatsApp Status",
-        "story"
-    );
-};
-
-// SEPARATE DOWNLOAD BUTTONS
-
-$("download-post").onclick = () => {
-    downloadPoster(postFormat());
-};
-
-$("download-story").onclick = () => {
-    downloadPoster("story");
-};
-
-// PROMOTE ON ALL PLATFORMS
+$("instagram-post-share").onclick = () => sharePoster("Instagram Post", postFormat());
+$("instagram-share").onclick = () => sharePoster("Instagram Story", "story");
+$("whatsapp-share").onclick = () => sharePoster("WhatsApp Status", "story");
+$("facebook-share").onclick = () => sharePoster("Facebook Post", postFormat());
+$("facebook-story-share").onclick = () => sharePoster("Facebook Story", "story");
+$("facebook-link-share").onclick = shareFacebookLink;
 
 $("share-all").onclick = () => {
-    if (
-        !validFile(postFormat()) ||
-        !validFile("story")
-    ) {
-        return notify(
-            "Generate promotional posters first."
-        );
-    }
-
+    if (!validFile(postFormat()) || !validFile("story")) return notify("Generate posters first.");
     $("all-dialog").showModal();
 };
+$("all-instagram-post").onclick = () => sharePoster("Instagram Post", postFormat());
+$("all-instagram").onclick = () => sharePoster("Instagram Story", "story");
+$("all-whatsapp").onclick = () => sharePoster("WhatsApp Status", "story");
+$("all-facebook").onclick = () => sharePoster("Facebook Post", postFormat());
+$("all-facebook-story").onclick = () => sharePoster("Facebook Story", "story");
+$("close-dialog").onclick = () => $("all-dialog").close();
 
-$("all-instagram-post").onclick = () => {
-    sharePoster("Instagram Post", postFormat());
-};
-
-$("all-instagram-story").onclick = () => {
-    sharePoster("Instagram Story", "story");
-};
-
-$("all-facebook-post").onclick = () => {
-    sharePoster("Facebook Post", postFormat());
-};
-
-$("all-facebook-story").onclick = () => {
-    sharePoster("Facebook Story", "story");
-};
-
-$("all-whatsapp").onclick = () => {
-    sharePoster("WhatsApp Status", "story");
-};
-
-$("all-download-post").onclick = () => {
-    downloadPoster(postFormat());
-};
-
-$("all-download-story").onclick = () => {
-    downloadPoster("story");
-};
-
-$("close-dialog").onclick = () => {
-    $("all-dialog").close();
-};
-
-// PROMOTION PROGRESS
+// ALL PLATFORM PROMOTION PROGRESS
 
 function resetProgress() {
+
     document.querySelectorAll(".completed")
         .forEach(check => {
+
             check.checked = false;
+
         });
 
     updateProgress();
+
 }
 
 function updateProgress() {
+
     const checks =
         document.querySelectorAll(".completed");
 
@@ -1716,57 +1404,95 @@ function updateProgress() {
         [...checks].filter(check => check.checked).length;
 
     $("progress-label").textContent =
-        completed + " of " +
-        checks.length +
+
+        completed + " of " + checks.length +
         " placements completed";
 
     $("progress-bar").style.width =
+
         (completed / checks.length) * 100 + "%";
 
     $("all-success").hidden =
+
         completed !== checks.length;
+
 }
 
 document.querySelectorAll(".completed")
     .forEach(check => {
+
         check.onchange = updateProgress;
+
     });
+
+// DOWNLOAD THE FORMAT REQUESTED, NOT THE CURRENT PREVIEW
+function downloadPoster(key) {
+    const file = validFile(key);
+    if (!file) return notify("Generate poster first.");
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+$("download-post").onclick = () => downloadPoster(postFormat());
+$("download-story").onclick = () => downloadPoster("story");
+$("all-download-post").onclick = () => downloadPoster(postFormat());
+$("all-download-story").onclick = () => downloadPoster("story");
 
 // COPY CAPTION AND PRODUCT LINK
 
 async function copyText(text) {
+
     if (!text) {
-        return notify("Select a product first.");
+
+        return notify("Please select a product first.");
+
     }
 
     try {
+
         await navigator.clipboard.writeText(text);
 
         notify("Copied successfully!");
 
     } catch {
-        notify(
-            "Please copy manually from the text field."
-        );
+
+        notify("Please copy manually from the text field.");
+
     }
+
 }
 
 $("copy-caption").onclick = () => {
+
     copyText($("caption").value);
+
 };
 
 $("all-copy").onclick = () => {
+
     copyText($("caption").value);
+
 };
 
 $("copy-link").onclick = () => {
+
     copyText($("product-link").value);
+
 };
 
 setPosterButtons(false);
-updatePreview();
+
+defaultPoster();
+
 resetProgress();
 
 </script>
+
 </body>
 </html>
