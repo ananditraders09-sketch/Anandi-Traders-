@@ -2,15 +2,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Explore and shop products at Anandi Traders.">
-
 <title>Anandi Traders | Online Store</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -146,7 +143,7 @@ nav a {
 
 .hero {
     padding: 65px 24px;
-    background: linear-gradient(135deg, #ffedd5, #fdba74);
+    background: linear-gradient(135deg,#ffedd5,#fdba74);
     color: #7c2d12;
 }
 
@@ -156,7 +153,7 @@ nav a {
 }
 
 .hero h1 {
-    font-size: clamp(36px, 6vw, 62px);
+    font-size: clamp(36px,6vw,62px);
     margin: 0 0 18px;
 }
 
@@ -218,7 +215,7 @@ nav a {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 20px;
 }
 
@@ -272,6 +269,17 @@ nav a {
     font-size: 24px;
     font-weight: bold;
     color: #c2410c;
+}
+
+/* SHIPPING CHARGES TEXT */
+
+.shipping-note {
+    display: block;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #78716c;
+    font-weight: normal;
+    margin: 7px 0 10px;
 }
 
 .mrp {
@@ -518,16 +526,13 @@ dialog::backdrop {
     display: none !important;
 }
 
-@media(max-width: 950px) {
-
+@media(max-width:950px) {
     .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3,minmax(0,1fr));
     }
-
 }
 
-@media(max-width: 650px) {
-
+@media(max-width:650px) {
     nav {
         padding: 12px;
         gap: 10px;
@@ -560,7 +565,7 @@ dialog::backdrop {
     }
 
     .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 10px;
     }
 
@@ -596,11 +601,8 @@ dialog::backdrop {
     dialog {
         padding: 16px;
     }
-
 }
-
 </style>
-
 </head>
 
 <body>
@@ -608,15 +610,10 @@ dialog::backdrop {
 <!-- NAVIGATION -->
 
 <header>
-
     <nav>
-
         <a class="brand" href="/">
-
             <img id="logo" alt="Store logo" hidden>
-
             <span id="brand">Anandi Traders</span>
-
         </a>
 
         <input id="search"
@@ -636,17 +633,13 @@ dialog::backdrop {
         <button class="btn" id="cart-open">
             Cart (<span id="count">0</span>)
         </button>
-
     </nav>
-
 </header>
 
-<!-- HERO BANNER -->
+<!-- HERO SECTION -->
 
 <section class="hero">
-
     <div class="hero-inner">
-
         <h1 id="store-title">Anandi Traders</h1>
 
         <p id="store-desc">
@@ -656,9 +649,7 @@ dialog::backdrop {
         <button class="btn" id="explore">
             Explore Products
         </button>
-
     </div>
-
 </section>
 
 <!-- PRODUCT CATALOGUE -->
@@ -676,22 +667,17 @@ dialog::backdrop {
         </select>
 
         <select id="sort" aria-label="Sort products">
-
             <option value="new">Newest</option>
-
             <option value="low">Price: Low to High</option>
-
             <option value="high">Price: High to Low</option>
-
             <option value="name">Name: A–Z</option>
-
         </select>
 
     </div>
 
-    <p class="small"
-       id="result-count"
-       aria-live="polite">Loading products...</p>
+    <p class="small" id="result-count" aria-live="polite">
+        Loading products...
+    </p>
 
     <div class="grid" id="products"></div>
 
@@ -704,9 +690,7 @@ dialog::backdrop {
     <div class="footer-grid">
 
         <div>
-
             <h2 id="footer-name">Anandi Traders</h2>
-
             <p id="about"></p>
 
             <div class="social-links">
@@ -733,28 +717,20 @@ dialog::backdrop {
                 </a>
 
             </div>
-
         </div>
 
         <div>
-
             <h3>Contact Us</h3>
-
             <p id="contact-wa"></p>
-
             <p id="contact-email"></p>
-
             <p id="contact-address"></p>
-
         </div>
 
     </div>
 
     <p style="text-align:center;font-size:13px;margin-top:30px">
-
         © <span id="year"></span> Anandi Traders.
         All rights reserved.
-
     </p>
 
 </footer>
@@ -768,7 +744,6 @@ dialog::backdrop {
 <dialog id="share-dialog">
 
     <div class="dialog-head">
-
         <h2>Share Product</h2>
 
         <button class="close"
@@ -776,16 +751,12 @@ dialog::backdrop {
                 aria-label="Close">
             ×
         </button>
-
     </div>
 
     <p id="share-name"></p>
 
     <label for="share-link">Product Link</label>
-
-    <input class="field"
-           id="share-link"
-           readonly>
+    <input class="field" id="share-link" readonly>
 
     <div class="share-options">
 
@@ -811,7 +782,6 @@ dialog::backdrop {
         Share with friends and family using your
         favourite application.
     </p>
-
 </dialog>
 
 <!-- SHOPPING CART -->
@@ -819,7 +789,6 @@ dialog::backdrop {
 <dialog id="cart-dialog">
 
     <div class="dialog-head">
-
         <h2>Your Cart</h2>
 
         <button class="close"
@@ -827,7 +796,6 @@ dialog::backdrop {
                 aria-label="Close">
             ×
         </button>
-
     </div>
 
     <div id="cart-items"></div>
@@ -835,26 +803,20 @@ dialog::backdrop {
     <label for="shipping">Delivery Location</label>
 
     <select class="field" id="shipping">
-
         <option value="">Select location</option>
-
         <option value="40">Delhi — ₹40</option>
-
         <option value="80">Outside Delhi — ₹80</option>
-
     </select>
 
     <form id="checkout">
 
         <label for="customer-name">Full Name</label>
-
         <input class="field"
                id="customer-name"
                required
                maxlength="100">
 
         <label for="customer-phone">Phone Number</label>
-
         <input class="field"
                id="customer-phone"
                type="tel"
@@ -863,33 +825,25 @@ dialog::backdrop {
                required>
 
         <label for="customer-address">Delivery Address</label>
-
         <textarea class="field"
                   id="customer-address"
                   required
                   maxlength="500"></textarea>
 
         <div class="total">
-
             <span>Estimated Total</span>
-
             <span id="total">₹0</span>
-
         </div>
 
         <button class="btn whatsapp"
                 type="submit"
                 style="width:100%">
-
             Request Order on WhatsApp
-
         </button>
 
         <p class="small">
-
             Product availability and final delivery
             charges are subject to confirmation.
-
         </p>
 
     </form>
@@ -915,14 +869,12 @@ dialog::backdrop {
     <form id="quote-form">
 
         <label for="q-name">Full Name</label>
-
         <input class="field"
                id="q-name"
                required
                maxlength="100">
 
         <label for="q-phone">Phone Number</label>
-
         <input class="field"
                id="q-phone"
                type="tel"
@@ -931,20 +883,16 @@ dialog::backdrop {
                required>
 
         <label for="q-product">Product</label>
-
         <select class="field" id="q-product"></select>
 
         <label for="q-message">Your Requirements</label>
-
         <textarea class="field"
                   id="q-message"
                   required
                   maxlength="1000"></textarea>
 
         <button class="btn whatsapp" style="width:100%">
-
             Send on WhatsApp
-
         </button>
 
     </form>
@@ -970,117 +918,77 @@ import {
 // FIREBASE CONFIGURATION
 
 const firebaseConfig = {
-
     apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
-
     authDomain: "anandi-store.firebaseapp.com",
-
-    databaseURL:
-        "https://anandi-store-default-rtdb.firebaseio.com",
-
+    databaseURL: "https://anandi-store-default-rtdb.firebaseio.com",
     projectId: "anandi-store",
-
     storageBucket: "anandi-store.firebasestorage.app",
-
     messagingSenderId: "425386150717",
-
-    appId:
-        "1:425386150717:web:b045c9ca40b82f79a1d354"
-
+    appId: "1:425386150717:web:b045c9ca40b82f79a1d354"
 };
 
 const app = initializeApp(firebaseConfig);
-
 const db = getDatabase(app);
 
 const $ = id => document.getElementById(id);
 
-// GLOBAL VARIABLES
-
 let products = [];
-
 let categories = [];
-
 let cart = [];
-
 let activeCategory = "";
-
 let storeWhatsApp = "";
-
 let socialSettings = {};
-
 let loaded = false;
-
 let sharedProductOpened = false;
-
 let shareSelection = null;
-
 let toastTimer;
+
+const SHIPPING_NOTE = "+ Shipping extra, based on location";
 
 $("year").textContent = new Date().getFullYear();
 
 // CURRENCY FORMAT
 
 function money(value) {
-
     return new Intl.NumberFormat("en-IN", {
-
         style: "currency",
-
         currency: "INR"
-
     }).format(Number(value) || 0);
-
 }
 
-// CREATE SAFE HTML ELEMENTS
+// SAFE HTML ELEMENTS
 
 function node(tag, text, cls) {
-
     const element = document.createElement(tag);
 
     if (text !== undefined) {
-
         element.textContent = String(text);
-
     }
 
-    if (cls) element.className = cls;
+    if (cls) {
+        element.className = cls;
+    }
 
     return element;
-
 }
 
 function button(text, cls, action) {
-
     const b = node("button", text, cls);
-
     b.type = "button";
-
     b.onclick = action;
-
     return b;
-
 }
 
 // SAFE IMAGE URL
 
 function safeImage(url) {
-
     if (typeof url !== "string") return "";
 
-    if (
-
-        /^data:image\/(jpeg|png|webp|gif);base64,/i.test(url)
-
-    ) {
-
+    if (/^data:image\/(jpeg|png|webp|gif);base64,/i.test(url)) {
         return url;
-
     }
 
     try {
-
         const parsed = new URL(url);
 
         return parsed.protocol === "https:"
@@ -1088,19 +996,13 @@ function safeImage(url) {
             : "";
 
     } catch {
-
         return "";
-
     }
-
 }
 
 function image(src, alt, cls) {
-
     const img = node("img", undefined, cls);
-
     img.alt = alt;
-
     img.loading = "lazy";
 
     const url = safeImage(src);
@@ -1108,11 +1010,9 @@ function image(src, alt, cls) {
     if (url) img.src = url;
 
     return img;
-
 }
 
 function pictures(p) {
-
     const list = Object.values(
         p.images || {}
     ).filter(src => safeImage(src));
@@ -1120,85 +1020,57 @@ function pictures(p) {
     return list.length
         ? list
         : [p.image || ""];
-
 }
 
 // NOTIFICATIONS
 
 function notify(message) {
-
     $("toast").textContent = message;
-
     $("toast").hidden = false;
 
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
-
         $("toast").hidden = true;
-
     }, 3500);
-
 }
 
-// SAVE CART IN LOCAL STORAGE
+// SAVE CART
 
 try {
-
     const stored = JSON.parse(
-
         localStorage.getItem("anandi-cart") || "[]"
-
     );
 
     if (Array.isArray(stored)) {
-
         cart = stored.filter(item =>
-
             item &&
-
             typeof item.id === "string" &&
-
             Number.isInteger(item.qty) &&
-
             item.qty > 0 &&
-
             item.qty <= 99
-
         ).slice(0,100);
-
     }
 
 } catch {}
 
 function saveCart() {
-
     try {
-
         localStorage.setItem(
-
             "anandi-cart",
-
             JSON.stringify(cart)
-
         );
-
     } catch {}
-
 }
 
-// ADD OR REMOVE PRODUCT QUANTITY
+// PRODUCT QUANTITY
 
 function changeQty(id, amount) {
-
     const p = products.find(x => x.id === id);
 
     if (!p) {
-
         notify("Product unavailable.");
-
         return false;
-
     }
 
     const item = cart.find(x => x.id === id);
@@ -1206,113 +1078,75 @@ function changeQty(id, amount) {
     const next = (item?.qty || 0) + amount;
 
     if (next > 99) {
-
         notify("Maximum quantity is 99.");
-
         return false;
-
     }
 
     if (
-
         amount > 0 &&
-
         p.stock !== undefined &&
-
         next > Number(p.stock)
-
     ) {
-
         notify("Not enough stock.");
-
         return false;
-
     }
 
     if (next <= 0) {
-
         cart = cart.filter(x => x.id !== id);
 
     } else if (item) {
-
         item.qty = next;
 
     } else {
-
         cart.push({
-
             id,
-
             qty: next
-
         });
-
     }
 
     saveCart();
-
     renderCart();
 
     return true;
-
 }
 
 function addToCart(id) {
-
-    if (changeQty(id, 1)) {
-
+    if (changeQty(id,1)) {
         notify("Product added to cart!");
-
     }
-
 }
 
-// RENDER CATEGORIES
+// CATEGORIES
 
 function renderCategories() {
-
     const container = $("categories");
 
     container.replaceChildren();
 
     const options = [
-
         "",
-
         ...new Set(
-
             categories.concat(
-
                 products.map(p => p.cat).filter(Boolean)
-
             )
-
         )
-
     ];
 
     if (!options.includes(activeCategory)) {
-
         activeCategory = "";
-
     }
 
     options.forEach(category => {
-
         container.append(
-
             button(
-
                 category || "All Products",
 
                 "category" +
-
                 (activeCategory === category
                     ? " active"
                     : ""),
 
                 () => {
-
                     activeCategory = category;
 
                     $("subcategory").value = "";
@@ -1321,208 +1155,134 @@ function renderCategories() {
                         category || "All Products";
 
                     renderCategories();
-
                     renderProducts();
-
                 }
-
             )
-
         );
-
     });
 
     const old = $("subcategory").value;
 
     $("subcategory").replaceChildren(
-
         new Option("All Subcategories", "")
-
     );
 
     const subcategories = [
-
         ...new Set(
-
             products
-
                 .filter(p =>
-
                     !activeCategory ||
-
                     p.cat === activeCategory
-
                 )
-
                 .map(p => p.subCat)
-
                 .filter(Boolean)
-
         )
-
     ];
 
     subcategories.forEach(category => {
-
         $("subcategory").append(
-
-            new Option(category, category)
-
+            new Option(category,category)
         );
-
     });
 
     if (
-
         [...$("subcategory").options].some(
-
             option => option.value === old
-
         )
-
     ) {
-
         $("subcategory").value = old;
-
     }
-
 }
 
-// RENDER PRODUCT CARDS
+// PRODUCT CARDS
 
 function renderProducts() {
-
     const container = $("products");
 
     container.replaceChildren();
 
-    const query = $("search")
-        .value.trim().toLowerCase();
+    const query =
+        $("search").value.trim().toLowerCase();
 
     const subcategory = $("subcategory").value;
 
     let list = products.filter(p =>
-
         (!activeCategory || p.cat === activeCategory) &&
-
         (!subcategory || p.subCat === subcategory) &&
-
         `${p.name} ${p.desc || ""} ${p.cat || ""}`
-
             .toLowerCase().includes(query)
-
     );
 
     const sorting = $("sort").value;
 
     if (sorting === "low") {
-
         list.sort((a,b) => a.price - b.price);
-
     }
 
     if (sorting === "high") {
-
         list.sort((a,b) => b.price - a.price);
-
     }
 
     if (sorting === "name") {
-
         list.sort((a,b) =>
-
             String(a.name).localeCompare(String(b.name))
-
         );
-
     }
 
     if (sorting === "new") {
-
         list.sort((a,b) =>
-
             (b.createdAt || 0) - (a.createdAt || 0)
-
         );
-
     }
 
     $("result-count").textContent = loaded
-
         ? list.length + " products"
-
         : "Loading products...";
 
     if (!list.length) {
-
         container.append(
-
             node(
-
                 "div",
-
                 loaded
                     ? "No matching products."
                     : "Loading products...",
-
                 "empty"
-
             )
-
         );
 
         return;
-
     }
 
     list.forEach(p => {
-
-        const card = node("article", undefined, "card");
+        const card = node("article",undefined,"card");
 
         const photoButton = button(
-
             "",
-
             "image-button",
-
             () => openProduct(p.id)
-
         );
 
         photoButton.setAttribute(
-
             "aria-label",
-
             "View " + p.name
-
         );
 
         photoButton.append(
-
             image(
-
                 pictures(p)[0],
-
                 p.name,
-
                 "product-image"
-
             )
-
         );
 
         card.append(photoButton);
 
-        const info = node("div", undefined, "info");
+        const info = node("div",undefined,"info");
 
         info.append(
-
-            node("div", p.cat || "Product", "small"),
-
-            node("h3", p.name),
-
-            node("span", money(p.price), "price")
-
+            node("div",p.cat || "Product","small"),
+            node("h3",p.name),
+            node("span",money(p.price),"price")
         );
 
         if (Number(p.mrp) > Number(p.price)) {
@@ -1530,159 +1290,103 @@ function renderProducts() {
             info.append(document.createTextNode(" "));
 
             info.append(
-
-                node("span", money(p.mrp), "mrp")
-
+                node("span",money(p.mrp),"mrp")
             );
 
             info.append(
-
                 node(
-
                     "p",
-
                     Math.round(
-
                         (1 - p.price / p.mrp) * 100
-
                     ) + "% OFF",
-
                     "discount"
-
                 )
-
             );
-
         }
 
+        // SHIPPING CHARGES BELOW PRICE
+
+        info.append(
+            node("p",SHIPPING_NOTE,"shipping-note")
+        );
+
         const unavailable =
-
             p.stock !== undefined &&
-
             Number(p.stock) <= 0;
 
         if (unavailable) {
-
             info.append(
-
-                node("p", "Out of stock", "small")
-
+                node("p","Out of stock","small")
             );
-
         }
 
-        const actions = node(
-
-            "div",
-
-            undefined,
-
-            "actions"
-
-        );
+        const actions = node("div",undefined,"actions");
 
         const add = button(
-
             "Add to Cart",
-
             "btn secondary",
-
             () => addToCart(p.id)
-
         );
 
         add.disabled = unavailable;
 
         actions.append(
-
             add,
 
             button(
-
                 "View Details",
-
                 "btn",
-
                 () => openProduct(p.id)
-
             )
-
         );
 
         info.append(actions);
 
-        // NEW SHARE PRODUCT BUTTON
-
         info.append(
-
             button(
-
                 "↗ Share Product",
-
                 "share-button",
-
                 () => shareProduct(p.id)
-
             )
-
         );
 
         card.append(info);
-
         container.append(card);
-
     });
-
 }
 
-// YOUTUBE LINK VALIDATION
+// YOUTUBE VALIDATION
 
 function youtubeId(url) {
-
     try {
-
         const u = new URL(url);
-
         let id = "";
 
         if (u.hostname === "youtu.be") {
-
             id = u.pathname.slice(1);
 
         } else if ([
-
             "youtube.com",
-
             "www.youtube.com",
-
             "m.youtube.com"
-
         ].includes(u.hostname)) {
 
             id = u.searchParams.get("v") ||
-
                 u.pathname.split("/").pop();
-
         }
 
         return /^[A-Za-z0-9_-]{11}$/.test(id)
-
             ? id
-
             : "";
 
     } catch {
-
         return "";
-
     }
-
 }
 
-// PRODUCT DETAIL WINDOW
+// PRODUCT DETAILS
 
 function openProduct(id) {
-
     const p = products.find(x => x.id === id);
 
     if (!p) return;
@@ -1691,86 +1395,44 @@ function openProduct(id) {
 
     dialog.replaceChildren();
 
-    const head = node(
-
-        "div",
-
-        undefined,
-
-        "dialog-head"
-
-    );
+    const head = node("div",undefined,"dialog-head");
 
     head.append(
-
-        node("h2", "Product Details"),
-
-        button("×", "close", () => dialog.close())
-
+        node("h2","Product Details"),
+        button("×","close",() => dialog.close())
     );
 
-    const layout = node(
-
-        "div",
-
-        undefined,
-
-        "detail-grid"
-
-    );
+    const layout = node("div",undefined,"detail-grid");
 
     const media = node("div");
 
     const list = pictures(p);
 
     const mainImage = image(
-
         list[0],
-
         p.name,
-
         "detail-image"
-
     );
 
     media.append(mainImage);
 
-    const thumbnails = node(
-
-        "div",
-
-        undefined,
-
-        "thumbs"
-
-    );
+    const thumbnails = node("div",undefined,"thumbs");
 
     list.forEach(src => {
-
-        const thumb = button("", "", () => {
-
+        const thumb = button("","",() => {
             const url = safeImage(src);
 
             if (url) mainImage.src = url;
-
         });
 
         thumb.setAttribute(
-
             "aria-label",
-
             "View product image"
-
         );
 
-        thumb.append(
-
-            image(src, p.name)
-
-        );
+        thumb.append(image(src,p.name));
 
         thumbnails.append(thumb);
-
     });
 
     media.append(thumbnails);
@@ -1778,119 +1440,84 @@ function openProduct(id) {
     const video = youtubeId(p.video || "");
 
     if (video) {
-
-        const link = node("a", "Watch Product Video");
+        const link = node("a","Watch Product Video");
 
         link.href =
-
             "https://www.youtube.com/watch?v=" + video;
 
         link.target = "_blank";
-
         link.rel = "noopener noreferrer";
 
         media.append(link);
-
     }
 
     const info = node("div");
 
     info.append(
-
-        node("div", p.cat || "", "small"),
-
-        node("h2", p.name),
-
-        node("div", money(p.price), "price")
-
+        node("div",p.cat || "","small"),
+        node("h2",p.name),
+        node("div",money(p.price),"price")
     );
 
     if (Number(p.mrp) > Number(p.price)) {
-
         info.append(
-
-            node("p", money(p.mrp), "mrp"),
+            node("p",money(p.mrp),"mrp"),
 
             node(
-
                 "p",
-
                 Math.round(
-
                     (1 - p.price / p.mrp) * 100
-
                 ) + "% OFF",
-
                 "discount"
-
             )
-
         );
-
     }
 
-    const description = node("p", p.desc || "");
+    // SHIPPING CHARGES IN PRODUCT DETAILS
+
+    info.append(
+        node("p",SHIPPING_NOTE,"shipping-note")
+    );
+
+    const description = node("p",p.desc || "");
 
     description.style.whiteSpace = "pre-line";
 
     info.append(description);
 
-    const actions = node("div", undefined, "actions");
+    const actions = node("div",undefined,"actions");
 
     const add = button(
-
         "Add to Cart",
-
         "btn secondary",
-
         () => addToCart(p.id)
-
     );
 
     const buy = button(
-
         "Buy Now",
-
         "btn",
-
         () => {
-
             if (changeQty(p.id,1)) {
-
                 dialog.close();
-
                 $("cart-dialog").showModal();
-
             }
-
         }
-
     );
 
     add.disabled = buy.disabled =
-
         p.stock !== undefined &&
-
         Number(p.stock) <= 0;
 
     actions.append(add,buy);
 
     info.append(actions);
 
-    // SHARE OPTION IN PRODUCT DETAILS
-
     info.append(
-
         button(
-
             "↗ Share Product",
-
             "share-button",
-
             () => shareProduct(p.id)
-
         )
-
     );
 
     layout.append(media,info);
@@ -1898,149 +1525,98 @@ function openProduct(id) {
     dialog.append(head,layout);
 
     if (!dialog.open) {
-
         dialog.showModal();
-
     }
-
 }
 
-// DIRECT PRODUCT URL
+// PRODUCT LINK
 
 function productURL(id) {
+    const url = new URL("/",location.origin);
 
-    const url = new URL("/", location.origin);
-
-    url.searchParams.set("product", id);
+    url.searchParams.set("product",id);
 
     return url.href;
-
 }
 
-// SHARE PRODUCT DIALOG
+// PRODUCT SHARING
 
 function shareProduct(id) {
-
     const p = products.find(x => x.id === id);
 
     if (!p) {
-
         return notify("Product unavailable.");
-
     }
 
     shareSelection = {
-
         title: p.name,
 
         text:
-
             p.name + " — " + money(p.price) +
-
             "\nAvailable at Anandi Traders",
 
         url: productURL(p.id)
-
     };
 
     $("share-name").textContent =
-
         p.name + " — " + money(p.price);
 
     $("share-link").value = shareSelection.url;
 
     $("native-share").hidden =
-
         typeof navigator.share !== "function";
 
     $("share-dialog").showModal();
-
 }
 
-// SHARE PRODUCT ON WHATSAPP
-
 $("share-whatsapp").onclick = () => {
-
     if (!shareSelection) return;
 
     const message =
-
         shareSelection.text +
-
         "\n\n" +
-
         shareSelection.url;
 
     window.open(
-
         "https://wa.me/?text=" +
-
-            encodeURIComponent(message),
-
+        encodeURIComponent(message),
         "_blank",
-
         "noopener,noreferrer"
-
     );
-
 };
 
-// SHARE PRODUCT ON FACEBOOK
-
 $("share-facebook").onclick = () => {
-
     if (!shareSelection) return;
 
     window.open(
-
         "https://www.facebook.com/sharer/sharer.php?u=" +
-
-            encodeURIComponent(shareSelection.url),
-
+        encodeURIComponent(shareSelection.url),
         "_blank",
-
         "noopener,noreferrer"
-
     );
-
 };
 
-// SHARE TO OTHER MOBILE APPS
-
 $("native-share").onclick = async () => {
-
     if (!shareSelection || !navigator.share) return;
 
     try {
-
         await navigator.share(shareSelection);
 
         notify("Sharing handed over to your device.");
 
     } catch (error) {
-
         if (error.name !== "AbortError") {
-
             notify("Unable to share. Try Copy Product Link.");
-
         }
-
     }
-
 };
 
-// COPY PRODUCT LINK
-
 $("copy-link").onclick = async () => {
-
     if (!shareSelection) return;
 
     try {
-
         await navigator.clipboard.writeText(
-
             shareSelection.url
-
         );
 
         notify("Product link copied!");
@@ -2048,41 +1624,29 @@ $("copy-link").onclick = async () => {
         $("share-dialog").close();
 
     } catch {
-
         $("share-link").select();
 
         notify("Copy the selected link manually.");
-
     }
-
 };
 
-// CART MANAGEMENT
+// SHOPPING CART
 
 function cartLines() {
-
     return cart.map(item => ({
-
         ...item,
 
         product: products.find(
-
             p => p.id === item.id
-
         )
 
     })).filter(item => item.product);
-
 }
 
 function renderCart() {
-
     $("count").textContent = cart.reduce(
-
         (sum,item) => sum + item.qty,
-
         0
-
     );
 
     const container = $("cart-items");
@@ -2092,217 +1656,132 @@ function renderCart() {
     const lines = cartLines();
 
     if (!lines.length) {
-
         container.append(
-
-            node("p", "Your cart is empty.", "empty")
-
+            node("p","Your cart is empty.","empty")
         );
-
     }
 
     lines.forEach(item => {
-
         const p = item.product;
 
-        const row = node(
-
-            "div",
-
-            undefined,
-
-            "cart-item"
-
-        );
+        const row = node("div",undefined,"cart-item");
 
         row.append(
-
-            image(pictures(p)[0], p.name)
-
+            image(pictures(p)[0],p.name)
         );
 
-        const info = node(
-
-            "div",
-
-            undefined,
-
-            "cart-info"
-
-        );
+        const info = node("div",undefined,"cart-info");
 
         info.append(
-
-            node("strong", p.name),
-
-            node("div", money(p.price * item.qty))
-
+            node("strong",p.name),
+            node("div",money(p.price * item.qty))
         );
 
-        const qty = node("div", undefined, "qty");
+        const qty = node("div",undefined,"qty");
 
         qty.append(
+            button("−","",() => changeQty(item.id,-1)),
 
-            button("−", "", () =>
+            node("span",item.qty),
 
-                changeQty(item.id,-1)
-
-            ),
-
-            node("span", item.qty),
-
-            button("+", "", () =>
-
-                changeQty(item.id,1)
-
-            )
-
+            button("+","",() => changeQty(item.id,1))
         );
 
         info.append(qty);
 
         row.append(
-
             info,
 
             button(
-
                 "Remove",
-
                 "btn secondary",
 
                 () => {
-
                     cart = cart.filter(
-
                         x => x.id !== item.id
-
                     );
 
                     saveCart();
-
                     renderCart();
-
                 }
-
             )
-
         );
 
         container.append(row);
-
     });
 
     const subtotal = lines.reduce(
-
         (sum,item) =>
-
             sum + Number(item.product.price) * item.qty,
-
         0
-
     );
 
     const shipping = lines.length
-
         ? Number($("shipping").value || 0)
-
         : 0;
 
     $("total").textContent =
-
         money(subtotal + shipping);
-
 }
 
-// CLEAN WHATSAPP NUMBER
+// WHATSAPP NUMBER
 
 function cleanNumber(value) {
-
     let number = String(value || "").replace(/\D/g,"");
 
     if (number.length === 10) {
-
         number = "91" + number;
-
     }
 
     return number;
-
 }
 
-// WHATSAPP CHECKOUT
-
 function sendWhatsApp(message) {
-
     if (!/^[1-9][0-9]{10,14}$/.test(storeWhatsApp)) {
-
         return notify("Store WhatsApp number not configured.");
-
     }
 
     window.location.href =
-
         "https://wa.me/" +
-
         storeWhatsApp +
-
         "?text=" +
-
         encodeURIComponent(message);
-
 }
 
-$("checkout").onsubmit = event => {
+// CHECKOUT
 
+$("checkout").onsubmit = event => {
     event.preventDefault();
 
     const lines = cartLines();
 
     if (!lines.length) {
-
         return notify("Your cart is empty.");
-
     }
 
     if (!$("shipping").value) {
-
         return notify("Select delivery location.");
-
     }
 
     if (
-
         lines.some(item =>
-
             item.product.stock !== undefined &&
-
             item.qty > Number(item.product.stock)
-
         )
-
     ) {
-
         return notify("Please update product quantities.");
-
     }
 
     const subtotal = lines.reduce(
-
         (sum,item) =>
-
             sum + Number(item.product.price) * item.qty,
-
         0
-
     );
 
     const shipping = Number($("shipping").value);
 
     const message = [
-
         "*New Order Request — Anandi Traders*",
-
         "",
 
         "Customer: " + $("customer-name").value.trim(),
@@ -2314,13 +1793,9 @@ $("checkout").onsubmit = event => {
         "",
 
         ...lines.map(item =>
-
             item.product.name +
-
             " × " + item.qty +
-
             " — " + money(item.product.price * item.qty)
-
         ),
 
         "",
@@ -2330,7 +1805,6 @@ $("checkout").onsubmit = event => {
         "Estimated Delivery: " + money(shipping),
 
         "*Estimated Total: " +
-
             money(subtotal + shipping) + "*",
 
         "",
@@ -2340,175 +1814,116 @@ $("checkout").onsubmit = event => {
     ].join("\n");
 
     sendWhatsApp(message);
-
 };
 
-// REQUEST QUOTE
+// QUOTATION REQUEST
 
 $("quote-open").onclick = () => {
-
     const select = $("q-product");
 
     select.replaceChildren(
-
         new Option("General Inquiry","General Inquiry"),
-
         new Option("Bulk Order","Bulk Order")
-
     );
 
     products.forEach(p => {
-
         select.append(
-
             new Option(p.name,p.name)
-
         );
-
     });
 
     $("quote-dialog").showModal();
-
 };
 
 $("quote-form").onsubmit = event => {
-
     event.preventDefault();
 
     const message = [
-
         "*New Quotation Request — Anandi Traders*",
-
         "",
-
         "Name: " + $("q-name").value.trim(),
-
         "Phone: " + $("q-phone").value,
-
         "Product: " + $("q-product").value,
-
         "Requirements: " + $("q-message").value.trim()
 
     ].join("\n");
 
     sendWhatsApp(message);
-
 };
 
-// SOCIAL MEDIA FOOTER LINKS
+// SOCIAL MEDIA LINKS
 
 function renderSocialLinks() {
+    const insta = String(socialSettings.instagram || "");
 
-    const insta = String(
-
-        socialSettings.instagram || ""
-
-    );
-
-    const facebook = String(
-
-        socialSettings.facebook || ""
-
-    );
+    const facebook = String(socialSettings.facebook || "");
 
     const wa = cleanNumber(
-
         socialSettings.whatsapp || storeWhatsApp
-
     );
 
     const instagramLink = $("social-instagram");
-
     const facebookLink = $("social-facebook");
-
     const whatsappLink = $("social-whatsapp");
 
     instagramLink.hidden =
-
         !/^[a-zA-Z0-9_.]{1,30}$/.test(insta);
 
     if (!instagramLink.hidden) {
-
         instagramLink.href =
-
             "https://www.instagram.com/" +
-
             encodeURIComponent(insta) + "/";
-
     }
 
     facebookLink.hidden =
-
         !/^[a-zA-Z0-9._-]{1,100}$/.test(facebook);
 
     if (!facebookLink.hidden) {
-
         facebookLink.href = /^\d+$/.test(facebook)
 
             ? "https://www.facebook.com/profile.php?id=" +
-
                 facebook
 
             : "https://www.facebook.com/" +
-
                 encodeURIComponent(facebook);
-
     }
 
     whatsappLink.hidden =
-
         !/^[1-9][0-9]{10,14}$/.test(wa);
 
     if (!whatsappLink.hidden) {
-
-        whatsappLink.href = "https://wa.me/" + wa;
-
+        whatsappLink.href =
+            "https://wa.me/" + wa;
     }
-
 }
 
 // BUTTON EVENTS
 
 $("search").oninput = renderProducts;
-
 $("sort").onchange = renderProducts;
-
 $("subcategory").onchange = renderProducts;
-
 $("shipping").onchange = renderCart;
 
 $("cart-open").onclick = () => {
-
     $("cart-dialog").showModal();
-
 };
 
 $("explore").onclick = () => {
-
     $("shop").scrollIntoView({
-
         behavior: "smooth"
-
     });
-
 };
 
 document.querySelectorAll("[data-close]")
-
     .forEach(button => {
-
         button.onclick = () => {
-
             $(button.dataset.close).close();
-
         };
-
     });
 
-// LIVE FIREBASE STORE SETTINGS
+// LIVE WEBSITE SETTINGS
 
 onValue(ref(db,"publicSettings"),snapshot => {
-
     const settings = snapshot.val() || {};
 
     const name = settings.name || "Anandi Traders";
@@ -2516,29 +1931,22 @@ onValue(ref(db,"publicSettings"),snapshot => {
     document.title = name + " | Online Store";
 
     $("brand").textContent = name;
-
     $("store-title").textContent = name;
-
     $("footer-name").textContent = name;
 
     $("store-desc").textContent =
-
         settings.desc || "Explore our catalogue.";
 
     $("about").textContent = settings.about || "";
 
     $("contact-wa").textContent = settings.wa
-
         ? "WhatsApp: " + settings.wa
-
         : "";
 
     $("contact-email").textContent =
-
         settings.email || "";
 
     $("contact-address").textContent =
-
         settings.addr || "";
 
     storeWhatsApp = cleanNumber(settings.wa);
@@ -2547,139 +1955,99 @@ onValue(ref(db,"publicSettings"),snapshot => {
 
     $("logo").hidden = !logo;
 
-    if (logo) $("logo").src = logo;
+    if (logo) {
+        $("logo").src = logo;
+    }
 
     renderSocialLinks();
 
 },() => {
-
     notify("Unable to load store settings.");
-
 });
 
 // LIVE SOCIAL MEDIA SETTINGS
 
 onValue(ref(db,"socialLinks"),snapshot => {
-
     socialSettings = snapshot.val() || {};
 
     renderSocialLinks();
 
-},() => {
+},() => {});
 
-    // Keep the storefront working if social settings
-    // are not configured.
-
-});
-
-// LIVE PRODUCT CATEGORIES
+// LIVE CATEGORIES
 
 onValue(ref(db,"categories"),snapshot => {
-
     categories = Object.values(
-
         snapshot.val() || {}
 
     ).filter(value => typeof value === "string");
 
     renderCategories();
-
     renderProducts();
 
 },() => {
-
     notify("Unable to load categories.");
-
 });
 
-// LIVE PRODUCTS
+// LIVE PRODUCT CATALOGUE
 
 onValue(ref(db,"catalog"),snapshot => {
 
     products = Object.entries(
-
         snapshot.val() || {}
 
     ).filter(([id,p]) =>
-
         p && typeof p === "object"
 
     ).map(([id,p]) => ({
-
         ...p,
-
         id,
-
         price: Number(p.price)
 
     })).filter(p =>
-
         p.name &&
-
         Number.isFinite(p.price) &&
-
         p.price >= 0
-
     );
 
     loaded = true;
 
     cart = cart.filter(item =>
-
         products.some(p => p.id === item.id)
-
     );
 
     saveCart();
 
     renderCategories();
-
     renderProducts();
-
     renderCart();
 
-    // OPEN SHARED PRODUCT AUTOMATICALLY
-
     const sharedId = new URLSearchParams(
-
         window.location.search
-
     ).get("product");
 
     if (
-
         sharedId &&
-
         !sharedProductOpened &&
-
         products.some(p => p.id === sharedId)
-
     ) {
-
         sharedProductOpened = true;
 
         openProduct(sharedId);
-
     }
 
 },() => {
-
     $("result-count").textContent =
-
         "Unable to load products. Please try again.";
-
 });
 
-// INITIAL WEBSITE RENDER
+// INITIAL RENDER
 
 renderCategories();
-
 renderProducts();
-
 renderCart();
 
 </script>
 
 </body>
-
 </html>
