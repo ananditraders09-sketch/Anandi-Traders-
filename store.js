@@ -1,4 +1,5 @@
 import {config,initializeApp,getDatabase,ref,set,push,onValue,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail,$,el,btn,obj,entries,money,photos,pic,safeImage,storage,saveLocal,pinRate,discount,statuses,defaultPhotos,printPage} from "./shared.js";
+import {updateProfile,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 const app=initializeApp(config,"customer"),db=getDatabase(app),auth=getAuth(app);
 let products={},extras={},settings={},configStore={},reviews={},social={},cats=[],category="",user=null,myOrders={},myRequests={},orderStops=[],bannerIndex=0,loaded=false,openedShared=false;
 let cart=storage("anandi-cart",[]),wish=storage("anandi-wishlist",[]),recent=storage("anandi-recent",[]),comparisons=storage("anandi-compare",[]),coupon="",pin="",toastTimer,cartBusy=false;
@@ -32,8 +33,112 @@ function showCompare(){const d=show("list-dialog","Compare products"),list=compa
 function orderLines(){return cart.map(x=>({...x,p:getProduct(x.id)})).filter(x=>x.p)}
 function showCart(){const d=show("cart-dialog","Shopping Cart"),lines=orderLines();if(!lines.length)return d.append(el("p","Cart is empty.","empty"));for(const x of lines){const row=el("div",undefined,"item"),info=el("div",undefined,"grow");info.append(el("strong",x.p.name),el("div",x.variant||""),el("div",money(x.p.price*x.qty)));row.append(pic(photos(x.p)[0],x.p.name),info,action("−",()=>{const z=cart.find(z=>z.id===x.id&&z.variant===x.variant);if(--z.qty<=0)cart=cart.filter(a=>a!==z);save();showCart()}),el("span",x.qty),action("+",()=>{add(x.id,x.variant);showCart()}));d.append(row)}const subtotal=lines.reduce((s,x)=>s+x.p.price*x.qty,0);const [pl,pi]=field("Delivery PIN code","text",pin,true);pi.pattern="[1-9][0-9]{5}";pi.maxLength=6;pi.inputMode="numeric";const [cl,ci]=field("Coupon code","text",coupon);const [nl,ni]=field("Full name","text","",true),[tl,ti]=field("Phone number","tel","",true),[al,ai]=field("Delivery address","textarea","",true);ti.pattern="[0-9]{10}";ni.maxLength=100;ti.maxLength=10;ai.maxLength=500;const summary=el("div",undefined,"panel");const f=el("form");f.append(pl,cl,summary,nl,tl,al);function totals(){pin=pi.value.trim();coupon=ci.value.trim().toUpperCase();const rate=pinRate(pin,configStore),off=discount(coupon,subtotal,configStore.coupons);summary.replaceChildren(el("p","Subtotal: "+money(subtotal)),el("p","Coupon discount: "+money(off)+(coupon&&!off?" (not applicable)":"")),el("p","Estimated delivery: "+(rate===null?"Enter PIN":money(rate))),el("strong","Estimated total: "+money(subtotal-off+(rate||0))),el("p","Final price and serviceability are confirmed by the store.","small"))}pi.oninput=ci.oninput=totals;totals();const submit=el("button","Request Order","btn");submit.type="submit";f.append(submit,action("Request on WhatsApp",()=>{if(!f.reportValidity())return;const rate=pinRate(pi.value,configStore);const msg=["Order request",...lines.map(x=>x.p.name+" "+(x.variant||"")+" × "+x.qty),"PIN: "+pin,"Estimated total: "+money(subtotal-discount(coupon,subtotal,configStore.coupons)+(rate||0)),"Name: "+ni.value,"Phone: "+ti.value,"Address: "+ai.value].join("\n");sendWA(msg)}));f.onsubmit=async e=>{e.preventDefault();if(cartBusy)return;if(!user?.emailVerified)return showAccount();if(lines.some(x=>cart.filter(z=>z.id===x.id).reduce((n,z)=>n+z.qty,0)>stock(x.p)))return notify("Not enough stock.");if(pinRate(pi.value,configStore)===null)return notify("Invalid PIN.");cartBusy=true;submit.disabled=true;try{const r=push(ref(db,"customerOrders/"+user.uid));await set(r,{customer:ni.value.trim(),phone:ti.value.trim(),address:ai.value.trim(),pin:pi.value.trim(),coupon:coupon.slice(0,30),items:lines.map(x=>({id:x.id,variant:x.variant||"",qty:x.qty})),status:"Requested",createdAt:Date.now()});cart=[];save();d.close();notify("Order request "+r.key+" received. Await store confirmation.");showAccount()}catch{notify("Order request failed. Check Firebase rules.")}finally{cartBusy=false;submit.disabled=false}};d.append(f)}
 function sendWA(text){let n=String(settings.wa||social.whatsapp||"").replace(/\D/g,"");if(n.length===10)n="91"+n;if(!/^[1-9]\d{10,14}$/.test(n))return notify("Store WhatsApp not configured.");window.open("https://wa.me/"+n+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer")}
-function authError(e){return /too-many/.test(e?.code)?"Too many attempts. Try later.":"Account request failed. Check email/password and Firebase settings."}
-function showAccount(){const d=show("account-dialog","Customer Account");if(!user){const [em,e]=field("Email","email","",true),[pw,p]=field("Password","password","",true),f=el("form");p.minLength=6;const login=el("button","Login","btn");login.type="submit";f.append(em,pw,login,action("Create account",async()=>{if(!f.reportValidity())return;try{const c=await createUserWithEmailAndPassword(auth,e.value,p.value);await sendEmailVerification(c.user);notify("Verification email sent.");showAccount()}catch(x){notify(authError(x))}}),action("Reset password",async()=>{if(!e.validity.valid||!e.value)return notify("Enter email.");try{await sendPasswordResetEmail(auth,e.value);notify("If registered, reset instructions will be sent.")}catch{notify("Unable to send reset email.")}}));f.onsubmit=async ev=>{ev.preventDefault();try{await signInWithEmailAndPassword(auth,e.value,p.value);showAccount()}catch(x){notify(authError(x))}};d.append(f);return}d.append(el("p","Signed in"),action("Log out",()=>signOut(auth)));if(!user.emailVerified){d.append(el("p","Verify your email to place orders and review products."),btn("Resend verification",async()=>{try{await sendEmailVerification(user);notify("Verification sent")}catch{notify("Please wait before trying again")}}),action("I've verified my email",async()=>{await user.reload();await user.getIdToken(true);user=auth.currentUser;showAccount()}));return}d.append(el("h3","Your Orders"));if(!Object.keys(myOrders).length)d.append(el("p","No orders yet.","small"));entries(myOrders).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).forEach(([id,o])=>{const x=el("div",undefined,"panel");x.append(el("strong","Order "+id),el("p",o.status,"status"),el("p",new Date(o.createdAt||0).toLocaleDateString()),el("p",o.tracking||"Tracking not assigned yet."));if(o.total!==undefined)x.append(el("p","Confirmed total: "+money(o.total)));const stages=statuses.slice(0,6),i=stages.indexOf(o.status);if(i>=0)x.append(el("p",stages.map((s,j)=>(j<=i?"✓ ":"○ ")+s).join("  →  "),"small"));if(o.status==="Delivered"||o.status==="Confirmed"||o.status==="Packed"||o.status==="Shipped"||o.status==="Out for delivery")x.append(action("Print order summary",()=>printPage("Anandi Traders — Order "+id,[o.customer,...Object.values(obj(o.confirmedItems)).map(i=>i.name+" × "+i.qty+" "+money(i.price*i.qty)),"Total: "+money(o.total),"Status: "+o.status])));if(!["Cancelled","Returned"].includes(o.status))x.append(action(o.status==="Delivered"?"Request return":"Request cancellation",async()=>{if(!confirm("Submit this request to the store?"))return;try{await set(ref(db,"orderRequests/"+user.uid+"/"+id),{type:o.status==="Delivered"?"Return":"Cancel",createdAt:Date.now()});notify("Request sent for review.");}catch{notify("Unable to submit request.")}}));if(myRequests[id])x.append(el("p","Request: "+myRequests[id].type+" — "+(myRequests[id].decision||"Pending"),"small"));d.append(x)})}
+function authError(e){
+ const code=String(e?.code||"");
+ if(code.includes("too-many"))return "Too many attempts. Please try again later.";
+ if(code.includes("unauthorized-domain"))return "This website domain is not authorised in Firebase.";
+ if(code.includes("popup-blocked"))return "Allow pop-ups and try Google sign-in again.";
+ if(code.includes("popup-closed"))return "Google sign-in was cancelled.";
+ if(code.includes("account-exists-with-different-credential"))return "Use your existing login method for this email.";
+ if(code.includes("weak-password"))return "Choose a stronger password.";
+ if(code.includes("invalid-email"))return "Enter a valid email address.";
+ if(code.includes("network-request-failed"))return "Connection failed. Check your internet and try again.";
+ if(code.includes("operation-not-allowed"))return "This sign-in method is not enabled for this store.";
+ return "Account request unsuccessful. Check your details or use Reset password.";
+}
+let accountMode="login",accountBusy=false;
+async function googleLogin(button,message){
+ if(accountBusy)return;
+ accountBusy=true;button.disabled=true;message.textContent="";
+ try{
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  const result=await signInWithPopup(auth,provider);
+  user=result.user;accountMode="login";showAccount();
+ }catch(e){message.textContent=authError(e)}
+ finally{accountBusy=false;button.disabled=false}
+}
+function passwordField(label,autocomplete){
+ const [wrap,input]=field(label,"password","",true);
+ input.minLength=6;input.autocomplete=autocomplete;
+ const toggle=btn("Show password",()=>{
+  const shown=input.type==="text";
+  input.type=shown?"password":"text";
+  toggle.textContent=shown?"Show password":"Hide password";
+ },"ghost");
+ toggle.style.cssText="font-size:12px;padding:5px 9px;margin:-4px 0 10px";
+ toggle.setAttribute("aria-label","Toggle "+label.toLowerCase()+" visibility");
+ wrap.append(toggle);
+ return [wrap,input];
+}
+function showAccount(mode){
+ if(typeof mode==="string"&&["login","signup","reset"].includes(mode))accountMode=mode;
+ const d=show("account-dialog",user?"My Account":accountMode==="signup"?"Create your account":accountMode==="reset"?"Reset password":"Welcome back");
+ if(!user){
+  const tabs=el("div",undefined,"actions");
+  tabs.style.marginBottom="18px";
+  tabs.append(btn("Login",()=>showAccount("login"),accountMode==="login"?"btn":"ghost"),btn("Create account",()=>showAccount("signup"),accountMode==="signup"?"btn":"ghost"));
+  d.append(tabs);
+  if(accountMode!=="reset"){
+   const message=el("p","","small");message.setAttribute("role","alert");
+   const google=btn("Continue with Google",()=>googleLogin(google,message),"ghost");
+   google.style.cssText="width:100%;margin-bottom:8px";
+   d.append(google,message,el("p","OR CONTINUE WITH EMAIL","small"));
+  }
+  const form=el("form"),message=el("p","","small");
+  message.setAttribute("role","alert");message.style.color="var(--accent)";
+  const [emailWrap,email]=field("Email address","email","",true);
+  email.autocomplete="email";email.maxLength=254;email.placeholder="you@example.com";
+  const button=el("button",accountMode==="signup"?"Create Account":accountMode==="reset"?"Send reset link":"Login","btn");
+  button.type="submit";button.style.width="100%";
+  let fullName,password,confirmation;
+  if(accountMode==="signup"){
+   const [nWrap,n]=field("Full name","text","",true);fullName=n;n.autocomplete="name";n.maxLength=100;n.placeholder="Enter your name";
+   const [pw,p]=passwordField("Create password","new-password");password=p;p.placeholder="At least 6 characters";
+   const [cw,c]=passwordField("Confirm password","new-password");confirmation=c;c.placeholder="Re-enter password";
+   const clear=()=>{c.setCustomValidity("");message.textContent=""};p.oninput=c.oninput=clear;
+   form.append(nWrap,emailWrap,pw,cw);
+  }else if(accountMode==="reset"){
+   form.append(el("p","Enter your account email. If an account exists, password reset instructions will be sent.","small"),emailWrap);
+  }else{
+   const [pw,p]=passwordField("Password","current-password");password=p;
+   form.append(emailWrap,pw,btn("Forgot password?",()=>showAccount("reset"),"ghost"));
+  }
+  const submittedMode=accountMode;
+  form.append(message,button);
+  if(submittedMode==="signup")form.append(el("p","We will send a verification link to your email.","small"));
+  if(submittedMode==="reset")form.append(btn("Back to Login",()=>showAccount("login"),"ghost"));
+  form.onsubmit=async ev=>{
+   ev.preventDefault();if(accountBusy)return;
+   message.textContent="";
+   if(submittedMode==="signup"){
+    if(!fullName.value.trim()){message.textContent="Enter your full name.";fullName.focus();return}
+    if(password.value!==confirmation.value){confirmation.setCustomValidity("Passwords do not match.");confirmation.reportValidity();message.textContent="Passwords do not match.";return}
+   }
+   if(!form.reportValidity())return;
+   accountBusy=true;button.disabled=true;const original=button.textContent;button.textContent="Please wait…";
+   try{
+    if(submittedMode==="signup"){
+     const credential=await createUserWithEmailAndPassword(auth,email.value.trim(),password.value);
+     user=credential.user;
+     try{await updateProfile(credential.user,{displayName:fullName.value.trim()})}catch{notify("Account created. Name could not be saved.")}
+     try{await sendEmailVerification(credential.user);notify("Account created! Check your email for the verification link.")}
+     catch{notify("Account created. Use Resend verification to try again.")}
+     accountMode="login";showAccount();
+    }else if(submittedMode==="reset"){
+     await sendPasswordResetEmail(auth,email.value.trim());
+     message.textContent="If the account exists, a reset link has been sent. Check your inbox and spam folder.";
+    }else{
+     const credential=await signInWithEmailAndPassword(auth,email.value.trim(),password.value);
+     user=credential.user;accountMode="login";showAccount();
+    }
+   }catch(e){
+    message.textContent=authError(e);
+   }finally{accountBusy=false;button.disabled=false;button.textContent=original;}
+  };
+  d.append(form);return;
+ }
+ d.append(el("p",user.displayName?"Hello, "+user.displayName:"Signed in"),action("Log out",()=>{accountMode="login";return signOut(auth)}));if(!user.emailVerified){d.append(el("p","Verify your email to place orders and review products."),btn("Resend verification",async()=>{try{await sendEmailVerification(user);notify("Verification sent")}catch{notify("Please wait before trying again")}}),action("I've verified my email",async()=>{try{await user.reload();await user.getIdToken(true);user=auth.currentUser;showAccount();if(!user?.emailVerified)notify("Email not verified yet. Open the verification link first.")}catch{notify("Unable to refresh verification. Try again.")}}));return}d.append(el("h3","Your Orders"));if(!Object.keys(myOrders).length)d.append(el("p","No orders yet.","small"));entries(myOrders).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).forEach(([id,o])=>{const x=el("div",undefined,"panel");x.append(el("strong","Order "+id),el("p",o.status,"status"),el("p",new Date(o.createdAt||0).toLocaleDateString()),el("p",o.tracking||"Tracking not assigned yet."));if(o.total!==undefined)x.append(el("p","Confirmed total: "+money(o.total)));const stages=statuses.slice(0,6),i=stages.indexOf(o.status);if(i>=0)x.append(el("p",stages.map((s,j)=>(j<=i?"✓ ":"○ ")+s).join("  →  "),"small"));if(o.status==="Delivered"||o.status==="Confirmed"||o.status==="Packed"||o.status==="Shipped"||o.status==="Out for delivery")x.append(action("Print order summary",()=>printPage("Anandi Traders — Order "+id,[o.customer,...Object.values(obj(o.confirmedItems)).map(i=>i.name+" × "+i.qty+" "+money(i.price*i.qty)),"Total: "+money(o.total),"Status: "+o.status])));if(!["Cancelled","Returned"].includes(o.status))x.append(action(o.status==="Delivered"?"Request return":"Request cancellation",async()=>{if(!confirm("Submit this request to the store?"))return;try{await set(ref(db,"orderRequests/"+user.uid+"/"+id),{type:o.status==="Delivered"?"Return":"Cancel",createdAt:Date.now()});notify("Request sent for review.");}catch{notify("Unable to submit request.")}}));if(myRequests[id])x.append(el("p","Request: "+myRequests[id].type+" — "+(myRequests[id].decision||"Pending"),"small"));d.append(x)})}
 onAuthStateChanged(auth,u=>{orderStops.forEach(s=>s());orderStops=[];user=u;myOrders={};myRequests={};$("account").textContent=u?"My Account":"Account";if(u){orderStops=[watch("customerOrders/"+u.uid,x=>{const old=myOrders;myOrders=obj(x);for(const [id,o] of entries(myOrders))if(old[id]&&old[id].status!==o.status)notify("Order "+id+" · "+o.status);if($("account-dialog").open)showAccount()}),watch("orderRequests/"+u.uid,x=>{myRequests=obj(x);if($("account-dialog").open)showAccount()})]}if($("account-dialog").open)showAccount()});
 $("quote").onclick=()=>{const d=show("quote-dialog","Request a Quote"),[n,ni]=field("Name","text","",true),[r,ri]=field("Requirements","textarea","",true),f=el("form"),b=el("button","Send request on WhatsApp","btn");f.append(n,r,b);f.onsubmit=e=>{e.preventDefault();sendWA("Quote request\n"+ni.value+"\n"+ri.value)};d.append(f)};
 function policyLinks(){const box=$("policies");box.replaceChildren();for(const [key,title] of [["privacy","Privacy Policy"],["returns","Return & Refund Policy"],["shipping","Shipping Policy"]])box.append(btn(title,()=>{const d=show("policy-dialog",title);d.append(el("p",configStore.policies?.[key]||"Please contact Anandi Traders for the current policy."))},"ghost"))}
