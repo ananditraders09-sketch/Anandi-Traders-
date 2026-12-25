@@ -3,8 +3,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Anandi Traders | Admin Panel</title>
+
+<!-- ANIMATED DRAG AND DROP LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -12,7 +15,6 @@
 :root{
     --primary:#ea580c;
     --dark:#18181b;
-    --light:#ffedd5;
     --border:#e7e5e4;
 }
 
@@ -24,7 +26,6 @@ body{
 }
 
 button,input,select,textarea{font:inherit}
-
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 
@@ -58,14 +59,8 @@ label{
 }
 
 .btn:hover{background:#c2410c}
-
-.secondary{
-    background:#ffedd5;
-    color:#9a3412;
-}
-
+.secondary{background:#ffedd5;color:#9a3412}
 .secondary:hover{background:#fed7aa}
-
 .danger{background:#dc2626;color:white}
 .danger:hover{background:#b91c1c}
 
@@ -136,10 +131,7 @@ nav{
     font-weight:bold;
 }
 
-main{
-    min-width:0;
-    flex:1;
-}
+main{min-width:0;flex:1}
 
 header{
     background:white;
@@ -190,10 +182,7 @@ header h2{margin:0}
     padding:22px;
 }
 
-.stat p{
-    font-size:13px;
-    color:#78716c;
-}
+.stat p{font-size:13px;color:#78716c}
 
 .stat strong{
     font-size:27px;
@@ -221,17 +210,10 @@ th,td{
     font-size:14px;
 }
 
-th{
-    background:#fff7ed;
-    color:#9a3412;
-}
+th{background:#fff7ed;color:#9a3412}
 
 td button{margin:3px}
-
-td select{
-    margin:0;
-    min-width:130px;
-}
+td select{margin:0;min-width:130px}
 
 .preview{
     display:flex;
@@ -248,86 +230,162 @@ td select{
     border-radius:8px;
 }
 
-/* NEW IMAGE UPLOAD AREA */
+/* PROFESSIONAL IMAGE UPLOAD AREA */
+
+.gallery-section{
+    margin-top:10px;
+    padding:16px;
+    border:1px solid #e7e5e4;
+    border-radius:12px;
+    background:#fafafa;
+}
+
+.gallery-header{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+}
+
+.gallery-header strong{font-size:15px}
+
+.gallery-counter{
+    background:#ffedd5;
+    color:#9a3412;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
 
 .drop-zone{
-    background:#fff7ed;
     border:2px dashed #fdba74;
-    border-radius:14px;
-    padding:22px 14px;
+    border-radius:12px;
+    background:#fff7ed;
+    padding:22px 12px;
     text-align:center;
-    margin:10px 0 14px;
     transition:.2s;
 }
 
 .drop-zone.drag-over{
     background:#ffedd5;
     border-color:#ea580c;
-    transform:scale(1.01);
 }
 
-.drop-zone input{
-    background:white;
-    margin-bottom:0;
+.upload-icon{
+    font-size:30px;
+    color:#ea580c;
+    margin-bottom:8px;
 }
 
-.drop-zone h4{
-    margin:0 0 6px;
-    color:#c2410c;
+.drop-zone strong{
+    display:block;
+    color:#9a3412;
+    margin-bottom:6px;
 }
 
-.image-summary{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:8px;
-    flex-wrap:wrap;
-    font-size:12px;
+.drop-zone p{
+    margin:6px 0 12px;
     color:#78716c;
-    margin-bottom:12px;
+    font-size:12px;
 }
 
-/* DRAG AND DROP IMAGE GALLERY */
+.upload-button{
+    display:inline-block;
+    background:#ea580c;
+    color:white;
+    padding:10px 16px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.upload-button.disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+#p-images{
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+}
+
+/* LIVE ANIMATED SORTABLE GALLERY */
 
 .image-gallery{
     display:grid;
     grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
     gap:12px;
-    margin:14px 0 20px;
+    margin:16px 0;
 }
 
 .gallery-card{
     position:relative;
-    min-width:0;
     background:white;
     border:2px solid #e7e5e4;
-    border-radius:12px;
+    border-radius:10px;
+    min-width:0;
     overflow:hidden;
-    cursor:grab;
-    transition:border-color .15s,opacity .15s;
+    user-select:none;
+    -webkit-user-select:none;
 }
 
 .gallery-card.cover{
     border-color:#ea580c;
 }
 
-.gallery-card.dragging{
-    opacity:.4;
+.drag-surface{
+    position:relative;
+    cursor:grab;
+    touch-action:none;
+}
+
+.drag-surface:active{
     cursor:grabbing;
 }
 
-.gallery-card.drop-target{
-    border-color:#ea580c;
-    outline:3px solid #fed7aa;
-}
-
-.gallery-card img{
+.gallery-photo{
     display:block;
     width:100%;
-    height:115px;
+    height:135px;
+    padding:6px;
     object-fit:contain;
-    background:white;
     pointer-events:none;
+    background:white;
+}
+
+.drag-handle{
+    position:absolute;
+    top:6px;
+    left:6px;
+    background:#ffffffed;
+    border:1px solid #e7e5e4;
+    border-radius:5px;
+    padding:3px 7px;
+    color:#57534e;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.image-number{
+    position:absolute;
+    top:6px;
+    right:6px;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:#18181b;
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:11px;
+    font-weight:bold;
 }
 
 .image-badge{
@@ -336,7 +394,7 @@ td select{
     color:#57534e;
     font-size:11px;
     font-weight:bold;
-    padding:7px 5px;
+    padding:8px 5px;
     text-align:center;
 }
 
@@ -347,7 +405,6 @@ td select{
 
 .gallery-controls{
     display:flex;
-    justify-content:center;
     gap:4px;
     padding:7px;
 }
@@ -355,12 +412,12 @@ td select{
 .gallery-controls button{
     flex:1;
     border:0;
-    border-radius:5px;
-    background:#ffedd5;
-    color:#9a3412;
     padding:7px 3px;
-    font-size:12px;
+    background:#ffedd5;
+    border-radius:5px;
+    color:#9a3412;
     font-weight:bold;
+    font-size:13px;
 }
 
 .gallery-controls .remove-image{
@@ -368,14 +425,63 @@ td select{
     color:#b91c1c;
 }
 
+/* ANIMATED DRAG STYLES */
+
+.sortable-ghost{
+    opacity:.25!important;
+    background:#ffedd5!important;
+    border:2px dashed #ea580c!important;
+}
+
+.sortable-chosen{
+    border-color:#ea580c;
+    box-shadow:0 8px 22px #00000020;
+}
+
+.sortable-drag{
+    opacity:1!important;
+    cursor:grabbing!important;
+    box-shadow:0 12px 35px #0004!important;
+    z-index:9999!important;
+}
+
+.sortable-fallback{
+    opacity:.95!important;
+    cursor:grabbing!important;
+    z-index:9999!important;
+}
+
 .gallery-empty{
     grid-column:1/-1;
-    border:1px dashed #e7e5e4;
-    border-radius:10px;
-    padding:24px 12px;
+    padding:22px 10px;
+    text-align:center;
     color:#78716c;
     font-size:13px;
-    text-align:center;
+}
+
+.gallery-help{
+    font-size:12px;
+    color:#78716c;
+    line-height:1.6;
+}
+
+.gallery-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    font-size:12px;
+    color:#78716c;
+}
+
+.clear-images{
+    border:0;
+    background:transparent;
+    color:#b91c1c;
+    font-size:12px;
+    font-weight:bold;
+    padding:8px;
 }
 
 .row{
@@ -402,41 +508,32 @@ td select{
     background:#18181b;
     color:white;
     border-radius:9px;
-    z-index:100;
+    z-index:10000;
 }
 
 [hidden]{display:none!important}
 
 @media(max-width:1000px){
-    .stats{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:700px){
     .app{display:block}
     aside{width:100%}
     aside h2{margin:10px}
-
-    nav{
-        flex-direction:row;
-        overflow-x:auto;
-    }
-
+    nav{flex-direction:row;overflow-x:auto}
     .nav-btn{white-space:nowrap}
-
     .grid2{grid-template-columns:1fr}
-
     .content{padding:12px}
     .card{padding:16px}
     header{padding:16px}
 }
 </style>
-
 </head>
+
 <body>
 
-<!-- LOGIN SCREEN -->
+<!-- LOGIN -->
 
 <div class="login" id="login-screen">
 
@@ -447,14 +544,12 @@ td select{
         <p class="small">Secure Administrator Login</p>
 
         <label for="email">Email Address</label>
-
         <input id="email"
                type="email"
                autocomplete="username"
                required>
 
         <label for="password">Password</label>
-
         <input id="password"
                type="password"
                autocomplete="current-password"
@@ -505,8 +600,7 @@ td select{
                 Orders
             </button>
 
-            <a class="nav-btn promotion-nav"
-               href="promotion.html">
+            <a class="nav-btn promotion-nav" href="promotion.html">
                 Promotion Center
             </a>
 
@@ -521,9 +615,7 @@ td select{
                 View Website
             </a>
 
-            <button class="nav-btn" id="logout">
-                Logout
-            </button>
+            <button class="nav-btn" id="logout">Logout</button>
 
         </nav>
 
@@ -615,9 +707,7 @@ td select{
                id="inventory-search"
                placeholder="Search inventory...">
 
-        <button class="btn" id="new-product">
-            + Add Product
-        </button>
+        <button class="btn" id="new-product">+ Add Product</button>
 
     </div>
 
@@ -644,7 +734,7 @@ td select{
 
 </section>
 
-<!-- ADD AND EDIT PRODUCT -->
+<!-- PRODUCT EDITOR -->
 
 <section id="view-product" hidden>
 
@@ -679,86 +769,95 @@ td select{
             <div>
 
                 <label>Cost Price (₹)</label>
-
-                <input id="p-cost"
-                       type="number"
-                       min="0"
-                       step="0.01"
-                       required>
+                <input id="p-cost" type="number"
+                       min="0" step="0.01" required>
 
                 <label>Selling Price (₹)</label>
-
-                <input id="p-price"
-                       type="number"
-                       min="0"
-                       step="0.01"
-                       required>
+                <input id="p-price" type="number"
+                       min="0" step="0.01" required>
 
                 <label>MRP (₹)</label>
-
-                <input id="p-mrp"
-                       type="number"
-                       min="0"
-                       step="0.01">
+                <input id="p-mrp" type="number"
+                       min="0" step="0.01">
 
                 <label>Stock Quantity</label>
-
-                <input id="p-stock"
-                       type="number"
-                       min="0"
-                       step="1"
+                <input id="p-stock" type="number"
+                       min="0" step="1"
                        placeholder="Leave blank if not tracked">
 
-                <!-- NEW MULTIPLE IMAGE UPLOAD -->
+                <!-- PROFESSIONAL IMAGE GALLERY -->
 
-                <label for="p-images">Product Images</label>
+                <div class="gallery-section">
 
-                <div class="drop-zone" id="image-drop-zone">
+                    <div class="gallery-header">
 
-                    <h4>+ Add Product Images</h4>
+                        <strong>Product Images</strong>
 
-                    <p class="small">
-                        Drag and drop images here or select
-                        multiple files.
+                        <span class="gallery-counter" id="image-count">
+                            0 Images
+                        </span>
+
+                    </div>
+
+                    <div class="drop-zone" id="image-drop-zone">
+
+                        <div class="upload-icon">↑</div>
+
+                        <strong>Drag &amp; Drop Images Here</strong>
+
+                        <p>JPG, PNG or WebP • Multiple images</p>
+
+                        <label for="p-images"
+                               class="upload-button"
+                               id="upload-label">
+                            + Browse Images
+                        </label>
+
+                        <input id="p-images"
+                               type="file"
+                               accept="image/jpeg,image/png,image/webp"
+                               multiple>
+
+                    </div>
+
+                    <p class="gallery-help">
+                        Drag any photo to rearrange its position.
+                        The first image will be your main product photo.
                     </p>
 
-                    <input id="p-images"
-                           type="file"
-                           accept="image/jpeg,image/png,image/webp"
-                           multiple>
+                    <div class="image-gallery" id="image-preview"></div>
+
+                    <div class="gallery-footer">
+
+                        <span id="image-size">0 MB</span>
+
+                        <button type="button"
+                                class="clear-images"
+                                id="clear-images">
+                            Remove All Images
+                        </button>
+
+                    </div>
 
                 </div>
-
-                <div class="image-summary">
-
-                    <span id="image-count">0 images added</span>
-
-                    <span id="image-size">0 MB</span>
-
-                </div>
-
-                <p class="small">
-                    Drag images to rearrange them.
-                    Image 1 will be the main product photo.
-                    Use arrow buttons on mobile.
-                </p>
-
-                <div class="image-gallery"
-                     id="image-preview"></div>
 
             </div>
 
         </div>
 
-        <button class="btn" id="save-product">
-            Save Product
-        </button>
+        <div style="margin-top:20px">
 
-        <button type="button"
-                class="btn secondary"
-                id="cancel-edit">
-            Cancel
-        </button>
+            <button class="btn" id="save-product">
+                Save Product
+            </button>
+
+            <button type="button"
+                    class="btn secondary"
+                    id="cancel-edit">
+                Cancel
+            </button>
+
+        </div>
 
     </form>
 
@@ -776,13 +875,9 @@ td select{
 
             <label>New Category</label>
 
-            <input id="category-name"
-                   maxlength="80"
-                   required>
+            <input id="category-name" maxlength="80" required>
 
-            <button class="btn">
-                Add Category
-            </button>
+            <button class="btn">Add Category</button>
 
         </form>
 
@@ -803,12 +898,10 @@ td select{
         <div class="grid2">
 
             <div>
-
                 <label>Customer Name</label>
                 <input id="o-name" required>
 
                 <label>Phone Number</label>
-
                 <input id="o-phone"
                        type="tel"
                        pattern="[0-9]{10}"
@@ -816,30 +909,21 @@ td select{
 
                 <label>Items and Quantities</label>
                 <textarea id="o-items" required></textarea>
-
             </div>
 
             <div>
-
                 <label>Delivery Address</label>
                 <textarea id="o-address"></textarea>
 
                 <label>Total Revenue (₹)</label>
-
                 <input id="o-total"
-                       type="number"
-                       min="0"
-                       step="0.01"
-                       required>
+                       type="number" min="0"
+                       step="0.01" required>
 
                 <label>Total Direct Cost (₹)</label>
-
                 <input id="o-cost"
-                       type="number"
-                       min="0"
-                       step="0.01"
-                       required>
-
+                       type="number" min="0"
+                       step="0.01" required>
             </div>
 
         </div>
@@ -883,10 +967,7 @@ td select{
             <div>
 
                 <label>Website Name</label>
-
-                <input id="store-name"
-                       required
-                       maxlength="100">
+                <input id="store-name" required maxlength="100">
 
                 <label>Homepage Description</label>
                 <textarea id="store-desc"></textarea>
@@ -899,18 +980,15 @@ td select{
             <div>
 
                 <label>WhatsApp Number</label>
-
                 <input id="store-wa"
                        type="tel"
                        placeholder="91XXXXXXXXXX"
                        required>
 
                 <label>Business Email</label>
-
                 <input id="store-email" type="email">
 
                 <label>Business Address</label>
-
                 <textarea id="store-address"></textarea>
 
                 <label>Store Logo</label>
@@ -927,9 +1005,7 @@ td select{
 
         </div>
 
-        <button class="btn">
-            Save Website Settings
-        </button>
+        <button class="btn">Save Website Settings</button>
 
     </form>
 
@@ -965,6 +1041,7 @@ td select{
 </section>
 
         </div>
+
     </main>
 
 </div>
@@ -980,37 +1057,32 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
-    getDatabase,
-    ref,
-    get,
-    set,
-    push,
-    update,
-    remove,
-    onValue,
-    serverTimestamp
+    getDatabase,ref,get,set,push,update,remove,
+    onValue,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 import {
-    getAuth,
-    signInWithEmailAndPassword,
-    onAuthStateChanged,
-    signOut,
-    sendPasswordResetEmail,
-    setPersistence,
+    getAuth,signInWithEmailAndPassword,onAuthStateChanged,
+    signOut,sendPasswordResetEmail,setPersistence,
     browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
-
 const firebaseConfig = {
-    apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
-    authDomain: "anandi-store.firebaseapp.com",
-    databaseURL: "https://anandi-store-default-rtdb.firebaseio.com",
-    projectId: "anandi-store",
-    storageBucket: "anandi-store.firebasestorage.app",
-    messagingSenderId: "425386150717",
-    appId: "1:425386150717:web:b045c9ca40b82f79a1d354"
+
+    apiKey:"AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
+
+    authDomain:"anandi-store.firebaseapp.com",
+
+    databaseURL:"https://anandi-store-default-rtdb.firebaseio.com",
+
+    projectId:"anandi-store",
+
+    storageBucket:"anandi-store.firebasestorage.app",
+
+    messagingSenderId:"425386150717",
+
+    appId:"1:425386150717:web:b045c9ca40b82f79a1d354"
+
 };
 
 const app = initializeApp(firebaseConfig);
@@ -1034,30 +1106,29 @@ let logo = "";
 let editId = null;
 
 let subscriptions = [];
-let toastTimer;
 
-let imageGeneration = 0;
 let imageTask = Promise.resolve();
 let logoTask = Promise.resolve();
+let imageGeneration = 0;
+let toastTimer;
 
 let imageBusy = false;
 let savingProduct = false;
-let draggedImageIndex = null;
+let dragActive = false;
 
-// NO FIXED NUMBER OF IMAGES.
-// BYTE LIMIT FOR FIREBASE DATABASE WRITES.
+let sortableGallery = null;
 
-const MAX_GALLERY_BYTES = 12 * 1024 * 1024;
-const MAX_WRITE_BYTES = 14 * 1024 * 1024;
+// NO FIXED IMAGE COUNT.
+// SAFE GALLERY BYTE LIMIT.
+
+const MAX_GALLERY_BYTES = 12*1024*1024;
+const MAX_WRITE_BYTES = 14*1024*1024;
 
 // AUTOMATIC LOGOUT
 
 try {
 
-    await setPersistence(
-        auth,
-        browserSessionPersistence
-    );
+    await setPersistence(auth,browserSessionPersistence);
 
     await signOut(auth);
 
@@ -1066,29 +1137,29 @@ try {
 } catch (error) {
 
     $("login-message").textContent =
-        "Secure login initialization failed: " +
-        error.message;
+        "Secure login initialization failed: " + error.message;
 
 }
 
 window.addEventListener("pageshow",event => {
 
-    if (event.persisted) {
-        location.reload();
-    }
+    if (event.persisted) location.reload();
 
 });
 
 // HELPERS
 
 function money(value) {
+
     return new Intl.NumberFormat("en-IN",{
         style:"currency",
         currency:"INR"
     }).format(Number(value) || 0);
+
 }
 
 function el(tag,text,cls) {
+
     const element = document.createElement(tag);
 
     if (text !== undefined) {
@@ -1101,15 +1172,18 @@ function el(tag,text,cls) {
 }
 
 function btn(text,cls,action) {
+
     const b = el("button",text,cls);
 
     b.type = "button";
+
     b.onclick = action;
 
     return b;
 }
 
 function notify(message) {
+
     $("notice").textContent = message;
 
     $("notice").hidden = false;
@@ -1117,8 +1191,11 @@ function notify(message) {
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
+
         $("notice").hidden = true;
+
     },4000);
+
 }
 
 // NAVIGATION
@@ -1144,12 +1221,14 @@ function showView(name) {
         });
 
     const titles = {
+
         dashboard:"Dashboard",
         inventory:"Inventory",
         product:"Product Editor",
         categories:"Categories",
         orders:"Order Management",
         settings:"Website Settings"
+
     };
 
     $("page-title").textContent = titles[name];
@@ -1160,8 +1239,8 @@ document.querySelectorAll("[data-view]")
 
         button.onclick = () => {
 
-            if (savingProduct) {
-                return notify("Please wait for the product to save.");
+            if (savingProduct || dragActive) {
+                return notify("Finish the current product action first.");
             }
 
             if (button.dataset.view === "product") {
@@ -1177,27 +1256,27 @@ function openPromotion() {
 
     if (!authorised) return;
 
-    window.location.href = "promotion.html";
+    location.href = "promotion.html";
 
 }
 
 $("quick-promotion").onclick = openPromotion;
 $("settings-promotion").onclick = openPromotion;
 
-// DATABASE LISTENERS
+// FIREBASE LISTENERS
 
 function watch(path,callback) {
 
     subscriptions.push(
 
         onValue(
+
             ref(db,path),
 
-            snapshot => {
-                callback(snapshot.val() || {});
-            },
+            snapshot => callback(snapshot.val() || {}),
 
             error => notify(error.message)
+
         )
     );
 }
@@ -1205,6 +1284,7 @@ function watch(path,callback) {
 function disconnect() {
 
     subscriptions.forEach(fn => fn());
+
     subscriptions = [];
 
     authorised = false;
@@ -1222,12 +1302,11 @@ function disconnect() {
     imageGeneration++;
     imageBusy = false;
     savingProduct = false;
-    draggedImageIndex = null;
+    dragActive = false;
     imageTask = Promise.resolve();
-
 }
 
-// ADMIN LOGIN
+// LOGIN
 
 $("login-form").onsubmit = async event => {
 
@@ -1246,9 +1325,13 @@ $("login-form").onsubmit = async event => {
     try {
 
         await signInWithEmailAndPassword(
+
             auth,
+
             $("email").value.trim(),
+
             $("password").value
+
         );
 
         $("password").value = "";
@@ -1258,6 +1341,7 @@ $("login-form").onsubmit = async event => {
     } catch {
 
         $("login-message").textContent =
+
             "Unable to sign in. Check email and password.";
 
     } finally {
@@ -1266,6 +1350,8 @@ $("login-form").onsubmit = async event => {
 
     }
 };
+
+// AUTHENTICATION CHECK
 
 onAuthStateChanged(auth,async user => {
 
@@ -1365,11 +1451,15 @@ onAuthStateChanged(auth,async user => {
 $("logout").onclick = async () => {
 
     try {
+
         await signOut(auth);
+
         location.reload();
 
     } catch (error) {
+
         notify(error.message);
+
     }
 };
 
@@ -1391,7 +1481,6 @@ $("reset-password").onclick = async () => {
         notify(error.message);
 
     }
-
 };
 
 // FORM HANDLER
@@ -1402,9 +1491,7 @@ function run(form,action) {
 
         event.preventDefault();
 
-        if (!authorised) {
-            return notify("Not authorised.");
-        }
+        if (!authorised) return notify("Not authorised.");
 
         const submit = form.querySelector(
             "button:not([type='button'])"
@@ -1431,7 +1518,6 @@ function run(form,action) {
             }
 
         }
-
     };
 }
 
@@ -1456,9 +1542,9 @@ function safeImage(src) {
     }
 }
 
-// COMPRESS IMAGES AUTOMATICALLY
+// IMAGE COMPRESSION
 
-async function compress(file,maxSize = 900) {
+async function compress(file,maxSize=900) {
 
     if (![
         "image/jpeg",
@@ -1466,10 +1552,10 @@ async function compress(file,maxSize = 900) {
         "image/webp"
     ].includes(file.type)) {
 
-        throw Error("Select JPEG, PNG or WebP images.");
+        throw Error("Select JPG, PNG or WebP images.");
     }
 
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 10*1024*1024) {
 
         throw Error("Each original image must be under 10 MB.");
     }
@@ -1477,8 +1563,11 @@ async function compress(file,maxSize = 900) {
     const bitmap = await createImageBitmap(file);
 
     const scale = Math.min(
+
         1,
-        maxSize / Math.max(bitmap.width,bitmap.height)
+
+        maxSize/Math.max(bitmap.width,bitmap.height)
+
     );
 
     const canvas = document.createElement("canvas");
@@ -1517,10 +1606,7 @@ async function compress(file,maxSize = 900) {
 
         quality -= .1;
 
-        output = canvas.toDataURL(
-            "image/jpeg",
-            quality
-        );
+        output = canvas.toDataURL("image/jpeg",quality);
     }
 
     if (output.length > 350000) {
@@ -1531,53 +1617,79 @@ async function compress(file,maxSize = 900) {
     return output;
 }
 
-// IMAGE GALLERY SIZE
-
 function bytesOf(value) {
 
-    return new Blob([
-        JSON.stringify(value)
-    ]).size;
+    return new Blob([JSON.stringify(value)]).size;
 
 }
+
+// IMAGE CONTROL STATE
 
 function syncImageControls() {
 
-    $("p-images").disabled =
-        !authorised || imageBusy || savingProduct;
+    const locked =
+        !authorised ||
+        imageBusy ||
+        savingProduct ||
+        dragActive;
 
-    $("save-product").disabled =
-        !authorised || imageBusy || savingProduct;
+    $("p-images").disabled = locked;
 
-    $("cancel-edit").disabled = savingProduct;
+    $("save-product").disabled = locked;
 
+    $("cancel-edit").disabled = savingProduct || dragActive;
+
+    $("clear-images").disabled =
+        locked || !images.length;
+
+    $("upload-label").classList.toggle(
+        "disabled",
+        locked
+    );
+
+    if (sortableGallery && !dragActive) {
+
+        sortableGallery.option(
+            "disabled",
+            !authorised || imageBusy || savingProduct
+        );
+
+    }
 }
 
-// REORDER IMAGE POSITIONS
+// MOVE IMAGE BY POSITION
 
 function moveImage(from,to) {
 
     if (
-        !authorised ||
-        imageBusy ||
-        savingProduct
-    ) return;
 
-    if (
+        !authorised ||
+
+        imageBusy ||
+
+        savingProduct ||
+
+        dragActive ||
+
         !Number.isInteger(from) ||
+
         !Number.isInteger(to) ||
+
         from < 0 ||
+
         to < 0 ||
+
         from >= images.length ||
+
         to >= images.length ||
+
         from === to
+
     ) return;
 
     const moved = images.splice(from,1)[0];
 
     images.splice(to,0,moved);
-
-    draggedImageIndex = null;
 
     previewImages();
 }
@@ -1589,57 +1701,107 @@ function removeImage(index) {
     if (
         !authorised ||
         imageBusy ||
-        savingProduct
+        savingProduct ||
+        dragActive
     ) return;
 
     if (index < 0 || index >= images.length) return;
 
     images.splice(index,1);
 
-    draggedImageIndex = null;
-
     previewImages();
 
 }
 
-// REMOVE DRAG HIGHLIGHTS
+// REMOVE ALL IMAGES
 
-function clearDragState() {
+$("clear-images").onclick = () => {
 
-    draggedImageIndex = null;
+    if (
+        !authorised ||
+        imageBusy ||
+        savingProduct ||
+        dragActive ||
+        !images.length
+    ) return;
 
-    document.querySelectorAll(".gallery-card")
-        .forEach(card => {
-            card.classList.remove("dragging","drop-target");
-        });
+    if (!confirm("Remove all product images from this editor?")) {
+        return;
+    }
 
+    images = [];
+
+    previewImages();
+
+};
+
+// REFRESH IMAGE NUMBERS DURING DRAG
+
+function updateImageLabels() {
+
+    const cards = Array.from(
+
+        $("image-preview").children
+
+    ).filter(card =>
+
+        card.classList.contains("gallery-card")
+
+    );
+
+    cards.forEach((card,index) => {
+
+        card.classList.toggle("cover",index === 0);
+
+        const number = card.querySelector(".image-number");
+
+        const badge = card.querySelector(".image-badge");
+
+        if (number) number.textContent = index+1;
+
+        if (badge) {
+
+            badge.textContent = index === 0
+
+                ? "Main Image"
+
+                : "Image " + (index+1);
+
+        }
+
+    });
 }
 
-// RENDER DRAGGABLE IMAGE GALLERY
+// RENDER IMAGE GALLERY
 
 function previewImages() {
+
+    if (dragActive) return;
 
     const container = $("image-preview");
 
     container.replaceChildren();
 
-    const size = bytesOf(images);
-
     $("image-count").textContent =
         images.length +
-        (images.length === 1 ? " image added" : " images added");
+        (images.length === 1 ? " Image" : " Images");
 
     $("image-size").textContent =
-        (size / (1024*1024)).toFixed(2) + " MB";
+
+        (bytesOf(images)/(1024*1024)).toFixed(2) +
+
+        " MB";
 
     if (!images.length) {
 
         container.append(
+
             el(
                 "div",
-                "No product images added.",
+                "Upload product images to get started.",
                 "gallery-empty"
             )
+
         );
 
         syncImageControls();
@@ -1649,20 +1811,27 @@ function previewImages() {
 
     images.forEach((src,index) => {
 
-        if (!safeImage(src)) return;
-
         const card = el(
             "div",
             undefined,
             "gallery-card" + (index === 0 ? " cover" : "")
         );
 
-        card.draggable =
-            !imageBusy && !savingProduct && authorised;
-
         card.dataset.index = index;
 
-        const img = el("img");
+        // ENTIRE IMAGE AREA IS DRAGGABLE
+
+        const surface = el(
+            "div",
+            undefined,
+            "drag-surface"
+        );
+
+        const img = el(
+            "img",
+            undefined,
+            "gallery-photo"
+        );
 
         img.src = src;
 
@@ -1670,14 +1839,34 @@ function previewImages() {
 
         img.draggable = false;
 
+        const handle = el(
+            "span",
+            "⠿",
+            "drag-handle"
+        );
+
+        handle.title = "Drag to rearrange";
+
+        const number = el(
+            "span",
+            index+1,
+            "image-number"
+        );
+
+        surface.append(
+            img,
+            handle,
+            number
+        );
+
         const badge = el(
+
             "div",
 
-            index === 0
-                ? "1 — Main Image"
-                : "Image " + (index+1),
+            index === 0 ? "Main Image" : "Image " + (index+1),
 
             "image-badge"
+
         );
 
         const controls = el(
@@ -1686,21 +1875,18 @@ function previewImages() {
             "gallery-controls"
         );
 
-        // MOVE LEFT
-
         const left = btn(
             "←",
             "",
             () => moveImage(index,index-1)
         );
 
-        left.title = "Move image left";
+        left.title = "Move left";
+
         left.setAttribute("aria-label","Move image left");
 
         left.disabled =
             index === 0 || imageBusy || savingProduct;
-
-        // MOVE RIGHT
 
         const right = btn(
             "→",
@@ -1708,7 +1894,8 @@ function previewImages() {
             () => moveImage(index,index+1)
         );
 
-        right.title = "Move image right";
+        right.title = "Move right";
+
         right.setAttribute("aria-label","Move image right");
 
         right.disabled =
@@ -1716,21 +1903,18 @@ function previewImages() {
             imageBusy ||
             savingProduct;
 
-        // MAKE MAIN IMAGE
-
         const cover = btn(
             "★",
             "",
             () => moveImage(index,0)
         );
 
-        cover.title = "Set as main image";
-        cover.setAttribute("aria-label","Set as main image");
+        cover.title = "Make main image";
+
+        cover.setAttribute("aria-label","Make main image");
 
         cover.disabled =
             index === 0 || imageBusy || savingProduct;
-
-        // REMOVE IMAGE
 
         const removeButton = btn(
             "×",
@@ -1739,113 +1923,181 @@ function previewImages() {
         );
 
         removeButton.title = "Remove image";
+
         removeButton.setAttribute("aria-label","Remove image");
 
-        removeButton.disabled = imageBusy || savingProduct;
+        removeButton.disabled =
+            imageBusy || savingProduct;
 
-        controls.append(
-            left,
-            right,
-            cover,
-            removeButton
-        );
+        controls.append(left,right,cover,removeButton);
 
-        card.append(
-            img,
-            badge,
-            controls
-        );
-
-        // DRAG START
-
-        card.addEventListener("dragstart",event => {
-
-            if (
-                !authorised ||
-                imageBusy ||
-                savingProduct
-            ) {
-
-                event.preventDefault();
-
-                return;
-            }
-
-            draggedImageIndex = index;
-
-            event.dataTransfer.effectAllowed = "move";
-
-            event.dataTransfer.setData(
-                "text/plain",
-                String(index)
-            );
-
-            card.classList.add("dragging");
-        });
-
-        // DRAG OVER ANOTHER IMAGE
-
-        card.addEventListener("dragover",event => {
-
-            if (
-                draggedImageIndex === null ||
-                draggedImageIndex === index ||
-                imageBusy ||
-                savingProduct
-            ) return;
-
-            event.preventDefault();
-
-            event.dataTransfer.dropEffect = "move";
-
-            card.classList.add("drop-target");
-
-        });
-
-        card.addEventListener("dragleave",() => {
-
-            card.classList.remove("drop-target");
-
-        });
-
-        // DROP TO CHANGE SEQUENCE
-
-        card.addEventListener("drop",event => {
-
-            if (draggedImageIndex === null) return;
-
-            event.preventDefault();
-            event.stopPropagation();
-
-            const from = draggedImageIndex;
-
-            clearDragState();
-
-            moveImage(from,index);
-        });
-
-        card.addEventListener("dragend",clearDragState);
+        card.append(surface,badge,controls);
 
         container.append(card);
-
     });
 
     syncImageControls();
 }
 
-// ADD MULTIPLE IMAGES WITHOUT REPLACING EXISTING ONES
+// REAL ANIMATED DRAG AND DROP
+
+function initializeSortableGallery() {
+
+    if (typeof window.Sortable !== "function") {
+
+        notify(
+            "Drag library unavailable. Use the arrow buttons to reorder images."
+        );
+
+        return;
+    }
+
+    sortableGallery = new window.Sortable(
+
+        $("image-preview"),
+
+        {
+
+            animation:200,
+
+            easing:"cubic-bezier(0.2,0,0,1)",
+
+            draggable:".gallery-card",
+
+            handle:".drag-surface",
+
+            ghostClass:"sortable-ghost",
+
+            chosenClass:"sortable-chosen",
+
+            dragClass:"sortable-drag",
+
+            fallbackClass:"sortable-fallback",
+
+            forceFallback:true,
+
+            fallbackOnBody:true,
+
+            fallbackTolerance:4,
+
+            swapThreshold:0.65,
+
+            delay:80,
+
+            delayOnTouchOnly:true,
+
+            touchStartThreshold:4,
+
+            scroll:true,
+
+            scrollSensitivity:60,
+
+            scrollSpeed:12,
+
+            disabled:true,
+
+            // WHEN DRAG STARTS
+
+            onStart:() => {
+
+                dragActive = true;
+
+                syncImageControls();
+
+            },
+
+            // OTHER IMAGES MOVE AUTOMATICALLY
+
+            onChange:() => {
+
+                updateImageLabels();
+
+            },
+
+            // SAVE NEW ORDER TO JAVASCRIPT ARRAY
+
+            onEnd:() => {
+
+                if (authorised && !imageBusy && !savingProduct) {
+
+                    const reordered = Array.from(
+
+                        $("image-preview").children
+
+                    ).filter(card =>
+
+                        card.classList.contains("gallery-card")
+
+                    ).map(card =>
+
+                        Number(card.dataset.index)
+
+                    );
+
+                    if (
+
+                        reordered.length === images.length &&
+
+                        new Set(reordered).size === images.length &&
+
+                        reordered.every(index =>
+
+                            Number.isInteger(index) &&
+
+                            index >= 0 &&
+
+                            index < images.length
+
+                        )
+
+                    ) {
+
+                        const oldImages = [...images];
+
+                        images = reordered.map(
+
+                            index => oldImages[index]
+
+                        );
+
+                    }
+
+                }
+
+                dragActive = false;
+
+                // WAIT UNTIL THE SORTABLE OPERATION FINISHES
+
+                queueMicrotask(() => {
+
+                    previewImages();
+
+                    syncImageControls();
+
+                });
+
+            }
+
+        }
+    );
+
+}
+
+// ADD NEW IMAGES WITHOUT REPLACING OLD IMAGES
 
 function addFiles(fileList) {
 
     const files = Array.from(fileList || []);
 
-    if (!files.length) return;
+    if (!files.length || !authorised) return;
 
-    if (!authorised) return;
+    if (
+        imageBusy ||
+        savingProduct ||
+        dragActive
+    ) {
 
-    if (imageBusy || savingProduct) {
-
-        return notify("Please wait for the current upload.");
+        return notify("Please finish the current image action.");
     }
 
     const token = imageGeneration;
@@ -1854,19 +2106,22 @@ function addFiles(fileList) {
 
     previewImages();
 
-    syncImageControls();
-
     imageTask = (async () => {
 
         let added = 0;
+
         let failed = 0;
+
         let limitReached = false;
 
         for (const file of files) {
 
             if (
+
                 token !== imageGeneration ||
+
                 !authorised
+
             ) return;
 
             try {
@@ -1874,23 +2129,25 @@ function addFiles(fileList) {
                 const result = await compress(file);
 
                 if (
+
                     token !== imageGeneration ||
+
                     !authorised
+
                 ) return;
 
-                // CHECK TOTAL SIZE, NOT IMAGE COUNT
-
                 if (
+
                     bytesOf([...images,result]) >
+
                     MAX_GALLERY_BYTES
+
                 ) {
 
                     limitReached = true;
 
                     break;
                 }
-
-                // APPEND, DO NOT REPLACE OLD IMAGES
 
                 images.push(result);
 
@@ -1901,7 +2158,6 @@ function addFiles(fileList) {
                 failed++;
 
             }
-
         }
 
         if (
@@ -1912,7 +2168,7 @@ function addFiles(fileList) {
         let message = added + " new image(s) added.";
 
         if (failed) {
-            message += " " + failed + " file(s) could not be added.";
+            message += " " + failed + " file(s) failed.";
         }
 
         if (limitReached) {
@@ -1931,9 +2187,8 @@ function addFiles(fileList) {
 
         previewImages();
 
-        syncImageControls();
-
     });
+
 }
 
 // FILE PICKER
@@ -1945,9 +2200,10 @@ $("p-images").onchange = event => {
     event.target.value = "";
 
     addFiles(files);
+
 };
 
-// FILE DRAG AND DROP UPLOAD
+// DRAG FILES FROM COMPUTER INTO UPLOAD AREA
 
 const dropZone = $("image-drop-zone");
 
@@ -1962,12 +2218,14 @@ dropZone.addEventListener("dragover",event => {
     if (
         !authorised ||
         imageBusy ||
-        savingProduct
+        savingProduct ||
+        dragActive
     ) return;
 
     event.dataTransfer.dropEffect = "copy";
 
     dropZone.classList.add("drag-over");
+
 });
 
 dropZone.addEventListener("dragleave",() => {
@@ -1979,6 +2237,7 @@ dropZone.addEventListener("dragleave",() => {
 dropZone.addEventListener("drop",event => {
 
     event.preventDefault();
+
     event.stopPropagation();
 
     dropZone.classList.remove("drag-over");
@@ -1991,7 +2250,7 @@ dropZone.addEventListener("drop",event => {
 
 });
 
-// RESET PRODUCT FORM
+// RESET PRODUCT EDITOR
 
 function resetProduct() {
 
@@ -1999,7 +2258,7 @@ function resetProduct() {
 
     imageBusy = false;
 
-    draggedImageIndex = null;
+    dragActive = false;
 
     editId = null;
 
@@ -2013,16 +2272,16 @@ function resetProduct() {
 
     previewImages();
 
-    syncImageControls();
 }
 
 function newProduct() {
 
-    if (savingProduct) return;
+    if (savingProduct || dragActive) return;
 
     resetProduct();
 
     showView("product");
+
 }
 
 $("new-product").onclick = newProduct;
@@ -2031,18 +2290,19 @@ $("quick-add").onclick = newProduct;
 
 $("cancel-edit").onclick = () => {
 
-    if (savingProduct) return;
+    if (savingProduct || dragActive) return;
 
     resetProduct();
 
     showView("inventory");
+
 };
 
 // EDIT EXISTING PRODUCT
 
 function editProduct(id) {
 
-    if (savingProduct) return;
+    if (savingProduct || dragActive) return;
 
     const p = products[id];
 
@@ -2065,34 +2325,33 @@ function editProduct(id) {
     $("p-description").value = p.desc || "";
     $("p-video").value = p.video || "";
 
-    // LOAD ALL EXISTING IMAGES IN SAVED ORDER
-
     images = Object.values(
         p.images || {}
     ).filter(safeImage);
 
     if (!images.length && safeImage(p.image)) {
+
         images.push(p.image);
+
     }
 
     previewImages();
 
     showView("product");
+
 }
 
-// SAVE PRODUCT WITH EXACT IMAGE ORDER
+// SAVE PRODUCT AND NEW IMAGE ORDER
 
 run($("product-form"),async () => {
 
-    if (savingProduct) return;
+    if (savingProduct || dragActive) return;
 
     const token = imageGeneration;
 
     savingProduct = true;
 
     previewImages();
-
-    syncImageControls();
 
     try {
 
@@ -2112,11 +2371,15 @@ run($("product-form"),async () => {
         const cost = Number($("p-cost").value);
 
         const mrp = $("p-mrp").value === ""
+
             ? null
+
             : Number($("p-mrp").value);
 
         const stock = $("p-stock").value === ""
+
             ? null
+
             : Number($("p-stock").value);
 
         if (
@@ -2184,8 +2447,7 @@ run($("product-form"),async () => {
 
             video:$("p-video").value.trim(),
 
-            // IMAGE 1 IS MAIN IMAGE.
-            // ALL OTHER IMAGES FOLLOW THE NEW SEQUENCE.
+            // SAVED IN THE EXACT DRAG-AND-DROP SEQUENCE
 
             images:[...images],
 
@@ -2210,7 +2472,7 @@ run($("product-form"),async () => {
 
         if (bytesOf(changes) > MAX_WRITE_BYTES) {
 
-            throw Error("Product data exceeds the safe upload size.");
+            throw Error("Product data exceeds safe upload size.");
         }
 
         await update(ref(db),changes);
@@ -2221,9 +2483,13 @@ run($("product-form"),async () => {
         ) return;
 
         notify(
+
             wasEditing
+
                 ? "Product updated successfully."
+
                 : "Product added successfully."
+
         );
 
         resetProduct();
@@ -2256,20 +2522,29 @@ function renderInventory() {
     Object.entries(products).forEach(([id,p]) => {
 
         if (
+
             !`${p.name} ${p.cat || ""} ${p.sku || ""}`
+
                 .toLowerCase()
+
                 .includes(query)
+
         ) return;
 
         const row = el("tr");
 
         [
+
             p.name,
+
             p.cat || "—",
+
             money(p.price),
 
             costs[id] === undefined
+
                 ? "—"
+
                 : money(costs[id]),
 
             p.stock ?? "Not tracked"
@@ -2284,54 +2559,44 @@ function renderInventory() {
 
         actions.append(
 
-            btn(
-                "Edit",
-                "btn secondary",
-                () => editProduct(id)
-            ),
+            btn("Edit","btn secondary",() => editProduct(id)),
 
-            btn(
-                "Promote",
-                "btn",
-                openPromotion
-            ),
+            btn("Promote","btn",openPromotion),
 
-            btn(
-                "Delete",
-                "btn danger",
+            btn("Delete","btn danger",async () => {
 
-                async () => {
+                if (!authorised) return;
 
-                    if (!authorised) return;
-
-                    if (!confirm("Delete " + p.name + "?")) {
-                        return;
-                    }
-
-                    try {
-
-                        await update(ref(db),{
-
-                            ["catalog/" + id]:null,
-
-                            ["productCosts/" + id]:null
-
-                        });
-
-                        notify("Product deleted.");
-
-                    } catch (error) {
-
-                        notify(error.message);
-
-                    }
+                if (!confirm("Delete " + p.name + "?")) {
+                    return;
                 }
-            )
+
+                try {
+
+                    await update(ref(db),{
+
+                        ["catalog/" + id]:null,
+
+                        ["productCosts/" + id]:null
+
+                    });
+
+                    notify("Product deleted.");
+
+                } catch (error) {
+
+                    notify(error.message);
+
+                }
+
+            })
+
         );
 
         row.append(actions);
 
         tbody.append(row);
+
     });
 
     if (!tbody.children.length) {
@@ -2345,6 +2610,7 @@ function renderInventory() {
         row.append(td);
 
         tbody.append(row);
+
     }
 }
 
@@ -2376,41 +2642,36 @@ function renderCategories() {
 
         row.append(
 
-            btn(
-                "Delete",
-                "btn danger",
+            btn("Delete","btn danger",async () => {
 
-                async () => {
+                if (!authorised) return;
 
-                    if (!authorised) return;
+                if (
+                    Object.values(products)
+                        .some(p => p.cat === name)
+                ) {
 
-                    if (
-                        Object.values(products)
-                            .some(p => p.cat === name)
-                    ) {
-
-                        return notify(
-                            "Move products out of this category first."
-                        );
-                    }
-
-                    if (!confirm("Delete category?")) return;
-
-                    try {
-
-                        await remove(
-                            ref(db,"categories/" + id)
-                        );
-
-                        notify("Category deleted.");
-
-                    } catch (error) {
-
-                        notify(error.message);
-
-                    }
+                    return notify(
+                        "Move products out of this category first."
+                    );
                 }
-            )
+
+                if (!confirm("Delete category?")) return;
+
+                try {
+
+                    await remove(ref(db,"categories/" + id));
+
+                    notify("Category deleted.");
+
+                } catch (error) {
+
+                    notify(error.message);
+
+                }
+
+            })
+
         );
 
         list.append(row);
@@ -2427,16 +2688,18 @@ run($("category-form"),async () => {
 
     const name = $("category-name").value.trim();
 
-    if (!name) {
-        throw Error("Enter category name.");
-    }
+    if (!name) throw Error("Enter category name.");
 
     if (
-        Object.values(categories).some(
-            value =>
-                String(value).toLowerCase() ===
-                name.toLowerCase()
+
+        Object.values(categories).some(value =>
+
+            String(value).toLowerCase() ===
+
+            name.toLowerCase()
+
         )
+
     ) {
 
         throw Error("Category already exists.");
@@ -2447,6 +2710,7 @@ run($("category-form"),async () => {
     $("category-name").value = "";
 
     notify("Category added.");
+
 });
 
 // WEBSITE SETTINGS
@@ -2475,11 +2739,9 @@ function fillSettings() {
 
 $("store-logo").onchange = () => {
 
-    if (!authorised) return;
-
     const file = $("store-logo").files[0];
 
-    if (!file) return;
+    if (!file || !authorised) return;
 
     const selectedAuth = authGeneration;
 
@@ -2515,11 +2777,13 @@ run($("settings-form"),async () => {
     if (wa.length === 10) {
 
         wa = "91" + wa;
+
     }
 
     if (!/^[1-9][0-9]{10,14}$/.test(wa)) {
 
         throw Error("Invalid WhatsApp number.");
+
     }
 
     await set(ref(db,"publicSettings"),{
@@ -2541,6 +2805,7 @@ run($("settings-form"),async () => {
     });
 
     notify("Website settings saved successfully.");
+
 });
 
 // RECORD ORDER
@@ -2552,15 +2817,10 @@ run($("order-form"),async () => {
     const cost = Number($("o-cost").value);
 
     if (
-
         !Number.isFinite(total) ||
-
         !Number.isFinite(cost) ||
-
         total < 0 ||
-
         cost < 0
-
     ) {
 
         throw Error("Invalid order amount.");
@@ -2589,9 +2849,10 @@ run($("order-form"),async () => {
     $("order-form").reset();
 
     notify("Order recorded successfully.");
+
 });
 
-// ORDERS
+// ORDER LIST
 
 function renderOrders() {
 
@@ -2602,8 +2863,11 @@ function renderOrders() {
     Object.entries(orders)
 
         .sort((a,b) =>
+
             (b[1].createdAt || 0) -
+
             (a[1].createdAt || 0)
+
         )
 
         .forEach(([id,order]) => {
@@ -2617,7 +2881,9 @@ function renderOrders() {
                 order.customer || "—",
 
                 typeof order.items === "string"
+
                     ? order.items
+
                     : JSON.stringify(order.items || {}),
 
                 money(order.total)
@@ -2633,10 +2899,15 @@ function renderOrders() {
             const select = el("select");
 
             [
+
                 "Confirmed",
+
                 "Processing",
+
                 "Shipped",
+
                 "Completed",
+
                 "Cancelled"
 
             ].forEach(status => {
@@ -2708,9 +2979,11 @@ function renderDashboard() {
     $("stat-revenue").textContent = money(
 
         completed.reduce(
-            (sum,order) =>
-                sum+(Number(order.total) || 0),
+
+            (sum,order) => sum+(Number(order.total) || 0),
+
             0
+
         )
 
     );
@@ -2730,6 +3003,7 @@ function renderDashboard() {
         ? money(completed.reduce(
 
             (sum,order) =>
+
                 sum+Number(order.total)-Number(order.cost),
 
             0
@@ -2743,16 +3017,23 @@ function renderDashboard() {
     lowStock.replaceChildren();
 
     const low = allProducts.filter(
+
         p =>
+
             p.stock !== undefined &&
+
             Number(p.stock) <= 5
+
     );
 
     if (!low.length) {
 
         lowStock.append(
+
             el("p","No tracked low-stock products.","small")
+
         );
+
     }
 
     low.forEach(p => {
@@ -2768,17 +3049,20 @@ function renderDashboard() {
         );
 
         lowStock.append(row);
+
     });
 }
 
-// IMPORT EXISTING WEBSITE DATA
+// IMPORT OLD DATA
 
 $("migrate").onclick = async () => {
 
     if (!authorised) return;
 
     if (!confirm("Import existing products and settings?")) {
+
         return;
+
     }
 
     $("migrate").disabled = true;
@@ -2786,9 +3070,13 @@ $("migrate").onclick = async () => {
     try {
 
         const [
+
             oldProducts,
+
             oldSettings,
+
             newProducts,
+
             newSettings
 
         ] = await Promise.all([
@@ -2803,12 +3091,14 @@ $("migrate").onclick = async () => {
 
         ]);
 
-        const existing = newProducts.val() || {};
-
         const changes = {};
 
+        const existing = newProducts.val() || {};
+
         for (const [id,p] of Object.entries(
+
             oldProducts.val() || {}
+
         )) {
 
             if (existing[id]) continue;
@@ -2816,9 +3106,13 @@ $("migrate").onclick = async () => {
             const price = Number(p.price);
 
             if (
+
                 !p.name ||
+
                 !Number.isFinite(price) ||
+
                 price < 0
+
             ) continue;
 
             const product = {
@@ -2829,19 +3123,17 @@ $("migrate").onclick = async () => {
 
                 subCat:String(p.subCat || ""),
 
+                sku:String(p.sku || ""),
+
                 desc:String(p.desc || ""),
 
                 video:String(p.video || ""),
-
-                sku:String(p.sku || ""),
 
                 price,
 
                 createdAt:Date.now()
 
             };
-
-            // IMPORT ALL EXISTING IMAGES WITHOUT TRUNCATION
 
             const oldImages = Object.values(
                 p.images || {}
@@ -2872,6 +3164,7 @@ $("migrate").onclick = async () => {
             ) {
 
                 product.mrp = Number(p.mrp);
+
             }
 
             changes["catalog/" + id] = product;
@@ -2886,9 +3179,10 @@ $("migrate").onclick = async () => {
 
             ) {
 
-                changes["productCosts/" + id] =
-                    Number(p.cp);
+                changes["productCosts/" + id] = Number(p.cp);
+
             }
+
         }
 
         if (!newSettings.exists()) {
@@ -2912,12 +3206,13 @@ $("migrate").onclick = async () => {
                 logo:safeImage(s.logo) ? s.logo : ""
 
             };
+
         }
 
         if (Object.keys(changes).length) {
 
             if (bytesOf(changes) > MAX_WRITE_BYTES) {
-                throw Error("Import exceeds the safe upload size.");
+                throw Error("Import exceeds safe upload size.");
             }
 
             await update(ref(db),changes);
@@ -2940,6 +3235,10 @@ $("migrate").onclick = async () => {
 
     }
 };
+
+// INITIALIZE ANIMATED IMAGE SORTING
+
+initializeSortableGallery();
 
 previewImages();
 
