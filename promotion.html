@@ -1,0 +1,1717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anandi Traders | Promotion Center</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #c2410c;
+    --light-orange: #ffedd5;
+    --background: #fffaf5;
+    --border: #eadfd5;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: #292524;
+}
+
+header {
+    background: #18181b;
+    color: white;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1300px;
+    margin: auto;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #00000006;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 17px;
+    font: inherit;
+}
+
+button {
+    border: none;
+    padding: 14px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(.92);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.orange {
+    background: var(--orange);
+    color: white;
+}
+
+.instagram {
+    background: linear-gradient(135deg,#833ab4,#e1306c,#f77737);
+    color: white;
+}
+
+.facebook {
+    background: #1877f2;
+    color: white;
+}
+
+.whatsapp {
+    background: #15803d;
+    color: white;
+}
+
+.dark {
+    background: #18181b;
+    color: white;
+}
+
+.light {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.all-platforms {
+    width: 100%;
+    margin-top: 18px;
+    padding: 19px;
+    color: white;
+    background: linear-gradient(100deg,#c2410c,#ea580c);
+    font-size: 18px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.preview {
+    background: #f4f4f5;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+canvas {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.small {
+    color: #78716c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+dialog {
+    width: calc(100% - 24px);
+    max-width: 520px;
+    padding: 25px;
+    border: 0;
+    border-radius: 16px;
+    max-height: 90dvh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: #00000080;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.platform-row {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 13px;
+}
+
+.platform-row button {
+    width: 100%;
+}
+
+.check-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+    font-weight: normal;
+}
+
+.check-row input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.progress {
+    height: 10px;
+    background: #ffedd5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+}
+
+#progress-bar {
+    background: var(--orange);
+    height: 100%;
+    width: 0%;
+    transition: .3s;
+}
+
+#notice {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: calc(100% - 40px);
+    padding: 16px 22px;
+    border-radius: 10px;
+    color: white;
+    background: #18181b;
+    z-index: 100;
+}
+
+#message {
+    padding: 40px;
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .buttons {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Anandi Traders — Promotion Center</h1>
+    <a href="admin.html">← Back to Admin Panel</a>
+</header>
+
+<p id="message">Checking administrator access...</p>
+
+<main id="app" hidden>
+
+    <!-- SOCIAL MEDIA SETTINGS -->
+
+    <div class="card">
+        <h2>Social Media Settings</h2>
+
+        <form id="social-form">
+
+            <div class="grid">
+
+                <div>
+                    <label>Instagram Username</label>
+                    <input id="instagram-id"
+                           placeholder="@ananditraders">
+
+                    <label>Facebook Page Username or ID</label>
+                    <input id="facebook-id"
+                           placeholder="ananditraders">
+                </div>
+
+                <div>
+                    <label>WhatsApp Business Number</label>
+                    <input id="whatsapp-id"
+                           type="tel"
+                           placeholder="91XXXXXXXXXX">
+
+                    <label>Promotion Tagline</label>
+                    <input id="tagline"
+                           maxlength="100"
+                           placeholder="Contact us for exciting offers">
+                </div>
+
+            </div>
+
+            <button type="submit" class="orange" id="save-social">
+                Save Social Media Settings
+            </button>
+
+        </form>
+
+        <div class="buttons">
+            <button class="instagram" id="open-instagram">
+                Open Instagram Page
+            </button>
+
+            <button class="facebook" id="open-facebook">
+                Open Facebook Page
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PRODUCT PROMOTION -->
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h2>Promote Your Product</h2>
+
+            <label>Select Product</label>
+
+            <select id="product-select">
+                <option value="">Select a product</option>
+            </select>
+
+            <label>Promotional Caption</label>
+
+            <textarea id="caption"
+                      rows="8"
+                      placeholder="Caption will appear here"></textarea>
+
+            <label>Product Link</label>
+
+            <input id="product-link" readonly>
+
+            <button class="orange" id="generate">
+                Generate Promotional Poster
+            </button>
+
+            <!-- PROMOTE ON ALL PLATFORMS -->
+
+            <button class="all-platforms"
+                    id="share-all"
+                    disabled>
+                Promote on All Platforms
+            </button>
+
+            <div class="buttons">
+
+                <button class="instagram"
+                        id="instagram-share"
+                        disabled>
+                    Instagram Story
+                </button>
+
+                <button class="whatsapp"
+                        id="whatsapp-share"
+                        disabled>
+                    WhatsApp Status
+                </button>
+
+                <button class="facebook"
+                        id="facebook-share"
+                        disabled>
+                    Facebook Post
+                </button>
+
+                <button class="dark"
+                        id="download"
+                        disabled>
+                    Download Poster
+                </button>
+
+                <button class="light" id="copy-caption">
+                    Copy Caption
+                </button>
+
+                <button class="light" id="copy-link">
+                    Copy Product Link
+                </button>
+
+            </div>
+
+            <p class="small">
+                Share your product using the available applications
+                on your device. Confirm publishing in each app.
+            </p>
+
+        </div>
+
+        <!-- POSTER PREVIEW -->
+
+        <div class="card">
+
+            <h2>Live Poster Preview</h2>
+
+            <div class="preview">
+                <canvas id="poster"
+                        width="1080"
+                        height="1920"></canvas>
+            </div>
+
+            <p class="small">
+                Full HD vertical poster — 1080 × 1920 pixels.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- ALL PLATFORMS DIALOG -->
+
+<dialog id="all-dialog">
+
+    <div class="dialog-header">
+        <h2>Promote Everywhere</h2>
+
+        <button class="light" id="close-dialog">×</button>
+    </div>
+
+    <p class="small">
+        Share the same poster to all three platforms.
+        Mark each platform complete after publishing.
+    </p>
+
+    <strong id="progress-label">0 of 3 platforms completed</strong>
+
+    <div class="progress">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="platform-row">
+
+        <button class="instagram" id="all-instagram">
+            Share to Instagram Story
+        </button>
+
+        <label class="check-row">
+            <input type="checkbox" class="completed">
+            Published on Instagram
+        </label>
+
+    </div>
+
+    <div class="platform-row">
+
+        <button class="whatsapp" id="all-whatsapp">
+            Share to WhatsApp Status
+        </button>
+
+        <label class="check-row">
+            <input type="checkbox" class="completed">
+            Published on WhatsApp
+        </label>
+
+    </div>
+
+    <div class="platform-row">
+
+        <button class="facebook" id="all-facebook">
+            Share to Facebook
+        </button>
+
+        <label class="check-row">
+            <input type="checkbox" class="completed">
+            Published on Facebook
+        </label>
+
+    </div>
+
+    <div class="buttons">
+        <button class="dark" id="all-download">
+            Download Poster
+        </button>
+
+        <button class="light" id="all-copy">
+            Copy Caption
+        </button>
+    </div>
+
+    <p id="all-success"
+       style="color:#15803d;font-weight:bold"
+       hidden>
+        Promotion completed on all three platforms!
+    </p>
+
+</dialog>
+
+<div id="notice" role="status" hidden></div>
+
+<script type="module">
+
+// FIREBASE IMPORTS
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    set,
+    onValue
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+// FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB1tLRHl8-PoQ6J0dPKPjH-3UTBsAmMz2Q",
+    authDomain: "anandi-store.firebaseapp.com",
+    databaseURL: "https://anandi-store-default-rtdb.firebaseio.com",
+    projectId: "anandi-store",
+    storageBucket: "anandi-store.firebasestorage.app",
+    messagingSenderId: "425386150717",
+    appId: "1:425386150717:web:b045c9ca40b82f79a1d354"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+
+let products = {};
+let store = {};
+let social = {};
+let posterFile = null;
+let posterProductId = "";
+let authorised = false;
+let subscriptions = [];
+let generation = 0;
+let toastTimer;
+
+const canvas = $("poster");
+const ctx = canvas.getContext("2d");
+
+// NOTIFICATIONS
+
+function notify(message) {
+
+    $("notice").textContent = message;
+    $("notice").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        $("notice").hidden = true;
+    }, 4500);
+
+}
+
+// CURRENCY
+
+function money(value) {
+
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR"
+    }).format(Number(value) || 0);
+
+}
+
+// PRODUCT LINK
+
+function productURL(id) {
+
+    const url = new URL("/", location.origin);
+
+    url.searchParams.set("product", id);
+
+    return url.href;
+
+}
+
+// AUTHENTICATION
+
+function watch(path, callback) {
+
+    subscriptions.push(
+        onValue(
+            ref(db, path),
+            snapshot => callback(snapshot.val() || {}),
+            error => notify(error.message)
+        )
+    );
+
+}
+
+onAuthStateChanged(auth, async user => {
+
+    subscriptions.forEach(fn => fn());
+    subscriptions = [];
+
+    authorised = false;
+
+    $("app").hidden = true;
+    $("message").hidden = false;
+
+    if ($("all-dialog").open) {
+        $("all-dialog").close();
+    }
+
+    invalidatePoster();
+
+    if (!user) {
+
+        location.replace("admin.html");
+
+        return;
+    }
+
+    try {
+
+        const permission = await get(
+            ref(db, "admins/" + user.uid)
+        );
+
+        if (permission.val() !== true) {
+
+            $("message").textContent =
+                "Administrator access denied.";
+
+            return;
+        }
+
+        authorised = true;
+
+        $("app").hidden = false;
+        $("message").hidden = true;
+
+        watch("catalog", data => {
+
+            products = data;
+
+            loadProducts();
+
+        });
+
+        watch("publicSettings", data => {
+
+            store = data;
+
+            if (!$("whatsapp-id").value) {
+                $("whatsapp-id").value = store.wa || "";
+            }
+
+        });
+
+        watch("socialLinks", data => {
+
+            social = data;
+
+            loadSocialSettings();
+
+        });
+
+    } catch (error) {
+
+        $("message").textContent =
+            "Access error: " + error.message;
+
+    }
+
+});
+
+// LOAD SOCIAL MEDIA SETTINGS
+
+function loadSocialSettings() {
+
+    $("instagram-id").value = social.instagram || "";
+
+    $("facebook-id").value = social.facebook || "";
+
+    $("whatsapp-id").value =
+        social.whatsapp || store.wa || "";
+
+    $("tagline").value =
+        social.tagline || "Contact us for the latest offers";
+
+}
+
+// SAVE SETTINGS
+
+$("social-form").onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (!authorised) return;
+
+    const instagram = $("instagram-id")
+        .value.trim().replace(/^@/, "");
+
+    const facebook = $("facebook-id").value.trim();
+
+    let whatsapp = $("whatsapp-id")
+        .value.replace(/\D/g, "");
+
+    if (whatsapp.length === 10) {
+        whatsapp = "91" + whatsapp;
+    }
+
+    const tagline = $("tagline").value.trim();
+
+    if (
+        instagram &&
+        !/^[a-zA-Z0-9_.]{1,30}$/.test(instagram)
+    ) {
+        return notify("Invalid Instagram username.");
+    }
+
+    if (
+        facebook &&
+        !/^[a-zA-Z0-9._-]{1,100}$/.test(facebook)
+    ) {
+        return notify("Invalid Facebook page username or ID.");
+    }
+
+    if (
+        whatsapp &&
+        !/^[1-9][0-9]{10,14}$/.test(whatsapp)
+    ) {
+        return notify("Invalid WhatsApp number.");
+    }
+
+    $("save-social").disabled = true;
+
+    try {
+
+        await set(ref(db, "socialLinks"), {
+
+            instagram,
+            facebook,
+            whatsapp,
+            tagline
+
+        });
+
+        notify("Social media settings saved!");
+
+        if (selectedProduct()) {
+            await generatePoster();
+        }
+
+    } catch (error) {
+
+        notify("Error: " + error.message);
+
+    } finally {
+
+        $("save-social").disabled = false;
+
+    }
+
+};
+
+// OPEN SOCIAL MEDIA PAGES
+
+$("open-instagram").onclick = () => {
+
+    if (!social.instagram) {
+        return notify("Save Instagram username first.");
+    }
+
+    window.open(
+        "https://www.instagram.com/" +
+        encodeURIComponent(social.instagram) + "/",
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+};
+
+$("open-facebook").onclick = () => {
+
+    if (!social.facebook) {
+        return notify("Save Facebook page ID first.");
+    }
+
+    const url = /^\d+$/.test(social.facebook)
+        ? "https://www.facebook.com/profile.php?id=" +
+          social.facebook
+        : "https://www.facebook.com/" +
+          encodeURIComponent(social.facebook);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+};
+
+// LOAD PRODUCTS
+
+function loadProducts() {
+
+    const select = $("product-select");
+
+    const current = select.value;
+
+    select.replaceChildren(
+        new Option("Select a product", "")
+    );
+
+    Object.entries(products).forEach(([id, p]) => {
+
+        select.append(
+            new Option(
+                p.name + " — " + money(p.price),
+                id
+            )
+        );
+
+    });
+
+    if (products[current]) {
+
+        select.value = current;
+
+        generatePoster();
+
+    } else {
+
+        invalidatePoster();
+
+        $("caption").value = "";
+        $("product-link").value = "";
+
+        defaultPoster();
+
+    }
+
+}
+
+function selectedProduct() {
+
+    const id = $("product-select").value;
+
+    if (!products[id]) return null;
+
+    return {
+        ...products[id],
+        id
+    };
+
+}
+
+// ENABLE AND DISABLE BUTTONS
+
+function setPosterButtons(enabled) {
+
+    [
+        "share-all",
+        "instagram-share",
+        "whatsapp-share",
+        "facebook-share",
+        "download"
+
+    ].forEach(id => {
+
+        $(id).disabled = !enabled;
+
+    });
+
+}
+
+function invalidatePoster() {
+
+    generation++;
+
+    posterFile = null;
+    posterProductId = "";
+
+    $("generate").disabled = false;
+
+    setPosterButtons(false);
+
+}
+
+// DEFAULT POSTER
+
+function defaultPoster() {
+
+    ctx.fillStyle = "#ffedd5";
+
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    ctx.textAlign = "center";
+
+    ctx.fillStyle = "#9a3412";
+
+    ctx.font = "bold 75px Arial";
+
+    ctx.fillText("Anandi Traders", 540, 880);
+
+    ctx.font = "40px Arial";
+
+    ctx.fillText(
+        "Select a product to promote",
+        540,
+        980
+    );
+
+}
+
+// SAFE PRODUCT IMAGE
+
+function safeImage(src) {
+
+    return typeof src === "string" && (
+        /^data:image\/(jpeg|png|webp|gif);base64,/i.test(src) ||
+        /^https:\/\//i.test(src)
+    );
+
+}
+
+function loadImage(src) {
+
+    return new Promise((resolve, reject) => {
+
+        if (!safeImage(src)) {
+            reject(new Error("Invalid image"));
+            return;
+        }
+
+        const img = new Image();
+
+        if (src.startsWith("https:")) {
+            img.crossOrigin = "anonymous";
+        }
+
+        const timeout = setTimeout(() => {
+            reject(new Error("Image load timeout"));
+        }, 10000);
+
+        img.onload = () => {
+
+            clearTimeout(timeout);
+
+            resolve(img);
+
+        };
+
+        img.onerror = () => {
+
+            clearTimeout(timeout);
+
+            reject(new Error("Image unavailable"));
+
+        };
+
+        img.src = src;
+
+    });
+
+}
+
+// GENERATE AUTOMATIC CAPTION
+
+function makeCaption(p) {
+
+    const lines = [
+
+        p.name,
+
+        "Price: " + money(p.price)
+
+    ];
+
+    if (Number(p.mrp) > Number(p.price)) {
+
+        const discount = Math.round(
+            (1 - p.price / p.mrp) * 100
+        );
+
+        lines.push(
+            "Save " + discount + "%"
+        );
+
+    }
+
+    if (p.desc) {
+
+        lines.push(
+            "",
+            String(p.desc).slice(0, 300)
+        );
+
+    }
+
+    lines.push(
+
+        "",
+
+        social.tagline ||
+            "Contact us for the latest offers.",
+
+        "",
+
+        "Buy here: " + productURL(p.id)
+
+    );
+
+    const wa = social.whatsapp || store.wa;
+
+    if (wa) {
+        lines.push("WhatsApp: +" + wa);
+    }
+
+    lines.push("", "#AnandiTraders");
+
+    return lines.join("\n");
+
+}
+
+// POSTER TEXT WRAPPING
+
+function drawWrappedText(
+    text,
+    y,
+    font,
+    color,
+    maxWidth,
+    maxLines,
+    lineHeight
+) {
+
+    ctx.font = font;
+
+    ctx.fillStyle = color;
+
+    ctx.textAlign = "center";
+
+    const words = String(text).split(/\s+/);
+
+    const lines = [];
+
+    let line = "";
+
+    let truncated = false;
+
+    for (const word of words) {
+
+        const next = line ? line + " " + word : word;
+
+        if (
+            ctx.measureText(next).width > maxWidth &&
+            line
+        ) {
+
+            lines.push(line);
+
+            line = word;
+
+            if (lines.length === maxLines) {
+                truncated = true;
+                break;
+            }
+
+        } else {
+
+            line = next;
+
+        }
+
+    }
+
+    if (line && lines.length < maxLines) {
+
+        lines.push(line);
+
+    }
+
+    if (truncated && lines.length) {
+        lines[lines.length - 1] += "…";
+    }
+
+    lines.forEach((text, index) => {
+
+        ctx.fillText(
+            text,
+            540,
+            y + index * lineHeight,
+            maxWidth
+        );
+
+    });
+
+}
+
+// GENERATE PROMOTIONAL POSTER
+
+async function generatePoster() {
+
+    const p = selectedProduct();
+
+    if (!p) {
+
+        return notify("Please select a product.");
+
+    }
+
+    invalidatePoster();
+
+    const currentGeneration = generation;
+
+    $("generate").disabled = true;
+
+    $("caption").value = makeCaption(p);
+
+    $("product-link").value = productURL(p.id);
+
+    let image = null;
+
+    try {
+
+        const images = Object.values(p.images || {});
+
+        image = await loadImage(
+            images[0] || p.image
+        );
+
+    } catch {}
+
+    if (currentGeneration !== generation) return;
+
+    try {
+
+        // LIGHT ORANGE BACKGROUND
+
+        const gradient = ctx.createLinearGradient(
+            0, 0, 1080, 1920
+        );
+
+        gradient.addColorStop(0, "#fff7ed");
+
+        gradient.addColorStop(1, "#fdba74");
+
+        ctx.fillStyle = gradient;
+
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // HEADER
+
+        ctx.fillStyle = "#9a3412";
+
+        ctx.fillRect(0, 0, 1080, 230);
+
+        drawWrappedText(
+
+            store.name || "Anandi Traders",
+
+            145,
+
+            "bold 72px Arial",
+
+            "#ffffff",
+
+            950,
+
+            1,
+
+            80
+
+        );
+
+        // IMAGE SECTION
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.fillRect(90, 300, 900, 820);
+
+        if (image) {
+
+            const scale = Math.min(
+                820 / image.width,
+                740 / image.height
+            );
+
+            const w = image.width * scale;
+
+            const h = image.height * scale;
+
+            ctx.drawImage(
+
+                image,
+
+                (1080 - w) / 2,
+
+                300 + (820 - h) / 2,
+
+                w,
+
+                h
+
+            );
+
+        } else {
+
+            drawWrappedText(
+
+                "Product image unavailable",
+
+                710,
+
+                "42px Arial",
+
+                "#78716c",
+
+                800,
+
+                1,
+
+                50
+
+            );
+
+        }
+
+        // PRODUCT NAME
+
+        drawWrappedText(
+
+            p.name,
+
+            1240,
+
+            "bold 65px Arial",
+
+            "#292524",
+
+            940,
+
+            2,
+
+            78
+
+        );
+
+        // PRICE
+
+        drawWrappedText(
+
+            money(p.price),
+
+            1450,
+
+            "bold 100px Arial",
+
+            "#9a3412",
+
+            950,
+
+            1,
+
+            110
+
+        );
+
+        // DISCOUNT
+
+        if (Number(p.mrp) > Number(p.price)) {
+
+            const discount = Math.round(
+                (1 - p.price / p.mrp) * 100
+            );
+
+            drawWrappedText(
+
+                discount + "% OFF",
+
+                1540,
+
+                "bold 48px Arial",
+
+                "#9a3412",
+
+                950,
+
+                1,
+
+                60
+
+            );
+
+        }
+
+        // TAGLINE
+
+        drawWrappedText(
+
+            social.tagline ||
+                "Contact us for the latest offers",
+
+            1630,
+
+            "42px Arial",
+
+            "#7c2d12",
+
+            940,
+
+            2,
+
+            55
+
+        );
+
+        // WEBSITE ADDRESS
+
+        ctx.fillStyle = "#9a3412";
+
+        ctx.fillRect(60, 1760, 960, 110);
+
+        drawWrappedText(
+
+            location.hostname,
+
+            1830,
+
+            "bold 42px Arial",
+
+            "#ffffff",
+
+            880,
+
+            1,
+
+            50
+
+        );
+
+        // CONVERT CANVAS INTO FILE
+
+        const blob = await new Promise(resolve => {
+
+            canvas.toBlob(resolve, "image/png");
+
+        });
+
+        if (currentGeneration !== generation) return;
+
+        if (!blob) {
+            throw new Error("Poster generation failed.");
+        }
+
+        posterFile = new File(
+
+            [blob],
+
+            "anandi-product-promotion.png",
+
+            {type: "image/png"}
+
+        );
+
+        posterProductId = p.id;
+
+        setPosterButtons(true);
+
+        resetProgress();
+
+        notify(
+            image
+                ? "Promotional poster ready!"
+                : "Poster ready without product image."
+        );
+
+    } catch (error) {
+
+        notify(error.message);
+
+    } finally {
+
+        if (currentGeneration === generation) {
+
+            $("generate").disabled = false;
+
+        }
+
+    }
+
+}
+
+$("product-select").onchange = () => {
+
+    if (selectedProduct()) {
+
+        generatePoster();
+
+    } else {
+
+        invalidatePoster();
+
+        $("caption").value = "";
+        $("product-link").value = "";
+
+        defaultPoster();
+
+    }
+
+};
+
+$("generate").onclick = generatePoster;
+
+// SHARE TO INSTAGRAM OR WHATSAPP
+
+async function sharePoster(platform) {
+
+    if (!authorised || !posterFile) {
+
+        return notify("Generate promotional poster first.");
+
+    }
+
+    const files = [posterFile];
+
+    if (
+
+        navigator.share &&
+
+        navigator.canShare &&
+
+        navigator.canShare({files})
+
+    ) {
+
+        try {
+
+            await navigator.share({
+
+                files,
+
+                title: "Anandi Traders",
+
+                text: $("caption").value
+
+            });
+
+            notify("Sharing handed over to your device.");
+
+        } catch (error) {
+
+            if (error.name !== "AbortError") {
+
+                notify(
+                    "Sharing unavailable. Download the poster instead."
+                );
+
+            }
+
+        }
+
+    } else {
+
+        downloadPoster();
+
+        notify(
+            "Poster downloaded. Upload it manually to " +
+            platform + "."
+        );
+
+    }
+
+}
+
+// FACEBOOK POST
+
+function shareFacebook() {
+
+    const p = selectedProduct();
+
+    if (!authorised || !p) {
+
+        return notify("Select a product.");
+
+    }
+
+    const link = productURL(p.id);
+
+    const url =
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(link);
+
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+// SINGLE PLATFORM BUTTONS
+
+$("instagram-share").onclick = () => {
+
+    sharePoster("Instagram Story");
+
+};
+
+$("whatsapp-share").onclick = () => {
+
+    sharePoster("WhatsApp Status");
+
+};
+
+$("facebook-share").onclick = shareFacebook;
+
+// PROMOTE ON ALL PLATFORMS
+
+$("share-all").onclick = () => {
+
+    const p = selectedProduct();
+
+    if (
+
+        !authorised ||
+
+        !posterFile ||
+
+        !p ||
+
+        posterProductId !== p.id
+
+    ) {
+
+        return notify("Generate a promotional poster first.");
+
+    }
+
+    $("all-dialog").showModal();
+
+};
+
+$("all-instagram").onclick = () => {
+
+    sharePoster("Instagram Story");
+
+};
+
+$("all-whatsapp").onclick = () => {
+
+    sharePoster("WhatsApp Status");
+
+};
+
+$("all-facebook").onclick = shareFacebook;
+
+$("close-dialog").onclick = () => {
+
+    $("all-dialog").close();
+
+};
+
+// ALL PLATFORM PROMOTION PROGRESS
+
+function resetProgress() {
+
+    document.querySelectorAll(".completed")
+        .forEach(check => {
+
+            check.checked = false;
+
+        });
+
+    updateProgress();
+
+}
+
+function updateProgress() {
+
+    const checks =
+        document.querySelectorAll(".completed");
+
+    const completed =
+        [...checks].filter(check => check.checked).length;
+
+    $("progress-label").textContent =
+
+        completed + " of " + checks.length +
+        " platforms completed";
+
+    $("progress-bar").style.width =
+
+        (completed / checks.length) * 100 + "%";
+
+    $("all-success").hidden =
+
+        completed !== checks.length;
+
+}
+
+document.querySelectorAll(".completed")
+    .forEach(check => {
+
+        check.onchange = updateProgress;
+
+    });
+
+// DOWNLOAD POSTER
+
+function downloadPoster() {
+
+    if (!authorised || !posterFile) {
+
+        return notify("Generate poster first.");
+
+    }
+
+    const url = URL.createObjectURL(posterFile);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = posterFile.name;
+
+    document.body.append(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+
+        URL.revokeObjectURL(url);
+
+    }, 1000);
+
+}
+
+$("download").onclick = downloadPoster;
+
+$("all-download").onclick = downloadPoster;
+
+// COPY CAPTION AND PRODUCT LINK
+
+async function copyText(text) {
+
+    if (!text) {
+
+        return notify("Please select a product first.");
+
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        notify("Copied successfully!");
+
+    } catch {
+
+        notify("Please copy manually from the text field.");
+
+    }
+
+}
+
+$("copy-caption").onclick = () => {
+
+    copyText($("caption").value);
+
+};
+
+$("all-copy").onclick = () => {
+
+    copyText($("caption").value);
+
+};
+
+$("copy-link").onclick = () => {
+
+    copyText($("product-link").value);
+
+};
+
+setPosterButtons(false);
+
+defaultPoster();
+
+resetProgress();
+
+</script>
+
+</body>
+</html>
