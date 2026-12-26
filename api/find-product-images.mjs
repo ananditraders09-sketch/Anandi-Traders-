@@ -1,3 +1,4 @@
+import {getFirebaseProjectConfig} from "../server/firebase-project-config.mjs";
 import known from '../server/own-catalog.mjs';
 import {productLink, galleryURL, imageKey, matchedPages, galleryFromMetadata, metadataProductIDs, excludeCover, robotsAllows} from '../server/gallery-search.mjs';
 const approved=new Set(Object.values(known));
@@ -10,9 +11,7 @@ const reject=(status,message)=>Object.assign(new Error(message),{status});
 async function authenticate(req){
  const token=/^Bearer (\S+)$/.exec(req.headers.authorization||'')?.[1];
  if(!token||token.length>5000)throw reject(401,'Sign in to the admin panel first.');
- const key=process.env.FIREBASE_WEB_API_KEY,base=process.env.FIREBASE_DATABASE_URL;
- if(!key||!base)throw reject(503,'Configure Firebase environment variables in Vercel.');
- let db;try{db=new URL(base);if(db.protocol!=='https:'||!/(?:\.firebaseio\.com|\.firebasedatabase\.app)$/.test(db.hostname))throw Error()}catch{throw reject(503,'Invalid Firebase database URL configuration.')}
+ const {key,db}=await getFirebaseProjectConfig();
  let user;try{
  const a=await requestJSON('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token})});user=a.users?.[0];
  }catch{throw reject(401,'Admin session expired. Sign in again.')}
