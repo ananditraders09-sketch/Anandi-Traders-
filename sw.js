@@ -1,5 +1,5 @@
-const CACHE="anandi-shell-v15";
-const STATIC=["./store.js?v=15","./admin.js?v=15","./fast-media.js?v=15","./assets/car-charger.webp","./assets/wireless-charger.webp","./assets/otg.webp","./assets/stylus.webp","./assets/heart-earrings.webp","./assets/icon-192.png","./assets/icon-512.png"];
+const CACHE="anandi-shell-v17";
+const STATIC=["./store.js?v=17","./admin.js?v=15","./fast-media.js?v=15","./assets/car-charger.webp","./assets/wireless-charger.webp","./assets/otg.webp","./assets/stylus.webp","./assets/heart-earrings.webp","./assets/icon-192.png","./assets/icon-512.png"];
 const FRESH=["./","./index.html","./style.css","./shared.js","./manifest.webmanifest"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled([...STATIC,...FRESH].map(url=>c.add(new Request(url,{cache:"reload"}))));await self.skipWaiting()})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith("anandi-shell-")&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
