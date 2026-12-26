@@ -1,3 +1,4 @@
+import {GOOGLE_LENS_HOME,listingSearches,downloadableCover,checkPhotoURL} from "./internet-image-search.js?v=10";
 import {matchProduct,groupImageFiles,parseGalleryCatalog,originalDataURL} from "./bulk-images.js?v=6";
 import {parseMarketplaceLink,parseCatalog,exampleRecord,normalizeRecord,parseImageURLs} from "./marketplace-import.js?v=6";
 import {config,initializeApp,getDatabase,ref,get,set,update,onValue,remove,push,getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,setPersistence,browserSessionPersistence,$,el,btn,obj,entries,money,photos,pic,safeImage,pinRate,discount,statuses,printPage} from "./shared.js";
@@ -248,9 +249,67 @@ function marketplace(root){
  b.append(form);root.append(b,source,bulk);
 }
 function product(root,copy=null,copyExtra=null,copyCost=null,importInfo=null){root.replaceChildren();const p=copy||catalog[editing]||{},ex=copyExtra||extras[editing]||{},f=el("form"),b=panel(editing?"Edit product":"Add product"),fields={};const [nameWrap,name]=field("Product name",p.name,"text",true);f.append(nameWrap);if(importInfo){const status=el("p","Imported draft • verify all details, enter your own selling price and stock, then uncheck Hide from store when ready.","notice");f.append(status)}const row=el("div",undefined,"form-grid");for(const [k,label,type,v,req] of [["cat","Category","text",p.cat,false],["subCat","Subcategory","text",p.subCat,false],["sku","SKU","text",importInfo?p.sku:copy?"":p.sku,false],["price","Selling price ₹","number",p.price,true],["mrp","MRP ₹","number",p.mrp,false],["stock","Stock quantity","number",p.stock,false],["cost","Cost price ₹","number",copyCost??costs[editing],false],["video","YouTube URL","url",p.video,false]]){const [w,e]=field(label,v,type,req);if(type==="number"){e.min=0;e.step=k==="stock"?"1":"0.01"}if(k==="cat"){const dl=el("datalist");dl.id="cat-list";categoryRows().forEach(x=>dl.append(new Option(x.name,x.name)));e.setAttribute("list","cat-list");w.append(dl)}fields[k]=e;row.append(w)}f.append(row,btn("Generate SKU",()=>fields.sku.value="AT-"+Date.now().toString(36).toUpperCase(),"ghost"));const [dw,desc]=field("Description",p.desc,"textarea"),[vw,v]=field("Variants (one per line, same price and shared stock)",Object.values(obj(ex.variants)).join("\n"),"textarea");f.append(dw,vw);const flags={};["hidden","bestSeller","trending","deal"].forEach(k=>{const [w,e]=check(({hidden:"Hide from store",bestSeller:"Best Seller",trending:"Trending",deal:"Deal of the Day"})[k],ex[k]);flags[k]=e;f.append(w)});const [ew,expiry]=field("Deal end date (optional)",ex.dealUntil?new Date(ex.dealUntil).toISOString().slice(0,10):"","date");f.append(ew);const input=el("input");input.type="file";input.accept="image/*";input.multiple=true;const dz=el("div",undefined,"dropzone");dz.append(el("p","Drop images here or choose files"),input);const g=el("div",undefined,"gallery"),count=el("p","","small"),redraw=galleryWidget(g,editingImages,()=>count.textContent=editingImages.length+" images · first image is cover");count.textContent=editingImages.length+" images · drag to reorder";async function addFiles(files){if(busy)return;busy=true;try{for(const file of files){const src=await compress(file);if(editingImages.join("").length+src.length>12*1024*1024)throw Error("Gallery size limit reached.");editingImages.push(src)}redraw();count.textContent=editingImages.length+" images · first image is cover"}catch(e){notify(e.message);redraw()}finally{busy=false;input.value=""}}input.onchange=()=>addFiles(input.files);dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files)};const [urlWrap,urlField]=field("Add original image URLs (one per line)","","textarea");urlField.rows=3;
- const permission=check("I have permission to reuse these original images.");
- const addURLs=btn("Add image URLs in order",()=>{try{if(!permission[1].checked)throw Error("Confirm image permission.");const pending=parseImageURLs(urlField.value).filter(x=>!editingImages.includes(x));const ordered=[...new Set(pending)];if(editingImages.join("").length+ordered.join("").length>12*1024*1024)throw Error("Gallery size limit reached.");editingImages.push(...ordered);redraw();count.textContent=editingImages.length+" images · first image is cover";urlField.value=""}catch(e){notify(e.message)}},"secondary");
- f.append(el("h3","Product images"),dz,urlWrap,permission[0],addURLs,count,g,btn("Remove all images",()=>{if(confirm("Remove all selected images?")){editingImages.splice(0);redraw();count.textContent="0 images"}},"ghost"));submit("Save Product",async()=>{const id=editing||push(ref(db,"catalog")).key,price=Number(fields.price.value);if(!name.value.trim()||fields.price.value===""||!Number.isFinite(price)||price<0)throw Error("Invalid product name or price");if(importInfo&&!flags.hidden.checked&&(fields.stock.value===""||!editingImages.length))throw Error("Enter stock and add at least one product image before publishing.");const data={name:name.value.trim(),price,cat:fields.cat.value.trim(),subCat:fields.subCat.value.trim(),sku:fields.sku.value.trim(),desc:desc.value,video:fields.video.value,images:[...editingImages],createdAt:p.createdAt||Date.now(),updatedAt:Date.now()};for(const k of ["mrp","stock"])if(fields[k].value!=="")data[k]=Number(fields[k].value);const x={variants:v.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,150)).slice(0,50),hidden:flags.hidden.checked,bestSeller:flags.bestSeller.checked,trending:flags.trending.checked,deal:flags.deal.checked,dealUntil:expiry.value?new Date(expiry.value+"T23:59:59").getTime():0};if(importInfo){x.marketplaceKey=importInfo.key;x.marketplaceUrl=importInfo.url}else if(editing&&ex.marketplaceKey){x.marketplaceKey=ex.marketplaceKey;x.marketplaceUrl=ex.marketplaceUrl||""}const u={["catalog/"+id]:data,["productExtras/"+id]:x,["productCosts/"+id]:fields.cost.value===""?null:Number(fields.cost.value)};await update(ref(db),u);await log(editing?"Edit product":"Add product",id);notify("Product saved.");go("inventory")},f);f.append(btn("Cancel",()=>go("inventory"),"secondary"));b.append(f);root.append(b)}
+ const searchPanel=el("div",undefined,"panel");
+ const searchStatus=el("p","","small");searchStatus.setAttribute("role","status");
+ function searchLinks(){return listingSearches({name:name.value,sku:fields.sku.value,key:importInfo?.key||ex.marketplaceKey,listing:importInfo?.url||ex.marketplaceUrl})}
+ function openPublic(url){if(!url)return notify("Enter the product name or SKU first.");window.open(url,"_blank","noopener,noreferrer")}
+ const searchActions=el("div",undefined,"actions");
+ searchActions.append(
+ btn("Search Google Images",()=>openPublic(searchLinks().images),"secondary"),
+ btn("Find Flipkart listing",()=>openPublic(searchLinks().original&&searchLinks().original.includes("flipkart.com/")?searchLinks().original:searchLinks().flipkart),"ghost"),
+ btn("Find Amazon listing",()=>openPublic(searchLinks().original&&/amazon\.(?:in|com)\//i.test(searchLinks().original)?searchLinks().original:searchLinks().amazon),"ghost")
+ );
+ const lensActions=el("div",undefined,"actions");
+ lensActions.append(btn("Open Google Lens / image search",()=>{
+  if(!editingImages.length)return notify("Upload one product photo first.");
+  openPublic(GOOGLE_LENS_HOME);
+  searchStatus.textContent="Use Google's camera icon and upload the cover, or paste the cover URL. In Chrome, you can also right-click your cover preview and choose Search with Google Lens.";
+ },"secondary"),btn("Download cover for Lens",()=>{
+  if(!editingImages.length)return notify("Upload a cover photo first.");
+  const file=downloadableCover(editingImages[0],fields.sku.value);
+  if(file){const a=el("a");a.href=file.href;a.download=file.filename;a.click();searchStatus.textContent="Cover downloaded. Open Google Lens and upload it."}
+  else if(/^https:\/\//i.test(editingImages[0])){openPublic(editingImages[0]);searchStatus.textContent="Cover opened. Right-click to copy its image address or save it."}
+  else{openPublic(new URL(editingImages[0],location.href).href);searchStatus.textContent="Cover opened. Save the photo or search it with Lens."}
+ },"ghost"),btn("Copy cover image URL",async()=>{
+  const src=editingImages[0];
+  if(!src||!/^https:\/\//i.test(src))return notify("This cover is stored locally. Download it instead.");
+  try{await navigator.clipboard.writeText(src);searchStatus.textContent="Cover URL copied. Paste it into Google Lens."}catch{searchStatus.textContent="Copy unavailable. Open the cover and right-click to copy its address."}
+ },"ghost"));
+ searchPanel.append(el("h3","Find more real product photos"),el("p","Search by your cover photo or by product name / marketplace ID. Use only photos from your own listings or photos you have permission to reuse.","small"),lensActions,searchActions,searchStatus);
+ const permission=check("I own these photos or have permission to reuse them, and they show the exact same product.");
+ const candidateList=el("div",undefined,"gallery"),candidateStatus=el("p","","small");candidateStatus.setAttribute("role","status");
+ let candidates=[],previewRevision=0,previewing=false;
+ const addURLs=btn("Add selected photos to gallery",()=>{
+  if(busy||previewing)return;
+  if(!permission[1].checked)return notify("Confirm image ownership and exact product match.");
+  const selected=candidates.filter(x=>x.ok&&x.checkbox.checked).map(x=>x.src).filter(x=>!editingImages.includes(x));
+  if(!selected.length)return notify("Preview and select at least one valid photo first.");
+  if(editingImages.join("").length+selected.join("").length>12*1024*1024)return notify("Gallery size limit reached.");
+  editingImages.push(...selected);redraw();count.textContent=editingImages.length+" images · first image is cover";
+  const added=new Set(selected);candidates=candidates.filter(x=>!added.has(x.src));for(const x of [...candidateList.children])if(added.has(x.dataset.src))x.remove();
+  candidateStatus.textContent=selected.length+" photos added. Review, drag to reorder and Save Product.";
+  urlField.value=candidates.map(x=>x.src).join("\n");
+ },"secondary");
+ urlField.oninput=()=>{previewRevision++;candidates=[];candidateList.replaceChildren();candidateStatus.textContent="Preview the URLs before adding them.";};
+ const preview=btn("Preview found images",async()=>{
+  if(previewing||busy)return;
+  let urls;try{urls=[...new Set(parseImageURLs(urlField.value))].filter(x=>!editingImages.includes(x));if(!urls.length)throw Error("Paste new direct image URLs first.");if(urls.length>30)throw Error("Preview up to 30 photos at a time.")}catch(e){return notify(e.message)}
+  const revision=++previewRevision;previewing=true;preview.disabled=true;candidates=[];candidateList.replaceChildren();candidateStatus.textContent="Checking photo links…";
+  try{
+   const checks=await Promise.all(urls.map(checkPhotoURL));
+   if(revision!==previewRevision||!f.isConnected)return;
+   urls.forEach((src,i)=>{
+    const ok=checks[i],card=el("div",undefined,"gallery-card"),[label,checkbox]=check(ok?"Select this photo":"Image did not load",ok);
+    card.dataset.src=src;checkbox.disabled=!ok;
+    const image=pic(src,"Candidate photo "+(i+1));image.referrerPolicy="no-referrer";
+    card.append(image,label);candidateList.append(card);candidates.push({src,ok,checkbox});
+   });
+   candidateStatus.textContent=checks.filter(Boolean).length+" / "+urls.length+" images loaded. Verify the product, variant and colour before adding.";
+  }finally{previewing=false;preview.disabled=false}
+ },"secondary");
+ urlWrap.firstChild.textContent="Paste direct image URLs from your own listing (one per line)";
+ f.append(el("h3","Product images"),dz,searchPanel,urlWrap,preview,candidateStatus,candidateList,permission[0],addURLs,count,g,btn("Remove all images",()=>{if(busy)return;if(confirm("Remove all selected images?")){editingImages.splice(0);redraw();count.textContent="0 images"}},"ghost"));
+ submit("Save Product",async()=>{const id=editing||push(ref(db,"catalog")).key,price=Number(fields.price.value);if(!name.value.trim()||fields.price.value===""||!Number.isFinite(price)||price<0)throw Error("Invalid product name or price");if(importInfo&&!flags.hidden.checked&&(fields.stock.value===""||!editingImages.length))throw Error("Enter stock and add at least one product image before publishing.");const data={name:name.value.trim(),price,cat:fields.cat.value.trim(),subCat:fields.subCat.value.trim(),sku:fields.sku.value.trim(),desc:desc.value,video:fields.video.value,images:[...editingImages],createdAt:p.createdAt||Date.now(),updatedAt:Date.now()};for(const k of ["mrp","stock"])if(fields[k].value!=="")data[k]=Number(fields[k].value);const x={variants:v.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,150)).slice(0,50),hidden:flags.hidden.checked,bestSeller:flags.bestSeller.checked,trending:flags.trending.checked,deal:flags.deal.checked,dealUntil:expiry.value?new Date(expiry.value+"T23:59:59").getTime():0};if(importInfo){x.marketplaceKey=importInfo.key;x.marketplaceUrl=importInfo.url}else if(editing&&ex.marketplaceKey){x.marketplaceKey=ex.marketplaceKey;x.marketplaceUrl=ex.marketplaceUrl||""}const u={["catalog/"+id]:data,["productExtras/"+id]:x,["productCosts/"+id]:fields.cost.value===""?null:Number(fields.cost.value)};await update(ref(db),u);await log(editing?"Edit product":"Add product",id);notify("Product saved.");go("inventory")},f);f.append(btn("Cancel",()=>go("inventory"),"secondary"));b.append(f);root.append(b)}
 function categoryRows(saved=cats,products=catalog,metadata=extras){
  const rows=new Map();
  function entry(name){
