@@ -1,8 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Anandi Traders | Online Store</title><meta name="description" content="Explore mobile accessories, jewellery and more at Anandi Traders."><meta name="theme-color" content="#223f3d"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="stylesheet" href="style.css?v=20"><link rel="manifest" href="manifest.webmanifest"><link id="favicon" rel="icon" href="assets/car-charger.webp"></head><body class="storefront-ui">
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Anandi Traders | Online Store</title><meta name="description" content="Explore mobile accessories, jewellery and more at Anandi Traders."><meta name="theme-color" content="#223f3d"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="stylesheet" href="style.css?v=22"><link rel="manifest" href="manifest.webmanifest"><link id="favicon" rel="icon" href="assets/car-charger.webp"><style id="search-layout-v22">
+/* Self-contained search layout: two independent grid columns, no icon overlay. */
+#store-search-v22 {
+  display: grid !important;
+  grid-template-columns: 26px minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  flex: 1 1 160px;
+  min-width: 130px;
+  min-height: 48px;
+  padding: 0 12px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--line, #8b918f);
+  border-radius: 10px;
+  background: var(--bg, #fff);
+  color: var(--muted, #777);
+}
+#store-search-v22 .search-icon-slot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 28px;
+  position: relative;
+}
+#store-search-v22 .search-lens {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0 4px 4px 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+#store-search-v22 .search-lens::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 2px;
+  background: currentColor;
+  right: -6px;
+  bottom: -3px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+#store-search-v22 > #search {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 46px !important;
+  margin: 0 !important;
+  padding: 0 4px 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--text, #222) !important;
+  font-size: 14px;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#store-search-v22:focus-within {
+  border-color: var(--accent, #a54124);
+  outline: 2px solid var(--accent, #a54124);
+  outline-offset: 1px;
+}
+@media (max-width: 860px) {
+  #store-search-v22 {order: 3; flex: 1 0 100%; min-width: 0;}
+}
+@media (max-width: 600px) {
+  #store-search-v22 {min-height: 44px; column-gap: 10px;}
+  #store-search-v22 > #search {height: 42px !important; font-size: 13px;}
+}
+</style></head><body class="storefront-ui">
 <header class="store-header">
   <nav class="store-nav" aria-label="Shop navigation">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">A</span><img id="logo" hidden alt="Store logo"><span id="brand">Anandi Traders</span></a>
-    <div class="search-wrap"><span class="search-symbol" aria-hidden="true"></span><input class="search" id="search" type="search" placeholder="Search products, categories and more" aria-label="Search products"></div>
+    <label id="store-search-v22"><span class="search-icon-slot" aria-hidden="true"><span class="search-lens"></span></span><input id="search" type="search" placeholder="Search products, categories and more" aria-label="Search products"></label>
     <div class="store-actions">
       <button class="ghost theme-control" id="theme">Dark mode</button>
       <button class="ghost" id="account">Account</button>
