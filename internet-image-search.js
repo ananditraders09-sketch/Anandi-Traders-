@@ -40,3 +40,21 @@ export function checkPhotoURL(src) {
   image.src=src;
  });
 }
+
+// Authorised reverse search endpoint; credentials never enter this frontend.
+export async function autoFindProductPhotos({cover, sku='', marketplaceKey='', listingURL='', existing=[], user}) {
+ if(!cover||!user)throw Error('Upload a product cover and sign in first.');
+ let source=cover;
+ if(/^assets\//i.test(source)){
+  const r=await fetch(source);if(!r.ok)throw Error('Cover file could not be read.');
+  const b=await r.blob();source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(b)});
+ }
+ const token=await user.getIdToken();
+ const response=await fetch('/api/find-product-images',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({cover:source,sku,marketplaceKey,listingURL,existing:existing.filter(x=>/^https:\/\//i.test(x)),authorized:true}),signal:AbortSignal.timeout(55000)});
+ let result;try{result=await response.json()}catch{throw Error('Search backend unavailable. Check the Vercel deployment.')}
+ if(!response.ok)throw Error(result.error||'Search failed.');
+ const links=[...new Set(result.images||[])].filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)&&!existing.includes(x));
+ const checks=await Promise.all(links.map(checkPhotoURL));const images=links.filter((x,i)=>checks[i]);
+ if(!images.length)throw Error('No additional gallery photos could be loaded.');
+ return {...result,images};
+}
