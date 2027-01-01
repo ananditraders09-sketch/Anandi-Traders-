@@ -47,3 +47,31 @@ export function exactFSN(product, extra, mapping){
 export function directFlipkartLink(fsn){
  return /^[A-Z0-9]{8,32}$/.test(fsn)?("https://www.flipkart.com/product/p/itme?pid="+encodeURIComponent(fsn)):"";
 }
+
+// The latest seller export is authoritative for exact SKU matches. Never guess from similarity.
+const normalizeListingText=value=>String(value??"").normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/g,"").trim().replace(/\s+/g," ").toUpperCase();
+const compactSKU=value=>normalizeListingText(value).replace(/[\s_.-]/g,"");
+export function resolveListing(product={},extra={},records=[]){
+ product=product||{};extra=extra||{};
+ const sku=normalizeListingText(product.sku||product.sellerSku||product.sellerSKU||product.skuId||extra.sku||extra.sellerSku);
+ const title=normalizeListingText(product.name||product.title);
+ const fromSKU=records.filter(r=>normalizeListingText(r.sku)===sku&&sku);
+ if(fromSKU.length===1)return {record:fromSKU[0],source:"Exact SKU"};
+ if(fromSKU.length>1)return {reason:"Duplicate SKU in listing file"};
+ const ids=[product.fsn,product.pid,product.listingId,extra.fsn,extra.pid,extra.listingId, /^flipkart:([A-Z0-9]+)$/i.exec(extra.marketplaceKey||"")?.[1],listingPID(extra.marketplaceUrl),listingPID(extra.marketplacePurchase?.flipkartUrl),listingPID(extra.marketplacePurchase?.shopsyUrl)].map(normalizeListingText).filter(Boolean);
+ const matches=records.filter(r=>ids.includes(r.fsn)||ids.includes(r.lid)||sku===r.fsn||sku===r.lid);
+ if(matches.length===1)return {record:matches[0],source:"Exact FSN / Listing ID"};
+ if(matches.length>1)return {reason:"Conflicting listing IDs"};
+ const normalized=records.filter(r=>sku&&compactSKU(r.sku)===compactSKU(sku));
+ if(normalized.length===1){if(ids.length&&!ids.every(x=>x===normalized[0].fsn||x===normalized[0].lid))return {reason:"SKU format match conflicts with stored listing ID"};return {record:normalized[0],source:"SKU format normalized"};}
+ if(normalized.length>1)return {reason:"Ambiguous SKU format"};
+ const titles=records.filter(r=>title&&normalizeListingText(r.title)===title);
+ if(titles.length===1){if(ids.length&&!ids.every(x=>x===titles[0].fsn||x===titles[0].lid))return {reason:"Exact title conflicts with stored listing ID"};if(sku)return {reason:"Exact title found but SKU differs; verify the SKU or enter a link manually"};return {record:titles[0],source:"Unique exact title (SKU absent)"};}
+ if(titles.length>1)return {reason:"Multiple listings have the same title"};
+ const fallback=exactFSN(product,extra,{});if(fallback)return {record:{fsn:fallback},source:"Previously saved FSN (not in export)"};
+ return {reason:sku?"SKU not found in latest listing export":"No SKU or unique exact title found"};
+}
+export function exportFlipkartLink(record){
+ const url=directFlipkartLink(record?.fsn||"");if(!url)return "";
+ const lid=String(record?.lid||"");return lid.startsWith("LST"+record.fsn)&&/^LST[A-Z0-9]+$/.test(lid)?url+"&lid="+encodeURIComponent(lid):url;
+}

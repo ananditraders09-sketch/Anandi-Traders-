@@ -1,5 +1,5 @@
-import {PLATFORM_NAMES,purchaseSettings,validatePurchaseSettings,marketplaceDestination,validMarketplaceLink,listingPID,exactFSN,directFlipkartLink} from "./purchase-routing.js?v=23";
-import {SKU_FSN} from "./marketplace-sku-map.js?v=23";
+import {PLATFORM_NAMES,purchaseSettings,validatePurchaseSettings,marketplaceDestination,validMarketplaceLink,listingPID,resolveListing,exportFlipkartLink} from "./purchase-routing.js?v=24";
+import {LISTING_RECORDS} from "./marketplace-sku-map.js?v=24";
 import {isEmbedded,thumbnailURL,publishEmbeddedImages} from "./fast-media.js?v=15";
 import {incomingShare,importSharedGallery} from "./shared-gallery-client.js?v=13";
 import {runTransaction} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
@@ -188,7 +188,7 @@ async function autoFindSelected(selected,progress){
  }finally{busy=false;if(token===epoch&&allowed&&active==="inventory")render()}
 }
 function purchaseFields(existing={},importURL="",product={}){
- const current=purchaseSettings(existing,importURL);const fsn=exactFSN(product,existing,SKU_FSN);if(fsn&&!current.flipkartUrl)current.flipkartUrl=directFlipkartLink(fsn);const box=el("section",undefined,"panel");
+ const current=purchaseSettings(existing,importURL);const match=resolveListing(product,existing,LISTING_RECORDS);if(match.record&&(!current.flipkartUrl||match.record.lid))current.flipkartUrl=exportFlipkartLink(match.record);const box=el("section",undefined,"panel");
  const [enabledWrap,enabled]=field("Purchase on Marketplace?","","select");
  enabled.append(new Option("No — buy on Anandi Traders","no"),new Option("Yes — redirect to marketplace","yes"));enabled.value=current.enabled?"yes":"no";
  const [platformWrap,platform]=field("Marketplace","","select");
@@ -210,19 +210,20 @@ function openBulkPurchase(selected){
  const [platformWrap,platform]=field("Marketplace","","select");platform.append(new Option("Flipkart","flipkart"),new Option("Shopsy","shopsy"));
  const linkRows=el("div");linkRows.style.cssText="max-height:48vh;overflow:auto";
  const drafts=new Map(ids.map(id=>[id,purchaseSettings(extras[id])]));
- const [sampleWrap,sample]=field("One sample product link (optional)","","url");
- const auto=btn("Find product links by SKU / FSN",()=>findLinks(),"secondary");
+ const [sampleWrap,sample]=field("One sample product link (optional — not needed for Flipkart)","","url");
+ const auto=btn("Match selected listings automatically",()=>findLinks(),"secondary");
  async function findLinks(){
   if(busy||mode.value!=="yes")return;
   collect();const target=platform.value,fieldName=target+"Url",sampleURL=validMarketplaceLink(sample.value,target),samplePID=listingPID(sampleURL);
-  if(sample.value.trim()&&(!sampleURL||!samplePID)){status.textContent="Open the shared link and paste the full product page link with its PID (FSN).";return}
+  if(target==="shopsy"&&sample.value.trim()&&(!sampleURL||!samplePID)){status.textContent="Open the shared link and paste the full Shopsy product page link with its PID (FSN), or leave the sample empty.";return}
   busy=true;auto.disabled=true;saveButton.disabled=true;mode.disabled=platform.disabled=true;let apiError="";
   try{
    const wanted=[];
-   for(const id of ids){const d=drafts.get(id),fsn=exactFSN(catalog[id],extras[id],SKU_FSN);
+   for(const id of ids){const d=drafts.get(id),match=resolveListing(catalog[id],extras[id],LISTING_RECORDS),fsn=match.record?.fsn;
+    if(target==="flipkart"&&match.record?.lid){d[fieldName]=exportFlipkartLink(match.record);continue;}
     if(samplePID&&samplePID===fsn)d[fieldName]=sampleURL;
     if(d[fieldName]&&fsn&&listingPID(d[fieldName])&&listingPID(d[fieldName])!==fsn)d[fieldName]="";if(d[fieldName]||!fsn)continue;
-    if(target==="flipkart")d[fieldName]=directFlipkartLink(fsn);else wanted.push({id,fsn});
+    if(target==="flipkart")d[fieldName]=exportFlipkartLink(match.record);else wanted.push({id,fsn});
    }
    if(wanted.length){const token=await auth.currentUser.getIdToken();let emptyBatches=0;
     for(let i=0;i<wanted.length;i+=6){const batch=wanted.slice(i,i+6);status.textContent="Checking Shopsy listings "+(i+1)+"–"+Math.min(i+6,wanted.length)+" / "+wanted.length+"…";
@@ -233,17 +234,17 @@ function openBulkPurchase(selected){
     }
    }
    fields.clear();drawLinks();const n=ids.filter(id=>validMarketplaceLink(drafts.get(id)[fieldName],target)).length;
-   status.textContent=n+" / "+ids.length+" exact listing links matched. "+(target==="flipkart"?"FSN matches are not a live availability check. ":"")+apiError+" Unmatched products will stay unchanged.";
+   status.textContent=n+" / "+ids.length+" product links ready. "+(target==="flipkart"?"Latest seller export: 215 listings. Live availability not checked. ":"")+apiError+" Unmatched products remain unchanged. See each row for its match reason.";
   }finally{busy=false;auto.disabled=false;saveButton.disabled=false;mode.disabled=platform.disabled=false}
  }
  const fields=new Map();
  function collect(){for(const [id,input] of fields){const draft=drafts.get(id);draft[input.dataset.platform+"Url"]=input.value;}}
  function drawLinks(){collect();fields.clear();linkRows.replaceChildren();const enabled=mode.value==="yes";platformWrap.hidden=!enabled;sampleWrap.hidden=auto.hidden=!enabled;sample.disabled=!enabled;linkRows.hidden=!enabled;if(!enabled)return;
-  for(const id of ids){const d=drafts.get(id),p=catalog[id];const [wrap,input]=field((p.name||id)+(p.sku?" · "+p.sku:""),d[platform.value+"Url"],"url",true);input.dataset.platform=platform.value;input.required=false;input.placeholder="Not matched yet";fields.set(id,input);linkRows.append(wrap)}
+  for(const id of ids){const d=drafts.get(id),p=catalog[id];const [wrap,input]=field((p.name||id)+(p.sku?" · "+p.sku:""),d[platform.value+"Url"],"url",true);input.dataset.platform=platform.value;input.required=false;input.placeholder="Not matched yet";fields.set(id,input);const match=resolveListing(p,extras[id],LISTING_RECORDS);const note=match.record?match.source+" · FSN "+match.record.fsn+(match.record.lid?" · Listing "+match.record.lid:"")+(match.record.status?" · "+match.record.status+" in export":"")+(platform.value==="shopsy"&&!d.shopsyUrl?" · Shopsy link not confirmed":""):match.reason;wrap.append(el("small",note,"small"));linkRows.append(wrap)}
  }
  mode.onchange=platform.onchange=()=>{drawLinks();if(mode.value==="yes")findLinks()};
  const header=el("div",undefined,"modal-head");header.append(el("h2","Update purchase destination"),btn("×",()=>{if(!busy)dialog.close()},"close"));
- dialog.append(header,el("p",ids.length+" selected products. Existing matching marketplace links are prefilled. Each product needs its own exact link.","small"));
+ dialog.append(header,el("p",ids.length+" selected products. Latest listing export: 215 products. Flipkart links are generated from matching SKU and Listing ID. Each product needs its own exact link.","small"));
  form.append(modeWrap,platformWrap,sampleWrap,auto,linkRows,status);
  const saveButton=el("button","Apply to selected products","btn");saveButton.type="submit";form.append(saveButton,btn("Cancel",()=>{if(!busy)dialog.close()},"secondary"));
  form.onsubmit=async event=>{
@@ -251,7 +252,7 @@ function openBulkPurchase(selected){
   const settingsById=new Map();
   try{for(const id of ids){if(!catalog[id])throw Error("A selected product no longer exists. Close and reselect.");
     const d=drafts.get(id);if(mode.value==="yes"&&!d[platform.value+"Url"])continue;const value=mode.value==="yes"?{...d,enabled:true,platform:platform.value}:{...purchaseSettings(extras[id]),enabled:false};
-    try{const setting=validatePurchaseSettings(value);const fsn=exactFSN(catalog[id],extras[id],SKU_FSN),pid=listingPID(setting[setting.platform+"Url"]);if(setting.enabled&&fsn&&pid&&pid!==fsn)throw Error("Link PID does not match this product’s FSN.");settingsById.set(id,setting)}catch(error){throw Error((catalog[id].sku||catalog[id].name)+": "+error.message)}
+    try{const setting=validatePurchaseSettings(value);const fsn=resolveListing(catalog[id],extras[id],LISTING_RECORDS).record?.fsn,pid=listingPID(setting[setting.platform+"Url"]);if(setting.enabled&&fsn&&pid&&pid!==fsn)throw Error("Link PID does not match this product’s FSN.");settingsById.set(id,setting)}catch(error){throw Error((catalog[id].sku||catalog[id].name)+": "+error.message)}
   }}catch(error){status.textContent=error.message;return}
   if(!settingsById.size){status.textContent="No matching product links. Run automatic lookup first.";return}if(!confirm("Apply to "+settingsById.size+" products? "+(ids.length-settingsById.size)+" unmatched will remain unchanged."))return;
   const token=epoch;busy=true;saveButton.disabled=true;
@@ -515,7 +516,7 @@ function product(root,copy=null,copyExtra=null,copyCost=null,importInfo=null){ro
  },"secondary");
  urlWrap.firstChild.textContent="Paste direct image URLs from your own listing (one per line)";
  f.append(el("h3","Product images"),autoPermissionWrap,dz,searchPanel,urlWrap,preview,candidateStatus,candidateList,permission[0],addURLs,count,g,btn("Remove all images",()=>{if(busy)return;if(confirm("Remove all selected images?")){editingImages.splice(0);redraw();count.textContent="0 images"}},"ghost"));
- submit("Save Product",async()=>{const id=editing||push(ref(db,"catalog")).key,price=Number(fields.price.value);if(!name.value.trim()||fields.price.value===""||!Number.isFinite(price)||price<0)throw Error("Invalid product name or price");if(importInfo&&!flags.hidden.checked&&(fields.stock.value===""||!editingImages.length))throw Error("Enter stock and add at least one product image before publishing.");const purchaseValue=purchase.value(),purchaseFSN=exactFSN({sku:fields.sku.value},ex,SKU_FSN),purchasePID=listingPID(purchaseValue[purchaseValue.platform+"Url"]);if(purchaseValue.enabled&&purchaseFSN&&purchasePID&&purchaseFSN!==purchasePID)throw Error("Marketplace link PID does not match this product’s FSN.");const hosted=await optimizedUploads([...editingImages]);const data={name:name.value.trim(),price,cat:fields.cat.value.trim(),subCat:fields.subCat.value.trim(),sku:fields.sku.value.trim(),desc:desc.value,video:fields.video.value,images:hosted,createdAt:p.createdAt||Date.now(),updatedAt:Date.now()};for(const k of ["mrp","stock"])if(fields[k].value!=="")data[k]=Number(fields[k].value);const x={variants:v.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,150)).slice(0,50),hidden:flags.hidden.checked,bestSeller:flags.bestSeller.checked,trending:flags.trending.checked,deal:flags.deal.checked,dealUntil:expiry.value?new Date(expiry.value+"T23:59:59").getTime():0};x.marketplacePurchase=purchaseValue;if(importInfo){x.marketplaceKey=importInfo.key;x.marketplaceUrl=importInfo.url}else if(editing){if(ex.marketplaceKey)x.marketplaceKey=ex.marketplaceKey;if(ex.marketplaceUrl)x.marketplaceUrl=ex.marketplaceUrl}const u={["catalog/"+id]:data,["productExtras/"+id]:x,["productCosts/"+id]:fields.cost.value===""?null:Number(fields.cost.value)};await update(ref(db),u);await log(editing?"Edit product":"Add product",id);notify("Product saved.");go("inventory")},f);f.append(btn("Cancel",()=>{if(!busy)go("inventory")},"secondary"));b.append(f);root.append(b)}
+ submit("Save Product",async()=>{const id=editing||push(ref(db,"catalog")).key,price=Number(fields.price.value);if(!name.value.trim()||fields.price.value===""||!Number.isFinite(price)||price<0)throw Error("Invalid product name or price");if(importInfo&&!flags.hidden.checked&&(fields.stock.value===""||!editingImages.length))throw Error("Enter stock and add at least one product image before publishing.");const purchaseValue=purchase.value(),purchaseFSN=resolveListing({sku:fields.sku.value,name:name.value},ex,LISTING_RECORDS).record?.fsn,purchasePID=listingPID(purchaseValue[purchaseValue.platform+"Url"]);if(purchaseValue.enabled&&purchaseFSN&&purchasePID&&purchaseFSN!==purchasePID)throw Error("Marketplace link PID does not match this product’s FSN.");const hosted=await optimizedUploads([...editingImages]);const data={name:name.value.trim(),price,cat:fields.cat.value.trim(),subCat:fields.subCat.value.trim(),sku:fields.sku.value.trim(),desc:desc.value,video:fields.video.value,images:hosted,createdAt:p.createdAt||Date.now(),updatedAt:Date.now()};for(const k of ["mrp","stock"])if(fields[k].value!=="")data[k]=Number(fields[k].value);const x={variants:v.value.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.slice(0,150)).slice(0,50),hidden:flags.hidden.checked,bestSeller:flags.bestSeller.checked,trending:flags.trending.checked,deal:flags.deal.checked,dealUntil:expiry.value?new Date(expiry.value+"T23:59:59").getTime():0};x.marketplacePurchase=purchaseValue;if(importInfo){x.marketplaceKey=importInfo.key;x.marketplaceUrl=importInfo.url}else if(editing){if(ex.marketplaceKey)x.marketplaceKey=ex.marketplaceKey;if(ex.marketplaceUrl)x.marketplaceUrl=ex.marketplaceUrl}const u={["catalog/"+id]:data,["productExtras/"+id]:x,["productCosts/"+id]:fields.cost.value===""?null:Number(fields.cost.value)};await update(ref(db),u);await log(editing?"Edit product":"Add product",id);notify("Product saved.");go("inventory")},f);f.append(btn("Cancel",()=>{if(!busy)go("inventory")},"secondary"));b.append(f);root.append(b)}
 function categoryRows(saved=cats,products=catalog,metadata=extras){
  const rows=new Map();
  function entry(name){

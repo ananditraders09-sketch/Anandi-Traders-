@@ -1,4 +1,4 @@
-import {marketplaceDestination} from "./purchase-routing.js?v=23";
+import {marketplaceDestination} from "./purchase-routing.js?v=24";
 import {thumbnailURL} from "./fast-media.js?v=15";
 import {config,initializeApp,getDatabase,ref,get,set,push,onValue,getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail,$,el,btn,obj,entries,money,photos,pic,safeImage,storage,saveLocal,pinRate,discount,statuses,defaultPhotos,printPage} from "./shared.js";
 import {updateProfile,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
